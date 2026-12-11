@@ -107,3 +107,4 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-
 .collection-note { max-width: 740px; margin: 18px 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .conjectures-section .section-heading { flex-wrap: wrap; gap: 8px 20px; }
 .download-links .button .file-detail { color: inherit; opacity: .85; }
+.research-note { margin-top: 20px; }
