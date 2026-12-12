@@ -1,0 +1,1315 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=155mm,top=26mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{link}{HTML}{135D68}
+\definecolor{navy}{HTML}{172F43}
+\usepackage[unicode,colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  bookmarksnumbered=true,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A proof of Sun's (1,2,4,8) conjecture and a complete classification of dyadic polygonal sums with at most one exception},
+ pdfauthor={Justin Du},
+ pdfsubject={Universality, single exceptions and exact minimum ranks for every polygonal order},
+ pdfkeywords={generalized polygonal numbers, universality, exceptional sets, dyadic weights, minimum rank, Hecke operators}}
+\ifdefined\overlayheads\pagestyle{empty}\else\pagestyle{plain}\fi
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\intextsep}{12pt plus 3pt minus 3pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\renewcommand{\topfraction}{.91}
+\renewcommand{\bottomfraction}{.76}
+\renewcommand{\textfraction}{.08}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{calculation}[theorem]{Finite calculation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathsf T}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ii}{\mathcal I}
+\newcommand{\jj}{\mathcal J}
+\newcommand{\obs}{\mathcal B}
+\newcommand{\mass}{\mathcal M}
+\newcommand{\Ds}{\widetilde D}
+\newcommand{\Hc}{H^\natural}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\spn}{span}
+\newcommand{\smallmat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\filename}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\begin{document}
+\pdfbookmark[1]{Title and abstract}{abstract}
+\enlargethispage{10pt}
+\begin{center}
+{\sffamily\small\color{link} PREPRINT\quad$\cdot$\quad 12 DECEMBER 2026}\par
+\vspace{9pt}
+{\fontsize{20.74}{23.5}\selectfont\bfseries\color{navy}
+A proof of Sun's \(\boldsymbol{(1,2,4,8)}\) conjecture\\
+and a complete classification of dyadic\\
+polygonal sums with at most one exception\par}
+\vspace{6pt}
+{\large\color{navy}Justin Du\par}
+\end{center}
+\vspace{-8pt}
+\begin{abstract}
+We prove Sun's Conjecture 5.4(ii) for all seven orders \(m=7,9,10,11,12,13,14\) by a computer-assisted argument in finite Hecke modules, independent of an earlier proof announced by A.~Cooper. We formulate and prove a generalization to arbitrary lengths. For \(P_m(x)=(m-2)x(x-1)/2+x\), we classify all pairs \(m\ge3,\ k\ge1\) for which
+\[
+ F_{m,k}(\mathbf x)=\sum_{i=1}^k 2^{i-1}P_m(x_i),\qquad \mathbf x\in\Z^k,
+\]
+misses at most one nonnegative integer. For \(k\ge5\) and \(q=2^k\), universality holds precisely for \(m\le q-5\) or \(m=q-2\). The orders \(q-4\) and \(q-3\) miss exactly \(9q-53\) and \(8q-36\), respectively. These are the only cases of a single exception at any length. No choice of \(k\) positive integral weights restores universality at either order. We correct a formula of Kim and Park, determine the minimum rank for every \(m\ge3\) and show that consecutive powers of two always attain it.
+\end{abstract}
+\noindent{\small\textit{2020 Mathematics Subject Classification.} Primary 11E25, 11P05. Secondary 11F27, 11F30.\par}
+\noindent{\small\textit{Keywords.} Polygonal numbers, universality, exceptional sets, minimum rank, Hecke operators.\par}
+
+\section{Introduction and main results}\label{sec:intro}
+Let \(\N=\{0,1,2,\ldots\}\). For integers \(m\ge3\) and \(k\ge1\), define \(P_m\) and \(F_{m,k}\) as in the abstract and put
+\[
+ \mathcal E_{m,k}=\N\setminus F_{m,k}(\Z^k).
+\]
+A sum of generalized \(m\)-gonal numbers with positive integral coefficients is \emph{universal} if it represents every nonnegative integer. We allow negative arguments and repeated coefficients. Let \(r_m\) be the least length of any universal sum of order \(m\).
+The first result answers the question posed by Sun in \cite[Conjecture 5.4(ii)]{Sun}.
+\begin{theorem}[Sun's conjecture]\label{thm:sun}
+For each \(m\in\{7,9,10,11,12,13,14\}\), every nonnegative integer has a representation
+\[
+ n=P_m(x_1)+2P_m(x_2)+4P_m(x_3)+8P_m(x_4),
+ \qquad x_i\in\Z.
+\]
+Consequently \(F_{m,4}\) is universal if and only if \(3\le m\le14\).
+\end{theorem}
+
+At length five the last universal orders are \(25,26,27,30\). At \(28\) and \(29\) the sums miss just \(235\) and \(220\), respectively. This pattern persists at every greater length.
+
+\begin{theorem}[Universality at every length]\label{thm:dyadic}
+For \(m\ge3\) and \(k\ge5\),
+\begin{equation}\label{eq:main}
+ \mathcal E_{m,k}=\varnothing
+ \quad\Longleftrightarrow\quad
+ 3\le m\le2^k-5\quad\text{or}\quad m=2^k-2.
+\end{equation}
+At length four the range is \(3\le m\le14\). At length three it is \(m\in\{3,5,6\}\). No shorter dyadic sum is universal.
+\end{theorem}
+
+\begin{theorem}[Exactly one exception]\label{thm:one}
+For all \(m\ge3,\ k\ge1\), the set \(\mathcal E_{m,k}\) is a singleton if and only if \(k\ge5\) and \(m\in\{2^k-4,2^k-3\}\). More precisely, for \(q=2^k,\ k\ge5\),
+\begin{equation}\label{eq:one}
+ \boxed{\mathcal E_{q-4,k}=\{9q-53\},\qquad
+        \mathcal E_{q-3,k}=\{8q-36\}.}
+\end{equation}
+\end{theorem}
+
+One can ask whether changing the weights removes the single exception without increasing the length. The next result rules this out in both families.
+
+\begin{theorem}[Minimum rank at every order]\label{thm:rank}
+For \(3\le m\le11\), the minimum rank \(r_m\) is \(3\) for \(m=3,5,6\) and \(4\) otherwise. For \(m\ge12\), put \(s=\lceil\log_2(m-3)\rceil\) and \(d=2^s-m\). Then
+\begin{equation}\label{eq:rank}
+ r_m=\begin{cases}
+ s+1 & -3\le d\le1,\ \text{or } s\ge5\ \text{and }d\in\{3,4\},\\
+ s & \text{otherwise}.
+ \end{cases}
+\end{equation}
+In every case the first \(r_m\) powers of two, starting with \(1\), attain this minimum.
+\end{theorem}
+
+For instance, \(r_{28}=r_{29}=6\) and \(r_{30}=5\). The condition \(s\ge5\) matters since \(F_{12,4}\) and \(F_{13,4}\) are universal. At \(m=2^k-2\) with \(k\ge5\), the dyadic vector is the unique universal vector of length \(k\) up to permutation (Section~\ref{sec:rank}).
+\subsection{Relation to earlier work}
+Bringmann and Kane \cite[Theorem 1.2, Proposition 4.1 and Lemma 5.1]{BK} established explicit large-integer results for Sun's seven orders. They also gave a reduction for the exceptional progression at \(m=12\). Cooper's earlier working paper \cite[Theorem 1.2]{Cooper} announces the full four-variable result. We give a separate proof of Theorem~\ref{thm:sun}. In particular, we use finite Hecke orbits, a transfer argument on their eigenlines and rational spectral sums to control the cuspidal error. The proof does not assume the validity of Cooper's computations.
+
+Park \cite[Chapter 4]{Thesis} and Kim and Park \cite[Theorem 2.1, Remark 2.2 and Lemma 3.1]{KP} studied the same dyadic construction in connection with the minimum rank. Their formula for sufficiently large \(m\) gives \(r_m=s\) throughout \(d\ge2\). Remark 2.2 of \cite{KP} suggests that the formula may extend to smaller orders. Park \cite[Theorem 1.4]{Park} restates the large-order formula and cites the thesis. Park treats \(d=2,3,4\) together in \cite[Remark 4.2.2(6)]{Thesis} and omits the details of that case. The two unbounded families in Theorem~\ref{thm:rank} contradict the formula at \(d=3,4\). They are consistent with the weaker alternatives in \cite[Theorem 1.5]{Park}. We identify a specific gap in the covering calculation of \cite{KP} in Section~\ref{sec:obstruction}.
+
+Ju \cite{JuOne} classified sums of triangular numbers with one exception, allowing the coefficients to vary. Here the dyadic vector is fixed at each length and the polygonal order varies. To our knowledge the exact classification \eqref{eq:main}, the singleton identities \eqref{eq:one} and the correction \eqref{eq:rank} have not previously been stated. The dyadic construction, the splitting of \(P_m\) into triangular and linear parts and several small-order cases are classical or appear in the cited literature.
+
+\subsection{Organization and finite computations}
+Sections~\ref{sec:obstruction}--\ref{sec:five} prove Theorems~\ref{thm:dyadic} and \ref{thm:one} for \(k\ge5\) independently of the four-variable problem. Section~\ref{sec:obstruction} also gives the lower bounds on the number of exceptions for the shorter sums. Sections~\ref{sec:theta}--\ref{sec:endfour} prove Theorem~\ref{thm:sun} and complete the classification at the remaining lengths. Section~\ref{sec:rank} determines the minimum rank and describes all single coefficients that complete the two exceptional families.
+
+All finite computations have explicit ranges. Section~\ref{sec:checks} gives instructions for reproducing them. No proof relies on a floating-point comparison, a conjectural rank formula or a finiteness bound with an unspecified constant.
+\section{Obstructions at the upper boundary}\label{sec:obstruction}
+For \(k\ge4\) set
+\[
+ q=2^k,\qquad L=m-2,\qquad c=q-L,\qquad T(x)=x(x-1)/2.
+\]
+Write \(N=\sum_i a_iP_m(x_i)\) with positive integral coefficients. Put
+\[
+ S=\sum_i a_i,\qquad A=\sum_i a_iT(x_i),\qquad B=\sum_i a_ix_i .
+\]
+We call \(A\) the layer of the representation. Since \(-T(x)\le x\le1+T(x)\) on \(\Z\),
+\begin{equation}\label{eq:range}
+ N=LA+B,\qquad -A\le B\le S+A,\qquad (L-1)A\le N\le (L+1)A+S.
+\end{equation}
+The reflection \(x_i\mapsto1-x_i\) for all \(i\) preserves \(A\) and sends \(B\) to \(S-B\). We use it to test the feasibility of a pair \((A,B)\). It generally changes \(N\).
+
+\begin{lemma}\label{lem:forbidden}
+None of the pairs in the two columns headed \((A,B)\) in Table~\ref{tab:pairs} occurs for any finite sequence of consecutive dyadic coefficients starting at \(1\).
+\end{lemma}
+\begin{proof}
+Remove the first argument \(x\) and divide the remaining coefficients by two. The resulting pair must be
+\[
+ (A',B')=\big((A-T(x))/2,(B-x)/2\big).
+\]
+Both entries must be integers, \(T(x)\le A\), and \(x^2\le2A+B\), the last inequality following from \(\sum_i a_ix_i^2=2A+B\). These tests give exactly the middle column of Table~\ref{tab:pairs}. Every successor has already been excluded earlier in the table, reading each row from left to right. We may append zero arguments if needed.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Feasibility test after removing the coefficient \(1\).}\label{tab:pairs}
+\begin{tabular}{rcl@{\qquad}rcl}
+\toprule
+\((A,B)\)&\(x\)&Successors&\((A,B)\)&\(x\)&Successors\\
+\midrule
+\((1,0)\)&none&none&\((2,0)\)&0&\((1,0)\)\\
+\((2,1)\)&1&\((1,0)\)&\((3,-1)\)&\(-1\)&\((1,0)\)\\
+\((4,1)\)&1&\((2,0)\)&\((4,2)\)&0&\((2,1)\)\\
+\((4,3)\)&1&\((2,1)\)&\((7,0)\)&\(-2,2\)&\((2,1),(3,-1)\)\\
+\((8,4)\)&\(0,4\)&\((4,2),(1,0)\)&\((9,1)\)&\(-1,3\)&\((4,1),(3,-1)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:gaps}
+If \(k\ge5\) and \(F_{m,k}\) is universal, then \(c=4\) or \(c\ge7\). For every \(k\ge4\) and \(m\ge q-1\), at least two distinct nonnegative integers are missed.
+\end{proposition}
+\begin{proof}
+Here \(S=q-1\). When \(m\ge q+4\), both \(q\) and \(L\) are missed. Indeed \(q<L-1\), so only layer zero could supply \(q\). For \(L\), only layer one is possible, but \((1,0)\) is forbidden.
+
+For the remaining orders first use Table~\ref{tab:miss}, taking its first two rows only for \(q\ge32\). In the first five rows write \(N=aL+b\). The lower bound in \eqref{eq:range} at \(A=a+1\) exceeds \(N\) by \(L-a-1-b\), and \(N\) exceeds the upper bound at \(A=a-2\) by \(L+b-a+3-c\). Both differences are positive in the stated ranges. Hence we need \((a,b)\) or, by reflection on layer \(a-1\), \((a-1,c-1-b)\). In the last row \(S<L<2(L-1)\), leaving only layer one. Lemma~\ref{lem:forbidden} excludes all the listed pairs.
+
+To obtain a second omission for \(m=q-1,\ldots,q+3\), apply the same two inequalities to the following targets. Their margins are positive already at \(q=16\) and increase with \(q\).
+\begin{center}
+\small
+\begin{tabular}{rccccc}
+\toprule
+\(c\)&3&2&1&0&\(-1\)\\
+\midrule
+Second target&\(5L-1\)&\(4L+2\)&\(3L-1\)&\(2L+1\)&\(2L\)\\
+\((a,b)\)&\((5,-1)\)&\((4,2)\)&\((3,-1)\)&\((2,1)\)&\((2,0)\)\\
+\((a-1,c-1-b)\)&\((4,3)\)&\((3,-1)\)&\((2,1)\)&\((1,-2)\)&\((1,-2)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bound \(B\ge-A\) excludes \((1,-2)\). For \((5,-1)\) the first argument must be \(-1\) or \(3\) by the tests in Lemma~\ref{lem:forbidden}. The successors are \((2,0)\) and \((1,-2)\), respectively. The other pairs are in Table~\ref{tab:pairs}.
+\end{proof}
+\begin{table}[htbp]
+\centering\small
+\caption{Omissions for \(q=2^k\ge16\). The first two rows require \(q\ge32\). The lower layer is reflected.}\label{tab:miss}
+\begin{tabular}{rlll}
+\toprule
+\(m\)&Missed integer \(N\)&Possible \(A\)&Required pairs\\
+\midrule
+\(q-4\)&\(9L+1=9q-53\)&8, 9&\((8,4),(9,1)\)\\
+\(q-3\)&\(8L+4=8q-36\)&7, 8&\((7,0),(8,4)\)\\
+\(q-1\)&\(4L+3\)&3, 4&\((3,-1),(4,3)\)\\
+\(q\)&\(2L+1\)&1, 2&\((1,0),(2,1)\)\\
+\(q+1\)&\(2L\)&1, 2&\((1,0),(2,0)\)\\
+\(q+2,q+3\)&\(L\)&1&\((1,0)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The missing step in the earlier covering argument}
+In \cite[pp.~7--9, equations (3.9)--(3.13)]{KP}, the last \(k-3\) arguments are restricted to \(0,1\) in a calculation with exceptional residue classes. The tail then supplies exactly the multiples of \(8\) from \(0\) to \(q-8\). The pairs \((8,4)\) and \((9,1)\), now denoting the layer and the residue of the linear sum modulo \(8\), appear in (3.9) of \cite{KP}. Neither of our targets occurs in the list (3.13) left over after that calculation.
+
+For clarity, let \(s=x_1+2x_2+4x_3\) and restrict the triangular sum of these three variables to the indicated layer. Direct substitution of \(-3\le x_i\le4\) suffices since \(T(x_i)\le9\). In each row the specified residue gives just one possible \(s\).
+\begin{center}
+\small
+\begin{tabular}{crrrr}
+\toprule
+Target & Layer & \(s\bmod8\)& \(s\)&Required tail\\
+\midrule
+\(8L+4,\ c=5\)&8&4&12&\(-8\)\\
+ &7&7&\(-1\)&\(q\)\\
+\(9L+1,\ c=6\)&9&1&9&\(-8\)\\
+ &8&3&\(-5\)&\(q\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the required tail lies one step beyond one of its endpoints. Proposition~\ref{prop:gaps} removes the restriction on the tail arguments. The proof that arbitrary coefficients also fail at these two orders is separate.
+
+\subsection{Lengths below four}\label{sec:short}
+For \(k=2\) the first two omissions for \(m=3,\ldots,8\), in order, are
+\[
+ (4,11),\ (5,7),\ (8,13),\ (4,11),\ (5,10),\ (4,6).
+\]
+For \(k=3\), the corresponding pairs for \(m=4,7,8,9,10,11,12\) are
+\[
+ (14,30),\ (131,146),\ (13,29),\ (14,20),\ (8,17),\ (9,18),\ (8,10).
+\]
+For either length, if \(m\ge2^k+5\), the two numbers \(2^k,2^k+1\) lie below \(m-3\), the smallest value of \(P_m\) exceeding \(1\). Binary arguments cannot reach either. Every omission at length two persists at length one.
+
+For the remaining ternary orders \(3,5,6\) the dyadic form covers \(0,\ldots,150\). This proves universality by the triangular theorem of eight \cite{Bosma}, Ju's pentagonal theorem of \(109\) \cite{Ju}, and the equality of the value sets of \(P_6\) and \(P_3\). Indeed \(P_6(x)=P_3(2x-1)\) and \(P_3(y)=P_3(-1-y)\). For every enumeration here it suffices to form the indicated sumsets up to \(150\) using \(|x|\le18\), since \(P_m(x)\ge x^2\) for \(m\ge4\) and \(P_3(x)=x(x+1)/2\). The program \filename{boundary.py} verifies these finite lists.
+
+\section{Six or more variables}\label{sec:six}
+We treat all \(c\ge4\) together, including \(c=5,6\). Only the first few layers distinguish these two cases from the universal ones. We assume \(k\ge6\) except where a result is explicitly stated for \(k\ge5\).
+\begin{lemma}[Six variables]\label{lem:six}
+Let \(A\ge14000\), \(|B|\le127\), and suppose that \(9\mid B\) and \(A\equiv1\pmod3\) do not hold simultaneously. Then there exist six integers with
+\begin{equation}\label{eq:six}
+ \sum_{i=1}^6 2^{i-1} T(x_i)=A,\qquad
+ \sum_{i=1}^6 2^{i-1} x_i=B .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a pair \(u,v\), write \(b=u+2v\), \(z=u-v\). Then
+\begin{equation}\label{eq:pair}
+ 3(u^2+2v^2)=b^2+2z^2,\qquad
+ (u,v)=\left(\frac{b+2z}{3},\frac{b-z}{3}\right).
+\end{equation}
+The inverse is integral precisely when \(z\equiv b\pmod3\). Pair the six variables in order. The external weights of the pairs are \(w_1=1,w_2=4,w_3=16\). Choose \(b_2,b_3\), set \(b_1=B-4b_2-16b_3\), and put
+\begin{equation}\label{eq:R}
+ R=\frac{3(2A+B)-\sum_iw_i b_i^2}{2}.
+\end{equation}
+The numerator is even. By \eqref{eq:pair} it is enough to represent
+\begin{equation}\label{eq:diagonal}
+ R=z_1^2+4z_2^2+16z_3^2,\qquad z_i\equiv b_i\pmod3.
+\end{equation}
+
+\emph{Choosing the parameters.}
+We arrange that all \(b_i\) are units modulo \(3\), that \(3\mid R\), \(9\nmid R\), and that
+\begin{equation}\label{eq:local}
+ R\equiv1\pmod4\qquad\text{or}\qquad R\equiv4,8\pmod{16}.
+\end{equation}
+If \(3\nmid B\), prescribe \((b_1,b_2,b_3)\equiv(-B,B,B)\pmod3\). If \(3\mid B\), prescribe the same sign \(\epsilon\in\{1,-1\}\) for all three residues. Both prescriptions respect the equation for \(B\) and force \(3\mid R\). In the second case
+\[
+ \sum_i w_i b_i^2\equiv 2\epsilon B-21\pmod9
+\]
+by expanding \((b_i-\epsilon)^2\). If both signs gave \(9\mid R\), subtraction would give \(9\mid4B\) and then \(6A+21\equiv0\pmod9\). This is the excluded case. Hence a suitable sign exists.
+
+With \(C_0=(3(2A+B)-B^2)/2\), we have
+\[
+ R=C_0+4Bb_2-10b_2^2+16Bb_3-64b_2b_3-136b_3^2 .
+\]
+The parity of \(b_2\) changes \(R\) by \(2\) modulo \(4\), so we can arrange \(R\equiv1\) or \(0\pmod4\) according to the parity of \(C_0\). Take \(|b_2|\le2\) in the required class modulo \(6\). If \(4\mid R\), changing the parity of \(b_3\) changes \(R\) by \(8\) modulo \(16\), which gives \eqref{eq:local}.
+
+If \(3\nmid B\), increasing \(b_3\) by \(6\) decreases \(b_1\) by \(96\). The change in \(R\) is \(96(b_1-b_3)-4896\), a multiple of \(16\) and of \(3\) but not of \(9\). Among the three lifts modulo \(18\) of the chosen class modulo \(6\), one can therefore avoid \(9\mid R\). In all cases we can take \(|b_3|\le9\). This gives \(|b_1|\le279\) and
+\[
+ 2R\ge3(28000-127)-(279^2+4\cdot2^2+16\cdot9^2)=4466>0 .
+\]
+
+\emph{Representing \(R\).}
+We use the three-square theorem in the form given in \cite[Theorem 3.3.4]{Three}. A positive integer is a sum of three integral squares exactly when it is not of the form \(4^a(8b+7)\) with \(a,b\ge0\).
+If \(R\equiv4,8\pmod{16}\), then \(R/4\equiv1,2\pmod4\), so that \(R/4=s^2+t^2+(2v)^2\) after a permutation. This gives \(R=(2s)^2+4t^2+16v^2\).
+
+Suppose \(R\equiv1\pmod4\). In any representation \(R=s^2+t^2+v^2\) exactly one argument is odd. If one of the even arguments is divisible by \(4\), we have the desired square factors. Otherwise both are \(2\) modulo \(4\). Since \(3\mid R\) but \(9\nmid R\), none of the arguments is divisible by \(3\). Choose signs so that all three are \(1\) modulo \(3\), put \(d=(s+t+v)/3\), and replace the triple by
+\[
+ (s-2d,t-2d,v-2d).
+\]
+The sum of squares changes by \(-4d(s+t+v)+12d^2=0\). The integer \(d\) is odd, so both even entries are now divisible by \(4\). This again gives the required square factors.
+
+In either case the three \(z_i\) in \eqref{eq:diagonal} are units modulo \(3\), since \(3\mid R\) and \(9\nmid R\). Choose their signs independently to obtain \(z_i\equiv b_i\pmod3\). The inverse in \eqref{eq:pair} gives the linear sum \(B\) and the weighted square sum \(2A+B\), proving \eqref{eq:six}.
+\end{proof}
+
+\begin{proposition}[A smaller threshold]\label{prop:299}
+Lemma~\ref{lem:six} holds with \(299\) in place of \(14000\).
+\end{proposition}
+\begin{proof}
+We retain the representation argument and replace the choice of parameters by a finite check. For each
+\[
+ 299\le A\le346,\qquad -127\le B\le127,
+ \qquad (A\bmod3,B\bmod9)\ne(1,0),
+\]
+try \(-16\le b_2,b_3\le16\), compute \(b_1=B-4b_2-16b_3\) and \(R\) from \eqref{eq:R}, and accept a choice if
+\[
+ 3\nmid b_1b_2b_3,\quad R>0,\quad R\bmod9\in\{3,6\},\quad
+ \text{\eqref{eq:local} holds}.
+\]
+All \(48\cdot255-16\cdot29=11776\) pairs have a choice. For each such pair take one minimizing \(\sum w_i b_i^2\). The smallest resulting \(R\) is \(24\). This is verified in \filename{layers.py}. Holding the \(b_i\) fixed and increasing \(A\) by \(48\) adds \(144\) to \(R\). It preserves all tests as well as the excluded condition. This proves the assertion for every larger \(A\).
+\end{proof}
+
+\begin{remark}
+The check keeps \(B\) as a signed integer. With \(b_2,b_3\) fixed, increasing \(B\) by \(144\) can change \(R\) by \(8\) modulo \(16\). Reducing the two input parameters by the same modulus would require an additional change of the auxiliary variables.
+\end{remark}
+
+\newpage
+\subsection{Covering the first layers}
+Let \(D_A\) be the set of linear sums \(B\) attainable in layer \(A\) with coefficients \(1,2,4,8\). If \(r\) is a residue modulo \(16\), let \(M_A(r)\) and \(H_A(r)\) be the least and greatest elements of \(D_A\) in that residue.
+
+\begin{calculation}\label{calc:small}
+For \(0\le A\le12\) every residue occurs, and the maximum of \(H_A(r)-M_A(r)\) is \(32\). For \(1\le A\le12,\ 0\le r<16,\ 4\le c\le19\), the only positive values of
+\begin{equation}\label{eq:join}
+ M_A(r)-H_{A-1}(r-c)-c
+\end{equation}
+are given below.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+\(c\)&\(A\)&\(r\)&\(M_A(r)\)&\(H_{A-1}(r-c)\)&Excess\\
+\midrule
+5&8&4&20&\(-1\)&16\\
+6&9&1&17&\(-5\)&16\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{calculation}
+\begin{proof}
+Enumerate \((x_1,x_2,x_3,x_4)\) in \([-4,5]^4\), putting its linear sum in \(D_A\) whenever its triangular sum is at most 12. Since \(T(-5)=T(6)=15\), this enumeration is complete. Taking minima and maxima in each residue and subtracting gives the table.
+\end{proof}
+
+Fix a residue \(u\) for \(N\) modulo \(16\), and in layer \(A\) choose \(r=u-LA\bmod16\). The remaining coefficients \(16,32,\ldots,q/2\), with arguments in \(\{0,1\}\), supply all multiples of \(16\) from \(0\) to \(q-16\). Using the two extreme linear sums gives every integer congruent to \(u\) in
+\begin{equation}\label{eq:layer}
+ [LA+M_A(r),\,LA+H_A(r)+q-16].
+\end{equation}
+Indeed the starts of the two progressions are at most \(32\le q\) apart. The preceding layer requires residue \(r+L\equiv r-c\pmod{16}\). The first point of \eqref{eq:layer} minus the preceding last point equals \(16\) plus \eqref{eq:join}. Raising \(c\) by \(16\) decreases \eqref{eq:join} by \(16\). Thus, for all \(c\ge4\), every step between consecutive layers is at most \(16\) except for the two entries in Calculation~\ref{calc:small}.
+
+\begin{proposition}[The two gaps]\label{prop:singlelow}
+For \(k\ge5,\ c\ge4\), the only omissions below \(12L\) are \(8L+4\) if \(c=5\) and \(9L+1\) if \(c=6\). There are none for other \(c\).
+\end{proposition}
+\begin{proof}
+The progression argument just given works also at \(q=32\), since the maximal width is \(32\). Fix \(u\). Layer zero starts at the least nonnegative representative of \(u\), and layer \(12\) ends at or beyond \(12L-12+q-16>12L\). For any target in this residue below \(12L\), choose the first layer whose right endpoint reaches it. If the target lies before the left endpoint, it must lie strictly between the preceding right endpoint and this left endpoint. This reasoning requires no monotonicity of the endpoints.
+
+Only a step of \(32\) can leave a gap, and it skips just one point of the residue class. That point is \(LA+M_A(r)-16\). The two rows give
+\[
+ \begin{aligned}
+ c=5:\ &8L+20-16=8q-36,\\
+ c=6:\ &9L+17-16=9q-53 .
+ \end{aligned}
+\]
+Each lies below \(12L\). Proposition~\ref{prop:gaps} and Table~\ref{tab:miss} rule out all representations of these points, including those with nonbinary tail arguments.
+\end{proof}
+\begin{calculation}\label{calc:middle}
+The coefficients \(1,2,4,8,16\) realize every pair
+\(12\le A<14000,\ 0\le B\le31\).
+\end{calculation}
+\begin{proof}
+Start with the set \(\{(0,0)\}\). For each \(w=1,2,4,8,16\) in turn, replace the current set by
+\[
+ \{(a+wT(x),b+wx):(a,b)\text{ in the current set},\
+                  x\in\Z,\ a+wT(x)<14000\}.
+\]
+It suffices to take \(|x|\le170\). Since \(T\ge0\), discarding the larger layers is exact. Testing the indicated rectangle in the final set gives \(447616\) hits and no misses.
+
+For a separate verification fix the fifth argument \(t\) and the linear sum \(d\) of the second pair. Put \(b=B-16t-4d\). By \eqref{eq:pair} it suffices to find
+\[
+ z_1^2+4z_2^2=3A+\frac{3B-48t^2-b^2-4d^2}{2},
+ \qquad (z_1,z_2)\equiv(b,d)\pmod3 .
+\]
+The ranges \(|t|\le4,\ |d|\le6,\ |z_1|\le206,\ |z_2|\le103\) supply a witness for every pair. The program substitutes each recovered five-tuple into both original sums.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:dyadic} and \ref{thm:one} for \(k\ge6\)]
+Proposition~\ref{prop:gaps} treats \(c\le3\), and Proposition~\ref{prop:singlelow} settles \(N<12L\) for \(c\ge4\). It remains to cover all \(N\ge12L\) for \(c\ge4\). Write \(N=LA+B\), \(0\le B<L\). For \(12\le A<14000\), realize \(A\) and the least residue of \(B\) modulo \(32\) with the first five coefficients by Calculation~\ref{calc:middle}. The remaining multiple of \(32\) is between \(0\) and \(q-32\), so the tail supplies it with binary arguments.
+For \(A\ge14000\) and \(k=6\) we have \(L\le60\). Apply Lemma~\ref{lem:six} to \((A,B)\), except that in the excluded case we use \((A+1,B-L)\). The new first coordinate is \(2\) modulo \(3\) and \(|B-L|\le60\), with \(N\) unchanged.
+
+For \(k\ge7\) take the least residue \(b\) of \(B\) modulo \(128\). Choose \(x_7=1\) if \(3\mid b\) and \(x_7=0\) otherwise. Then \(b-64x_7\) is a unit modulo \(3\) of absolute value at most \(127\). Apply the lemma to \((A,b-64x_7)\), then supply \(B-b\) with the coefficients starting at \(128\). When \(k=7\) this difference is zero. These extra arguments leave \(A\) unchanged.
+\end{proof}
+
+Only the layers \(12\) through \(298\) in Calculation~\ref{calc:middle} are needed if Proposition~\ref{prop:299} is used. We kept the longer calculation to allow a verification based solely on the analytic threshold in Lemma~\ref{lem:six}.
+
+\section{Five variables}\label{sec:five}
+Here \(q=32\) and \(1\le L=m-2\le28\) for \(c\ge4\). We first handle the universal orders \(3\le m\le27\) and \(m=30\). Section~\ref{sec:fiveone} adapts both constructions to the orders \(28,29\) with a single exception.
+\subsection[Common translation when 4 does not divide m]{A common translation for \(4\nmid m\)}
+\begin{lemma}\label{lem:center}
+If \(G\ge0\) and \(G\equiv24\pmod{32}\), there is a vector \(\mathbf y\in\Z^5\) with
+\[
+ \sum_{i=1}^5 2^{i-1}y_i=0,\qquad
+ \sum_{i=1}^5 2^{i-1}y_i^2=2G.
+\]
+Consequently \(31P_m(t)+LG\) is represented by \(F_{m,5}\) for every integer \(t\).
+\end{lemma}
+\begin{proof}
+The integer \(3G/8\) is \(1\) modulo \(4\). By the three-square theorem write
+\[
+ 3G/8=u^2+v^2+(2w)^2,\qquad 3G/2=(2u)^2+4v^2+16w^2.
+\]
+The numbers \(2u,v,w\) are either all units modulo \(3\) or all divisible by \(3\). Take \(y_1=-4w\), and for \((y_2,y_3)\) and \((y_4,y_5)\) in \eqref{eq:pair} take respectively
+\[
+ (b_1,z_1)=(-2w,\pm2u),\qquad (b_2,z_2)=(w,\pm v).
+\]
+Choose the signs to make \(z_i\equiv b_i\pmod3\). The linear sum is \(-4w-4w+8w=0\), and the square sum is
+\[
+ 16w^2+\tfrac23(4w^2+2z_1^2)+\tfrac83(w^2+2z_2^2)
+ =\tfrac43(16w^2+z_1^2+4z_2^2)=2G.
+\]
+Expanding \(P_m(t+y_i)\) now gives the assertion.
+\end{proof}
+
+We need \(31P_m(t)+24L\equiv N\pmod{32L}\). First choose \(t_0\) modulo \(L\) using \(P_m(t)\equiv t\pmod L\) and \((31,L)=1\). Take \(t=t_0+Lj\) if \(4\mid L\), or \(t=t_0+2Lj\) if \(L\) is odd. These are the two cases when \(4\nmid m\). For distinct \(0\le j,j'<32\), write \(a=t-t'\). Then
+\[
+ \frac{P_m(t)-P_m(t')}{L}=\frac aL+\frac{a(t+t'-1)}2.
+\]
+When \(4\mid L\), the first term has 2-adic valuation \(v_2(j-j')\) and the second has higher valuation. When \(L\) is odd, \(t+t'-1\) is odd and the roles reverse. In either case the quotient is nonzero modulo \(32\). Thus we obtain all 32 lifts. Moreover \(64L\) is a period of \(P_m(t)\) modulo \(32L\), by expansion.
+
+For each residue \(N\bmod32L\) take the least \(31P_m(t)\) among suitable \(|t|\le32L\). Let \(K_m^{(5)}\) be the largest of these minima. If \(N>K_m^{(5)}\), then \(G=(N-31P_m(t))/L\) satisfies Lemma~\ref{lem:center}. The finite endpoints appear in Table~\ref{tab:k5}.
+
+\subsection[Ternary transfer when 4 divides m]{A ternary transfer for \(4\mid m\)}
+The remaining orders are \(4,8,12,16,20,24\). Set \(h=(m-2)/2,\ b=(h-1)/2,\ r=-b\), and \(Q_3(x,y,z)=x^2+2y^2+4z^2\). The identity \(hP_m(x)=(hx-b)^2-b^2\) reduces the problem to
+\begin{equation}\label{eq:five}
+ \begin{gathered}
+ D=hN+31b^2=u^2+2v^2+4Q_3(\mathbf y),\\
+ u\equiv v\equiv y_1\equiv y_2\equiv y_3\equiv r\pmod h .
+ \end{gathered}
+\end{equation}
+In this subsection \(p\) is the multiplier specified in Table~\ref{tab:adjust}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Adjustment bounds and ternary transfers. A sign class permits independent changes of sign in all coordinates.}\label{tab:adjust}
+\begin{tabular}{rrrrrrr}
+\toprule
+\(m\)&\(h\)&\(p\)&\(C\)&\(32p^2\)&Sign classes&Matrices\\
+\midrule
+4&1&1&27&32&1&identity\\
+8&3&11&100\,467&3\,872&3&1\\
+12&5&11&186\,712&3\,872&6&2\\
+16&7&11&642\,200&3\,872&6&3\\
+20&9&67&46\,752\,024&143\,648&17&6\\
+24&11&43&29\,427\,352&59\,168&18&7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{calculation}\label{calc:transfer}
+For each row of Table~\ref{tab:adjust} the following assertions hold.
+\begin{enumerate}
+\item For any \(D\) there exist \(u,v\equiv r\pmod h\) such that \(a=u^2+2v^2\le C\) and \(D-a\equiv 4p^2j\pmod{32p^2}\) for some \(j\in\{1,2,3\}\). When \(h=7\), one can also require \(49\nmid D-a\).
+\item Suppose \(h>1\), \(J=\diag(1,2,4)\), \(Q_3(\mathbf v)\equiv7\pmod h\), and \(\gcd(v_1,v_2,v_3,h)=1\). There is a matrix \(U\) from the block for \(h\) in Table~\ref{tab:mat} and diagonal sign matrices \(E_1,E_2\) with
+\begin{equation}\label{eq:transfer}
+ U^\T JU=p^2J,\qquad E_2UE_1\mathbf v\equiv p(1,1,1)^\T\pmod h .
+\end{equation}
+\end{enumerate}
+\end{calculation}
+\begin{proof}
+For the first assertion initialize \(32p^2\) empty sets. For every \(u,v\equiv r\pmod h\) with \(a=u^2+2v^2\le C\), insert \(a\) in the three sets indexed by \(a+4p^2j\bmod32p^2\). Enumeration over \(|u|,|v|\le\lfloor\sqrt C\rfloor\) leaves no empty set. For \(h=7\) each set contains at least two residues modulo \(49\), so one value avoids \(D\bmod49\).
+
+For the second assertion check the matrix product in \eqref{eq:transfer} exactly. Enumerate triples with entries between \(0\) and \((h-1)/2\) under the stated norm and gcd constraints. The counts are the sign-class counts in Table~\ref{tab:adjust}. For each triple test the eight input signs and all matrices in the block until the three outputs are each \(\pm p\bmod h\). All triples pass. A separate check without sign reduction uses \(12,30,48,108,110\) input vectors respectively.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Integral matrices for \eqref{eq:transfer}. Each data row gives the three consecutive rows of one matrix. Blank entries in the first two columns repeat the preceding parameters.}\label{tab:mat}
+\setlength{\tabcolsep}{5.7pt}
+\begin{tabular}{rr@{\qquad}rrr@{\qquad}rrr@{\qquad}rrr}
+\toprule
+\(h\)&\(p\)&\multicolumn{3}{c}{Row 1}&\multicolumn{3}{c}{Row 2}&\multicolumn{3}{c}{Row 3}\\
+\midrule
+3&11&7&$-4$&16&2&$-9$&$-8$&4&4&$-5$\\
+\midrule
+5&11&7&$-4$&16&2&$-9$&$-8$&4&4&$-5$\\
+&&7&$-12$&0&6&7&0&0&0&11\\
+\midrule
+7&11&7&$-4$&16&2&$-9$&$-8$&4&4&$-5$\\
+&&11&0&0&0&$-11$&0&0&0&$-11$\\
+&&11&0&0&0&$-7$&12&0&$-6$&$-7$\\
+\midrule
+9&67&65&$-20$&16&10&33&$-80$&4&40&35\\
+&&35&$-16$&112&8&$-63$&$-28$&28&14&$-31$\\
+&&35&$-80$&16&40&33&$-20$&4&10&65\\
+&&29&$-32$&112&32&$-33$&$-52$&20&38&1\\
+&&31&$-84$&0&42&31&0&0&0&67\\
+&&19&$-8$&128&44&$-15$&$-28$&8&46&1\\
+\midrule
+11&43&39&$-12$&32&6&$-25$&$-48$&8&24&$-21$\\
+&&11&$-16$&80&8&$-39$&$-20$&20&10&$-7$\\
+&&21&$-48$&$-32$&24&25&$-12$&8&$-6$&39\\
+&&43&0&0&0&$-7$&60&0&$-30$&$-7$\\
+&&11&$-48$&48&24&$-7$&$-36$&12&18&25\\
+&&5&$-56$&32&20&$-9$&$-44$&16&10&25\\
+&&5&$-40$&64&28&$-9$&$-20$&8&22&25\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:five}
+For each row of Table~\ref{tab:adjust}, \(F_{m,5}\) represents every \(N>K_m^{(5)}=\lceil C/h\rceil\).
+\end{proposition}
+\begin{proof}
+Choose \(u,v\) by Calculation~\ref{calc:transfer}. Then \(D>C\) and
+\[
+ R=\frac{D-u^2-2v^2}{4p^2}>0,\qquad
+ R\equiv1,2,3\pmod8,\qquad p^2R\equiv7r^2\pmod h .
+\]
+The last congruence uses \(D-u^2-2v^2\equiv28r^2\pmod h\) and \(h\) odd. Since \(2R\equiv2,4,6\pmod{16}\), the three-square theorem gives \(2R=s^2+t^2+w^2\). We may arrange \(s\equiv t\pmod4\) and \(w\) even. If two entries are odd, put them first and choose signs. If all are even, two agree modulo \(4\). Thus
+\[
+ \mathbf z=\big((s+t)/2,\ w/2,\ (s-t)/4\big)^\T
+ \in\Z^3,\qquad Q_3(\mathbf z)=R.
+\]
+When \(h=1\) this suffices. Otherwise \(p,r\) are units modulo \(h\). If \(h\ne7\), then \(R\) is a unit as well. When \(h=7\), the additional condition \(49\nmid D-a\) gives \(49\nmid R\). In either case \(\gcd(z_1,z_2,z_3,h)=1\). Apply \eqref{eq:transfer} to \(\mathbf v\equiv pr^{-1}\mathbf z\pmod h\). Then \(\mathbf y=E_2UE_1\mathbf z\) has norm \(p^2R\) and each entry is \(r\bmod h\). This proves \eqref{eq:five}. Adding \(b\) to each of the five coordinates and dividing by \(h\) gives the required arguments.
+\end{proof}
+
+\subsection{The finite five-variable intervals}
+\begin{table}[htbp]
+\centering\small
+\caption{Inclusive endpoints for the five-variable verification.}\label{tab:k5}
+\begin{tabular}{rr@{\hspace{44pt}}rr}
+\toprule
+\(m\)&\(K_m^{(5)}\)&\(m\)&\(K_m^{(5)}\)\\
+\midrule
+3&15\,376&16&91\,743\\
+4&27&17&48\,677\,843\\
+5&326\,802&18&16\,197\,376\\
+6&251\,968&19&71\,371\,300\\
+7&1\,622\,695&20&5\,194\,670\\
+8&33\,489&21&103\,716\,886\\
+9&4\,846\,881&22&31\,654\,720\\
+10&2\,019\,712&23&141\,123\,563\\
+11&10\,656\,498&24&2\,675\,214\\
+12&37\,343&25&183\,550\,597\\
+13&20\,128\,300&26&54\,722\,688\\
+14&6\,826\,944&27&234\,873\,174\\
+15&32\,981\,985&30&86\,924\,992\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{calculation}\label{calc:k5}
+For each order in Table~\ref{tab:k5}, every \(0\le N\le K_m^{(5)}\) is represented by \(F_{m,5}\).
+\end{calculation}
+\begin{proof}
+For \(K=K_m^{(5)}\), let \(V=\{P_m(x):x\in\Z,\ P_m(x)\le K\}\). It suffices to use \(|x|\le\lfloor\sqrt{2K}\rfloor+3\), since \(P_3(x)=x(x+1)/2\) and \(P_m(x)\ge x^2\) for \(m\ge4\). Let \(V_0\) be the first \(\min(42,|V|)\) distinct values in increasing order. Using \(\lambda V=\{\lambda v:v\in V\}\) and ordinary sumsets, compute
+\[
+ ([0,K]\cap\Z)\setminus\
+ \bigcup_{s\in4V_0+8V_0+16V_0}\big(s+V+2V\big).
+\]
+In all 26 cases the difference is empty. The total number of pairs \((m,N)\), including \(N=0\), is \(1\,060\,522\,812\). Every shift is a genuine three-term value. Completeness of the list of shifts is unnecessary for this inclusion. Further checks use \(V+4V\) and \(V+8V\) instead.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dyadic} at length five]
+Lemma~\ref{lem:center} and the translation argument, or Proposition~\ref{prop:five}, cover every integer beyond the endpoint in Table~\ref{tab:k5}. Calculation~\ref{calc:k5} covers the remaining interval. Proposition~\ref{prop:gaps} excludes all other orders.
+\end{proof}
+
+\subsection{The two single exceptions at length five}\label{sec:fiveone}
+At \(q=32\) Proposition~\ref{prop:singlelow} already gives both gaps. For \(m=28\), the two progressions in the critical residue end and begin at \(219\) and \(251\), respectively. For \(m=29\) the corresponding endpoints are \(204\) and \(236\). Their midpoints are the two omissions.
+
+The adjacent integers have short representations. For example,
+\[
+\begin{aligned}
+ F_{28,5}(-2,-1,-1,1,0)&=234,& F_{28,5}(-2,-2,0,1,0)&=236,\\
+ F_{29,5}(-2,0,2,1,1)&=219,& F_{29,5}(-2,1,2,1,1)&=221 .
+\end{aligned}
+\]
+More generally, Calculation~\ref{calc:middle} covers all \(12L\le N<14000L\) at both orders, since the remainder modulo \(L\) is already in \([0,31]\). Beyond this interval the six-variable construction is unavailable. We use the two different methods of Sections~4.1 and 4.2 to complete the proof.
+
+\newpage
+
+\begin{calculation}\label{calc:one}
+The upper bounds and finite complements for the exceptional orders are
+\[
+\begin{array}{c|r|c}
+ m&K_m^{(5)}&[0,K_m^{(5)}]\cap\mathcal E_{m,5}\\
+ \hline
+ 28&18\,526\,309&\{235\}\\
+ 29&293\,512\,464&\{220\}
+\end{array}
+\]
+At \(m=29\) the translation bound is \(K_{29}^{(5)}\). At \(m=28\) both assertions of Calculation~\ref{calc:transfer} hold with
+\[
+ (h,b,r,p,C)=(13,6,-6,97,240\,842\,008).
+\]
+In the second assertion use the matrix list generated below in place of Table~\ref{tab:mat}.
+\end{calculation}
+\begin{proof}
+For \(m=29\), take \(L=27\). Computing the minima of \(31P_{29}(t)\) by the residue of \(31P_{29}(t)+24L\) over \(-864\le t\le864\) gives all \(864\) classes modulo \(32L\). The largest minimum is \(293\,512\,464\).
+
+For \(m=28\), the first assertion of Calculation~\ref{calc:transfer} uses \(32p^2=301\,088\) classes. Enumerate \(u,v\equiv-6\pmod{13}\) with \(a=u^2+2v^2\le C\). Mark \(a+4p^2j\) modulo \(32p^2\) for \(j=1,2,3\). All classes are marked. The endpoint is \(\lceil C/13\rceil=18\,526\,309\).
+
+Here is a short algorithm specifying the entire matrix list. Write \(\langle x,y\rangle=x^\T Jy\), where \(J=\diag(1,2,4)\). For \(i=1,2,3\) enumerate
+\[
+ V_i=\{x\in[-2p,2p]^3\cap\Z^3:Q_3(x)=2^{i-1}p^2\}.
+\]
+One can loop over the first two entries and test whether the remaining norm divided by \(4\) is a nonnegative integral square. Keep all triples of pairwise orthogonal columns from \(V_1,V_2,V_3\) with first column entrywise nonnegative. This gives \(112\) matrices satisfying \(U^\T JU=p^2J\). For each of the \(182\) triples \(z\in\{0,\ldots,12\}^3\) with \(p^2 Q_3(z)\equiv7r^2\pmod{13}\), loop over these matrices and the eight input signs. In every case some \(UE_1z\) has all entries congruent to \(\pm r\) modulo \(13\). Choosing the output signs gives the required transfer directly. Equivalently, normalize by \(pr^{-1}\) as in Proposition~\ref{prop:five}. This leaves \(28\) sign classes.
+
+Finally apply the sumset test of Calculation~\ref{calc:k5} to each interval after deleting the indicated point. This covers both complements of the proposed gaps within the intervals. A second computation uses \(V+4V\) and translates by \(2P_m(x)+8P_m(y)+16P_m(z)\) with \(|x|,|y|,|z|\le14\). The proposed gaps themselves are excluded by Table~\ref{tab:miss}. The program \filename{exceptions.py} checks the two intervals, comprising \(312\,038\,775\) targets including both omissions, and the two upper-tail certificates.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one} at length five]
+For \(m=29\), \(4\nmid m\) and \(\gcd(27,31)=1\), so the translation argument applies above the endpoint. For \(m=28\), the proof of Proposition~\ref{prop:five} applies with the new certificate, since \(13\) is prime to \(7pr\). Thus no further integer is missed. Theorem~\ref{thm:dyadic} at length five and Proposition~\ref{prop:gaps} exclude any other singleton.
+\end{proof}
+
+\clearpage
+\section{The four-variable problem and its theta series}\label{sec:theta}
+We turn to Theorem~\ref{thm:sun}. Counting representations gives access to a main term and a cuspidal error. We isolate both using only the Hecke orbits generated by the theta series under consideration. Two features need particular care. For \(m=11\) the square completion alone does not select the required residue class. For \(m=14\) an operator used in the error estimate has a two-dimensional kernel.
+
+For the rest of the four-variable argument \(m\) belongs to
+\(\mathcal S=\{7,9,10,11,12,13,14\}\). Write \(R_m(n)\) for the number of ordered integral representations of \(n\) by \(F_{m,4}\). In Sections~\ref{sec:theta}--\ref{sec:endfour} the letter \(q\) denotes \(e^{2\pi iz}\), with \(z\) in the upper half-plane. Set
+\[
+ Q_4(X)=X_1^2+2X_2^2+4X_3^2+8X_4^2,\qquad
+ \Theta_r(z)=\sum_{\substack{X\in\Z^4\\ X_i\equiv r\pmod M\ \forall i}}q^{Q_4(X)} .
+\]
+Let \(a_j(f)=[q^j]f\) and let \(U_b\) act by \(a_j(U_b f)=a_{bj}(f)\). The parameters in Table~\ref{tab:square} satisfy
+\begin{equation}\label{eq:square}
+ (Mx-r_0)^2=\beta P_m(x)+r_0^2,\qquad \beta n+15r_0^2=p_0t .
+\end{equation}
+The last column lists representatives of \((\Z/M\Z)^\times/\{\pm1\}\). Since the substitution in \eqref{eq:square} is a bijection onto a fixed class and \(\Theta_{-r}=\Theta_r\), we have
+\[
+ R_m(n)=a_t(A_{r_0}),\qquad A_r=U_{p_0}\Theta_r .
+\]
+There is no factor of two in this identity.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Square completions and residue representatives.}\label{tab:square}
+\begin{tabular}{rrrrrll}
+\toprule
+\(m\)&\(M\)&\(r_0\)&\(\beta\)&\(p_0\)&\(t=t(n)\)&Representatives\\
+\midrule
+7&10&3&40&5&\(8n+27\)&1, 3\\
+9&14&5&56&1&\(56n+375\)&1, 3, 5\\
+10&8&3&16&1&\(16n+135\)&1, 3\\
+11&18&7&72&3&\(24n+245\)&1, 5, 7\\
+12&5&2&5&5&\(n+12\)&1, 2\\
+13&22&9&88&1&\(88n+1215\)&1, 3, 5, 7, 9\\
+14&12&5&24&3&\(8n+125\)&1, 5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The components}
+For \(m=9,10,13\) put \(f=\sum_r A_r\). Each summand of \(\Theta_r\) has exponent \(15r^2\bmod\beta\), and these classes are distinct as \(r\) runs through the listed representatives. Thus \(R_m(n)=a_t(f)\).
+
+For \(m=11\) all three \(A_r\) are supported on \(j\equiv5\pmod{24}\). For \(s\in\{2,5,8\}\) define
+\begin{equation}\label{eq:sieve11}
+ a_j(f_s)=\sum_{\substack{r\in\{1,5,7\}\\r^2\equiv sj\pmod9}}a_j(A_r).
+\end{equation}
+The three squares are \(1,7,4\bmod9\), respectively. There is a unique choice \(s\equiv4t^{-1}\pmod9\) in the indicated set, and \(R_{11}(n)=a_t(f_s)\). Already at \(n=0\) the unsieved sum would give \(2\) in place of \(1\).
+
+For \(m=7,12,14\) put \(F_\pm=A_1\pm A_{r_0}\). Take \(\nu=0\) except when \(m=12\), where for now we assume \(16\nmid t\) and put \(\nu=v_2(t)\in\{0,1,2,3\}\). Write \(f_{\pm,\nu}\) for the odd-index part of \(U_{2^\nu}F_\pm\). Then
+\begin{equation}\label{eq:two}
+ 2R_m(n)=a_j(f_{+,\nu})-a_j(f_{-,\nu}),\qquad j=t/2^\nu .
+\end{equation}
+In the single-component cases set \(j=t\). The excluded progression will be handled by descent.
+
+\subsection{Modularity and the sieve}
+Put \(\mathcal N=32M^2\) and use the weight-two slash operator with the determinant factor. For \(\gamma=\smallmat{a}{b}{c}{d}\in\Gamma_0(\mathcal N)\),
+\begin{equation}\label{eq:theta}
+ \Theta_r|_2\gamma=\Theta_{ar}.
+\end{equation}
+Indeed, split \(Q_4\) into the two binary forms with Gram matrices \(G=\diag(2,4)\) and \(\diag(8,16)\). In the theta transformation of Shimura given in \cite[Theorem 2.4]{KOY}, use
+\[
+ A=M^2G,\qquad N_0=\mathcal N,\qquad
+ h_0=(\mathcal N r/M)(1,1)^\T .
+\]
+Here \(N_0A^{-1}=32G^{-1}\) is even integral and \(Ah_0\equiv0\pmod{N_0}\). With the theta variable \(h_0+N_0v\) the exponent is the original binary form evaluated at \(r(1,1)^\T+Mv\). In particular \(A[h_0]/(2N_0^2)\) is integral, so the phase is one. The product of the two determinant characters is trivial, since their discriminants multiply to a square supported on primes dividing \(\mathcal N\). This proves \eqref{eq:theta}, with holomorphy at the cusps.
+
+For a prime \(p\mid\mathcal N\), \(U_p\) preserves this family transformation. In weight two it is the sum of slash actions by \(B_i=\smallmat{1}{i}{0}{p}\), \(0\le i<p\). Choose \(i'\equiv(b+id)/(a+ic)\pmod p\). The matrix \(B_i\gamma B_{i'}^{-1}\) lies in \(\Gamma_0(\mathcal N)\), its upper left entry is \(a+ic\equiv a\pmod M\), and \(i\mapsto i'\) is a permutation.
+
+Let \(S_{l,u}\) retain indices congruent to \(u\bmod l\). If \(l^2\mid\mathcal N\), \(M\mid\mathcal N/l\), and \(g_r\) transforms as in \eqref{eq:theta}, then
+\begin{equation}\label{eq:sieve}
+ (S_{l,u}g_r)|_2\gamma=S_{l,a^2u}g_{ar}.
+\end{equation}
+To see this, average the translates by \(R_t=\smallmat{1}{t/l}{0}{1}\), \(t\bmod l\), with weights \(l^{-1}\exp(-2\pi\mathrm i\,tu/l)\). For \(t'\equiv d^2t\pmod l\) the upper right entry of \(R_t\gamma R_{t'}^{-1}\) is
+\[
+ b+(dt-at')/l-ctt'/l^2\in\Z.
+\]
+The lower left entry is \(c\), and the upper left is \(a+tc/l\equiv a\pmod M\). Reindexing by \(t\equiv a^2t'\pmod l\) proves \eqref{eq:sieve}. For a single form of trivial character at level \(\mathcal N\), only \(l^2\mid\mathcal N\) is needed. These finite rational translations preserve holomorphy at the cusps.
+
+For \(m=11\), \(9^2\mid10368\) and \(18\mid10368/9\). The simultaneous action \((r,j)\mapsto(ar,a^2j)\) preserves \eqref{eq:sieve11}, proving that each \(f_s\) has trivial character. The direct sums and the plus components also have trivial character. On a minus component the character records whether \(\gamma\) interchanges the two representatives. For \(m=7,12\) it is the quadratic character modulo 5. For \(m=14\) it takes \(1\) on \(\pm1\bmod12\) and \(-1\) on \(\pm5\bmod12\). The odd-index sieve preserves these characters. Thus every component \(f\) belongs to \(M_2(\Gamma_0(\mathcal N),\chi)\) for a real character \(\chi\), extended by zero at nonunits.
+
+\section{Finite Hecke modules and the main term}\label{sec:hecke}
+We fix one component \(f\). Use the arithmetic normalization of the Hecke operators, including \(T_p=U_p\) for \(p\mid\mathcal N\). We use the standard relations \cite{Stein}
+\begin{equation}\label{eq:hecke}
+ a_i(T_b g)=\sum_{d\mid(b,i)}d\chi(d)a_{bi/d^2}(g),\qquad
+ T_bT_j=\sum_{d\mid(b,j)}d\chi(d)T_{bj/d^2}.
+\end{equation}
+In particular \(a_1(T_b g)=a_b(g)\), the operators commute, and the orbit under consideration has zero constant term at infinity.
+
+\subsection{Two coefficient spaces}
+Let \(\ii\) consist of the positive integers reducing to unit squares modulo \(l\), and \(\jj\) of those in the coset of \(h\) times the unit squares, with \(l,h\) as in Table~\ref{tab:ranks}. We have \(h^2\in\ii\). The support of \(f\) lies in \(\jj\) by Table~\ref{tab:square} and the sieves. For example, at \(m=13\) the allowed residues modulo \(88\) are \(15,23,31,47,71\).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Levels, support data, coefficient bounds and ranks. The order at \(m=11\) is \(s=2,5,8\). Pairs are in the order \(+,-\), with \(\nu=0,1,2,3\) successively at \(m=12\).}\label{tab:ranks}
+\begin{tabular}{rrrrrrl}
+\toprule
+\(m\)&\(\mathcal N\)&\(l\)&\(h\)&\(B_0\)&\(|I|=|J|\)&\(d\)\\
+\midrule
+7&3200&8&3&960&120&\(8,10\)\\
+9&6272&56&15&1792&96&38\\
+10&2048&8&7&512&64&22\\
+11&10368&24&5&3456&144&\(40,39,40\)\\
+12&800&2&1&240&120&\((6,6),(2,2),(2,0),(2,0)\)\\
+13&15488&88&15&4224&240&113\\
+14&4608&8&5&1536&192&\(23,24\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Define
+\[
+ V=\spn_\C\{T_i f:i\in\ii\},\qquad
+ W=\spn_\C\{T_j f:j\in\jj\}.
+\]
+Every prime dividing \(l\) divides \(\mathcal N\), so a nonzero term in \eqref{eq:hecke} divides out only a unit square modulo \(l\). Thus \(V,W\) are supported on \(\jj,\ii\), respectively. Operators indexed by \(\ii\) preserve both spaces, and those indexed by \(\jj\) map each into the other.
+
+\begin{lemma}\label{lem:trunc}
+Put
+\[
+ \mu=\mathcal N\prod_{p\mid\mathcal N}(1+1/p),\qquad
+ B_0=\lfloor\mu/6\rfloor,\qquad I=\ii\cap[1,B_0],\quad J=\jj\cap[1,B_0].
+\]
+Then
+\[
+ \dim V=\dim W=\rank\mathsf B,\qquad
+ \mathsf B=(a_j(T_i f))_{j\in J,i\in I}.
+\]
+\end{lemma}
+\begin{proof}
+For \(g\) of weight two with our character, \(g^2\) has trivial character. If the coefficients of \(g\) through \(B_0\), including the constant, vanish and \(g\ne0\), take the product of \(g^2|_4\gamma\) over \(\Gamma_0(\mathcal N)\backslash\SL_2(\Z)\). It is a nonzero holomorphic form of weight \(4\mu\) on the full modular group. The identity coset gives order at infinity at least \(2(B_0+1)>\mu/3\), contradicting the valence formula. Consequently the coefficient maps on \(I\) for \(W\) and on \(J\) for \(V\) are injective.
+
+Every coefficient functional \(a_i|_W\) with \(i\in\ii\) is therefore a linear combination of those with indices in \(I\). Evaluate this relation on \(T_j f\), \(j\in J\), and use \(a_i(T_j f)=a_j(T_i f)\). Even the columns indexed beyond the cutoff lie in the column space of \(\mathsf B\). Injectivity on \(V\) gives the first dimension formula. Interchanging the two spaces gives the second.
+\end{proof}
+
+\subsection{An Eisenstein projector}
+For \((b,\mathcal N)=1\), on the cusp space we use
+\begin{equation}\label{eq:petersson}
+ T_b^*=\chi(b)T_b,\qquad
+ \|T_b\|_{\rm Pet}\le\tau(b)\sqrt b ,
+\end{equation}
+where \(\tau\) counts positive divisors. The first equality is the Petersson adjoint formula for a real character \cite[Theorem 12.3 and Corollaries 12.4--12.5]{Suth}. It makes these operators normal. By newform theory, oldforms have the same good eigenvalues as the corresponding newforms \cite{Stein}. At a good prime the local roots have absolute value \(\sqrt p\) by the Ramanujan--Petersson bound \cite{Deligne}. The eigenvalue at \(p^a\) is bounded by \((a+1)p^{a/2}\) by the Hecke recursion. Multiplicativity and normality give the norm estimate.
+
+\begin{table}[htbp]
+\centering\small
+\caption{A good prime \(\ell\) detecting the Eisenstein space. The last row gives the nonzero main-term coefficient. On a minus component set \(\alpha=0\).}\label{tab:main}
+\begin{tabular}{c@{\quad}rrrrrrr}
+\toprule
+\(m\)&7&9&10&11&12&13&14\\
+\midrule
+\(f_*\)&40&56&32&72&20&88&48\\
+\(\ell\)&41&113&97&73&41&89&97\\
+\(\alpha\)&\(1/24\)&\(1/672\)&\(1/256\)&\(1/432\)&\(2^\nu/12\)&\(1/2640\)&\(1/128\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The weight-two Eisenstein basis theorem \cite[Theorems 5.8--5.10]{Stein} uses primitive character pairs whose product induces \(\chi\) and whose conductors have product dividing \(\mathcal N\). Locally, if the two conductor exponents differ, the larger equals that of their product. If equal, each is at most half the exponent of the level. Thus both conductors divide \(f_*\) in Table~\ref{tab:main}. The selected \(\ell\in\ii\) satisfies \(\ell\equiv1\bmod f_*\). Every Eisenstein basis element, including its dilations and the weight-two correction for the trivial pair, has \(T_\ell\)-eigenvalue \(1+\ell\). On cusp forms the bound is \(2\sqrt\ell<1+\ell\). It follows that the spectral projector \(E\) at \(1+\ell\) on \(V\) is the restriction of the Eisenstein projection. Indeed the projector on the full space is a polynomial in \(T_\ell\) and hence preserves \(V\).
+
+Put \(p=5\) for \(m=7,12\), \(p=3\) for \(m=14\), and \(p=1\) otherwise. Write \(j=p^e u\) for \(j\in\jj\) with \(p\nmid u\) when \(p>1\). With \(p=1\) take \(e=0,\ u=j\). In every case \((u,\mathcal N)=1\). The extraction index \(p_0\) in Table~\ref{tab:square} has a different role, in particular at \(m=11\).
+
+\begin{calculation}\label{calc:main}
+The dimensions are those in Table~\ref{tab:ranks}. The projector \(E\) has rank one on the orbit of each unsieved sum, each \(f_s\) and each plus component, and rank zero on each minus component. With \(\sigma_1\) the sum of positive divisors, we have
+\begin{equation}\label{eq:mainterm}
+ a_j(Ef)=\alpha p^e\sigma_1(u)\qquad(j\in\jj).
+\end{equation}
+\end{calculation}
+\begin{proof}
+The exact matrix procedures of Section~\ref{sec:certfour} verify the ranks and the formula at every \(j\in J\). It remains to justify passing from the finite list to all \(j\). The form
+\[
+ S(z)=(2E_2(2z)-E_2(z))/24,\qquad E_2(z)=1-24\sum_{n\ge1}\sigma_1(n)q^n
+\]
+has level two and coefficient \(\sigma_1(j)\) at odd indices. If \(p>1\), use \(S(z)-S(pz)\), which has coefficient \(p^e\sigma_1(u)\) at these indices. Retain the classes \(\jj\) and multiply by \(\alpha\). This is modular at level \(\mathcal N\) by \eqref{eq:sieve}, since \(l^2\mid\mathcal N,\ 2p\mid\mathcal N\), and \(\jj\) is preserved by multiplication by unit squares. The sieve removes the constant term. All nonzero main terms have trivial character. The cutoff argument in Lemma~\ref{lem:trunc} gives \eqref{eq:mainterm}. For minus components the zero projection suffices.
+\end{proof}
+
+\section{Bounding the cuspidal contribution}\label{sec:cusp}
+We next give a coefficient bound that uses an exact sum over the eigenlines of a single operator. The main point is to control coefficients on a common image line even when the individual Hecke operators do not map \(V\) into itself.
+
+\subsection{Simple spectrum and primes dividing the level}
+Discard zero components. With the ordered list \((b_1,\ldots,b_v)\) in Table~\ref{tab:H}, set
+\[
+ H=\sum_{i=1}^v 3^{v-i}T_{b_i}\big|_V.
+\]
+All \(b_i\) belong to \(\ii\). For \(m=7,12,14\) put \(d_0=2,1,2\), respectively, \(P=p^{d_0}\), and \(A=U_p^{d_0}|_V\). In the other rows use \(P=1,\ A=\Id\). The notation \(A\) in this section denotes an operator.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Operator indices in decreasing powers of \(3\), the bad-prime operator and the observation sets. A dash means that the corresponding case does not arise.}\label{tab:H}
+\begin{tabular}{rllll}
+\toprule
+\(m\)&Indices of \(H\)&\(A\)&\(\obs_0\)&\(\obs_1\)\\
+\midrule
+7&25, 9, 17&\(U_5^2\)&3&7, 31\\
+9&9, 25, 57, 65&\(\Id\)&15, 23&---\\
+10&9&\(\Id\)&7&---\\
+11&25, 49, 73&\(\Id\)&5&---\\
+12&5, 3&\(U_5\)&1&---\\
+13&9, 25, 49, 89&\(\Id\)&23&---\\
+14&9, 17, 25, 41&\(U_3^2\)&5, 13&7, 23\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{calculation}\label{calc:bad}
+On every nonzero \(V\) the characteristic polynomial of \(H\) is squarefree. If \(p>1\), then \(AE=PE\), \(\ker(A-P\Id)=\im E\), and the polynomial \(g_m\) below annihilates \(A\).
+\begin{align*}
+ g_7(X)={}&(X-25)(X-1)(X-5)(X^2+6X+25)\\
+ &{}\cdot(X^6+2X^5-9X^4-4X^3-225X^2+1250X+15625),\\
+ g_{12}(X)={}&(X-5)(X^2-1)(X^2+2X+5)(X^2-5),\\
+ g_{14}(X)={}&(X-9)(X-1)(X^2-9)
+             \prod_{a\in\{0,\pm2,\pm4\}}(X^2+aX+9)\\
+ &{}\cdot(X^4+2X^3+2X^2+18X+81)(X^4-2X^2+81).
+\end{align*}
+\end{calculation}
+The checks are polynomial identities and linear systems over \(\Q\), specified in Section~\ref{sec:certfour}. The simplicity of \(H\) implies that every commuting endomorphism of \(V\) acts by scalars on its eigenlines. Since \(E\) is such an endomorphism, each line is either Eisenstein or cuspidal.
+
+\begin{lemma}\label{lem:badpower}
+On a cuspidal eigenline of \(H\), the absolute value of the scalar of \(A^v\) is at most \(P^{v/2}\) for all \(v\ge0\).
+\end{lemma}
+\begin{proof}
+Only \(p>1\) needs consideration. In the sextic factor of \(g_7\), divide by \(X^3\) and put \(Y=X+25/X\). This gives \(Y^3+2Y^2-84Y-104\), with signs \(-,+,-,+\) at \(-10,-8,0,10\). All three roots therefore lie in \((-10,10)\). For the two quartics of \(g_{14}\), division by \(X^2\) and \(Y=X+9/X\) give \(Y^2+2Y-16\) and \(Y^2-20\), whose roots lie in \((-6,6)\). Thus apart from \(P\) and possible roots \(\pm1\), all roots in the three rows have modulus \(\sqrt P\). Calculation~\ref{calc:bad} excludes \(P\) on cusp lines. This argument needs no normality at primes dividing the level.
+\end{proof}
+
+\subsection{Transfer along a common image line}
+If \(p>1\), write \(e=d_0v+c\), \(0\le c<d_0\). For \(p=1\) put \(v=c=0\). Fix the corresponding observation set \(\obs_c\) from Table~\ref{tab:H}. For \(b,b'\in\obs_c\), the indices \(b,b',u\) are prime to \(\mathcal N\), and \(bb',bu\in\ii\). This follows from the support cosets. For example, when \(m=14\), \(u\) is \(5\) or \(7\) modulo \(8\) according as \(e\) is even or odd. Thus \(T_bT_{b'}\) and \(T_bT_u\) preserve \(V\) by \eqref{eq:hecke}, even though \(T_b\) need not do so.
+
+Write \(f=\sum_s h_s\) for its decomposition along the \(H\)-eigenlines. Let \(\delta_s\) denote the scalar on line \(s\) of
+\[
+ D_c=\sum_{b\in\obs_c}\chi(b)T_b^2\big|_V .
+\]
+\begin{lemma}\label{lem:image}
+On a cusp line \(\delta_s\ge0\). If \(\delta_s>0\), then
+\begin{equation}\label{eq:line}
+ |a_{p^cu}(h_s)|\le b_s\,\tau(u)\sqrt u,\qquad
+ b_s^2=\frac{\sum_{b\in\obs_c}|a_{p^cb}(h_s)|^2}{\delta_s}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a Petersson unit vector \(v_s\) on the line. By \eqref{eq:petersson},
+\(\delta_s=\sum_b\|T_bv_s\|_{\rm Pet}^2\).
+Choose \(b_0\) with \(T_{b_0}v_s\ne0\). Since \(T_{b_0}^2\) acts by a scalar, this scalar is \(\chi(b_0)\|T_{b_0}v_s\|_{\rm Pet}^2\ne0\). The identity
+\[
+ T_uT_{b_0}^2v_s=T_{b_0}(T_{b_0}T_u)v_s
+\]
+shows that \(T_uv_s\) belongs to the line spanned by \(T_{b_0}v_s\). The same reasoning applies to \(T_bv_s\) for each \(b\in\obs_c\). Let \(w_s\) be a unit vector on this common image line and put \(h_s=\xi_s v_s\). For every such good index \(b\) we have \(a_{p^c}(T_b h_s)=a_{p^c b}(h_s)\). Hence the numerator in \eqref{eq:line} is \(|\xi_s a_{p^c}(w_s)|^2\delta_s\). Applying \eqref{eq:petersson} to \(T_u\) gives the bound.
+\end{proof}
+
+\begin{calculation}\label{calc:kernel}
+On the Eisenstein part,
+\(D_cE=(\sum_{b\in\obs_c}\sigma_1(b)^2)E\).
+Every \(D_c\) is invertible except on the plus component at \(m=14,\ c=1\), where its rank is \(21\) in dimension \(23\). For every \(g\) in this kernel,
+\begin{equation}\label{eq:null}
+ a_{3w}(g)=0\qquad
+ (1\le w\le1536,\ w\equiv7\pmod8,\ 3\nmid w).
+\end{equation}
+\end{calculation}
+The \(128\) rows in \eqref{eq:null} are checked by the matrices below. Apply the sieve of \eqref{eq:sieve} to \(U_3g\), retaining \(7,23\bmod24\). These classes are fixed by unit squares modulo \(24\). The character is trivial and \(24^2\mid4608\), so the level is unchanged. Lemma~\ref{lem:trunc} extends the vanishing to all such \(w\). Since \(A=U_3^2\) preserves the kernel,
+\[
+ a_{3^{2v+1}u}(g)=a_{3u}(A^v g)=0 .
+\]
+Consequently we may use \(b_s=0\) for the two kernel lines in this case. No vanishing for \(3\mid w\) is required.
+
+\subsection{A rational expression for the sum of squares}
+The eigenvalues of \(H\) can be nonreal. We construct a rational operator \(\Hc\) acting by \(\overline{\lambda_s}\) on the eigenline of \(H\) with eigenvalue \(\lambda_s\). In \(H\) replace each good \(T_b\) by \(\chi(b)T_b\). It preserves the line because \(b\in\ii\), and its new scalar is the conjugate by \eqref{eq:petersson}. On the Eisenstein line the character is trivial and the eigenvalue is real. For a bad term \(A\), let \(J_1\) be the spectral projector onto \(\ker(A^2-\Id)\) and \(R_1=J_1+E\). Use
+\[
+ A^\natural=AR_1+P A^{-1}(\Id-R_1).
+\]
+Calculation~\ref{calc:bad} and the root analysis in Lemma~\ref{lem:badpower} give the claimed conjugation on each line. The inverse exists because the annihilating polynomial has nonzero constant term. All the projectors are rational, since the relevant kernels split off along the images of rational semisimple operators.
+
+Let \(J_0\) be the projector onto \(\ker D_c\) along \(\im D_c\), and put \(\Ds=D_c+J_0\), with line scalars \(\widetilde\delta_s\). Write \(d=\dim V\) and define
+\begin{equation}\label{eq:gram}
+ G_{it}=\tr_V(\Ds H^i(\Hc)^t),\qquad
+ L'_{bi}=a_{p^c b}(H^i f)
+ \quad(0\le i,t<d,\ b\in\obs_c).
+\end{equation}
+\begin{lemma}\label{lem:mass}
+The following trace is a rational number.
+\begin{equation}\label{eq:mass}
+ \mass_c:=\tr\big(L' G^{-1}(L')^\T\big)
+   =\sum_s\frac{\sum_{b\in\obs_c}|a_{p^c b}(h_s)|^2}{\widetilde\delta_s}.
+\end{equation}
+If \(W_c=(d-\rank E)(\mass_c-(p^c\alpha)^2)\), then
+\begin{equation}\label{eq:component}
+ |a_j(f)-\alpha p^e\sigma_1(u)|
+ \le\sqrt{W_c}\,p^{(e-c)/2}\tau(u)\sqrt u .
+\end{equation}
+For a zero component put \(W_c=0\).
+\end{lemma}
+\begin{proof}
+Let \(Z_{is}=\lambda_s^i\), \(Y_{bs}=a_{p^cb}(h_s)\). Then
+\[
+ G=Z\diag(\widetilde\delta_s)Z^*,\qquad
+ L'=YZ^\T=\overline Y Z^* .
+\]
+The last equality uses the reality of \(L'\). The Vandermonde matrix \(Z\) is invertible and every \(\widetilde\delta_s\) is positive. Substitution, using the last expression for the left factor \(L'\) and the transpose of the first for the right factor, gives \eqref{eq:mass}. On a kernel line the numerator vanishes by \eqref{eq:null}. On the Eisenstein line \eqref{eq:mainterm} and Calculation~\ref{calc:kernel} give exactly \((p^c\alpha)^2\). Thus the remaining sum is \(\sum b_s^2\) over the cusp lines. Use
+\(a_j(h_s)=a_{p^cu}(A^v h_s)\), Lemmas~\ref{lem:badpower} and \ref{lem:image}, and Cauchy--Schwarz on those lines to obtain \eqref{eq:component}.
+\end{proof}
+
+\section{Exact certificates for the four-variable estimates}\label{sec:certfour}
+We describe the finite calculations used in Sections~\ref{sec:hecke} and \ref{sec:cusp}. All matrices act on column vectors. This convention fixes the order of the two factors when an observation operator maps \(V\) to \(W\).
+
+\subsection{Coefficients and bases}
+For each representative \(0<r<M/2\) in Table~\ref{tab:square}, put
+\[
+ U_r^{\rm ser}(y)=\sum_{x\equiv r\pmod M}y^{(x^2-r^2)/\beta}.
+\]
+The exponents are nonnegative integers by the table. At the index \(15r^2+\beta a\), the coefficient of \(\Theta_r\) is
+\begin{equation}\label{eq:convolution}
+ [y^a]\prod_{w\in\{1,2,4,8\}} U_r^{\rm ser}(y^w).
+\end{equation}
+Other coefficients vanish. For a desired maximum index \(N_0\), enumerate \(|x|\le\lfloor\sqrt{N_0}\rfloor\) and discard terms of degree exceeding \(\lfloor(N_0-15r^2)/\beta\rfloor\) after each multiplication. For \(m=7,9,10,11,12,13,14\), the bounds \(N_0\) used, in millions, are respectively
+\[
+ 28,\quad56,\quad4,\quad196,\quad2.4,\quad352,\quad63 .
+\]
+Every index access is checked against its bound. The code first counts the first two coordinates. When packing the next two convolutions into integers to base \(2^{32}\), it verifies that the largest binary count times the product of the two remaining list lengths is below \(2^{32}\). This rules out carries. The data give the coefficients \(a_i(f)\) by Section~\ref{sec:theta}.
+
+For finite ordered sets of indices \(R,S\), define
+\[
+ [K_b(R,S)]_{ij}=a_i(T_bT_j f)
+ =\sum_{d\mid(b,i)}d\chi(d)
+   \sum_{e\mid(bi/d^2,j)}e\chi(e)
+       a_{bij/(d^2e^2)}(f).
+\]
+Equivalently one may first multiply \(T_iT_j\), multiply by \(T_b\) and take the first coefficient. This latter association is used in \filename{spectral_check.py}. Form \(\mathsf B=K_1(J,I)\). For a nonzero matrix choose independent columns \(X\subset I\) beginning with \(1\) and independent rows \(Y\subset J\). Write \(C=K_1(Y,X)\). The checks
+\begin{equation}\label{eq:factor}
+ C\text{ invertible},\qquad
+ \mathsf B=K_1(J,X)C^{-1}K_1(Y,I)
+\end{equation}
+certify the rank over \(\Q\). A modular elimination is sufficient to suggest a minor, since \eqref{eq:factor} is checked exactly. A zero rank is certified by the vanishing of the entire matrix.
+
+By Lemma~\ref{lem:trunc} a basis of \(V\) is \((T_x f)_{x\in X}\), with \(f\) represented by the first coordinate vector \(\mathbf e_1\). The matrix of \(T_b|_V\), \(b\in\ii\), is \(C^{-1}K_b(Y,X)\). In this basis compute the projector \(E\) onto the kernel of
+\(C^{-1}K_\ell(Y,X)-(1+\ell)\Id\) along its image. Compare \(K_1(J,X)E\mathbf e_1\) entry by entry with \eqref{eq:mainterm}. The computation of the projector may equivalently use left and right nullspaces.
+
+\subsection{Operators, kernel tests and interpolation}
+Use Table~\ref{tab:H} to build \(H\) and \(A\). The code verifies that the columns \(H^i\mathbf e_1\), \(0\le i<d\), are independent, then solves for \(H^d\mathbf e_1\) in this basis. The resulting monic relation is \(P_H(X)=\det(X\Id-H)\). It is checked over \(\Q\), as is a B\'ezout identity for \(P_H,P_H'\). This gives the simple spectrum in Calculation~\ref{calc:bad}. Substitution verifies \(g_m(A)=0\). To compute a kernel projector of a semisimple matrix \(D\), concatenate bases of \(\ker D\) and \(\im D\), project onto the first block and change back. This procedure checks \(\ker(A-P\Id)=\im E\) by comparing projectors.
+
+For \(m=7,14\) the observation indices are good primes. Use
+\(\chi(b)T_b^2=\chi(b)T_{b^2}+b\Id\). For \(m=12\) the observation operator is the identity. In the other rows \(b\in\jj\), and passage through the basis \((T_y f)_{y\in Y}\) of \(W\) gives
+\begin{equation}\label{eq:viaW}
+ T_b^2\big|_V=C^{-1}K_b(Y,Y)(C^\T)^{-1}K_b(X,X).
+\end{equation}
+These formulas give \(D_c\) and \(J_0\). The additional matrix checked at \(m=14\) is
+\[
+ K_1(\{3w:1\le w\le1536,\ w\equiv7,23\bmod24\},X)J_0=0.
+\]
+This proves the finite assertions of Calculation~\ref{calc:kernel}.
+
+For completeness, the next formula specifies the exact computation of \eqref{eq:mass} in the supplied code. It avoids inversion of a large matrix of power traces. Write \(P_H=\sum_{i=0}^d P_i X^i\). For a list \(m=(m_0,\ldots,m_{d-1})\), define
+\[
+ \mathcal U(m)=\sum_{i+j<d}P_{i+j+1}m_jX^i .
+\]
+For each observation \(b\) let \(l_b=K_1(\{p^cb\},X)\). Use the lists
+\[
+ m_{b,j}=l_bH^j\mathbf e_1,\qquad
+ n_{b,j}=l_b(\Hc)^j\Ds^{-1}\mathbf e_1 \qquad(0\le j<d).
+\]
+Then
+\begin{equation}\label{eq:interpolation}
+ \mass_c=[X^{d-1}]\left(
+ (P_H')^{-1}\sum_{b\in\obs_c}\mathcal U(m_b)\mathcal U(n_b)
+ \bmod P_H\right).
+\end{equation}
+Indeed \(\mathcal U(m_b)(\lambda_s)/P_H'(\lambda_s)\) is \(a_{p^cb}(h_s)\), by expanding \(P_H(X)/(X-\lambda_s)\) or by the spectral projector formula. The analogous value for \(n_b\) is its complex conjugate divided by \(\widetilde\delta_s\), since the eigenline of \(\Hc\) at \(\lambda_s\) is the conjugate line and \(\Ds\) is real. The coefficient of \(X^{d-1}\) in an interpolation polynomial of degree below \(d\) is the sum of its values at the roots divided by the corresponding \(P_H'\). This proves \eqref{eq:interpolation}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact values of \(\mass_c\), including the Eisenstein contribution. Zero components are omitted. The single value at \(m=13\) is displayed below.}\label{tab:mass}
+\begin{tabular}{rlll}
+\toprule
+\(m\)&Component&\(\mass_0\)&\(\mass_1\)\\
+\midrule
+7&\(+\)&\(73/2880\)&\(119/1440\)\\
+ &\(-\)&\(773/23680\)&\(773/4736\)\\
+9&sum&\(102793432970797/83369795882741760\)&---\\
+10&sum&\(53369/23396352\)&---\\
+11&\(s=2\)&\(8438553877373219/1876092535218021120\)&---\\
+ &\(s=5\)&\(42210638537874437/18760925352180211200\)&---\\
+ &\(s=8\)&\(45189690773233637/18760925352180211200\)&---\\
+12&\((+,0)\)&\(35/576\)&---\\
+ &\((-,0)\)&\(9/160\)&---\\
+ &\((+,1)\)&\(1/18\)&---\\
+ &\((-,1)\)&\(1/8\)&---\\
+ &\((+,2)\)&\(2/9\)&---\\
+ &\((+,3)\)&\(8/9\)&---\\
+14&\(+\)&\(2423249/307077120\)&\(4245377/307077120\)\\
+ &\(-\)&\(103041/12185600\)&\(309123/12185600\)\\
+\bottomrule
+\end{tabular}
+\[
+ \mass_0(13)=
+ \frac{7852921031315457258843806772198982301590284107920583598730849169}
+ {16939469442102298281678622711456540673399878743038328497677962240000}.
+\]
+\end{table}
+Table~\ref{tab:mass} gives the twenty rational outputs of \eqref{eq:interpolation}. These are sufficient to check the constants in the next section without making a choice of approximate eigenvalues.
+
+\section{Positivity and the four-variable classification}\label{sec:endfour}
+\subsection{Combining the component estimates}
+For a pair of components write \(a=W_{c,+}\), \(b=W_{c,-}\) and take \(\alpha\) from the plus component. For an unpaired component take \(a=W_c\), \(b=0\). At \(m=11\) treat the three choices of \(s\) separately. Substituting Tables~\ref{tab:ranks}, \ref{tab:main} and \ref{tab:mass} gives, for the constants \(C_m\) in Table~\ref{tab:four},
+\begin{equation}\label{eq:strict}
+ \Delta=C_m^2\alpha^2p^c-a-b>0,\qquad \Delta^2>4ab .
+\end{equation}
+These rational comparisons are exactly the inequality
+\(\sqrt a+\sqrt b<C_m\alpha p^{c/2}\).
+Putting \(\kappa=2\) in \eqref{eq:two} and \(\kappa=1\) in the other cases, Lemma~\ref{lem:mass} yields
+\begin{equation}\label{eq:error}
+ \big|\kappa R_m(n)-\alpha p^e\sigma_1(u)\big|
+ < C_m\alpha\sqrt{j}\,\tau(u),\qquad j=p^e u .
+\end{equation}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Four-variable bounds. The analytic column gives the first \(n\) satisfying \eqref{eq:cutoff}. For \(m=12\) it applies outside the descent progression. The final column is inclusive.}\label{tab:four}
+\begin{tabular}{rrrrr}
+\toprule
+\(m\)&\(p_*\)&\(C_m\)&Analytic start&\(K_m^{(4)}\)\\
+\midrule
+7&5&24&94\,573&1\,000\,000\\
+9&7&144&6\,680\,804&10\,000\,000\\
+10&2&56&1\,771\,639&3\,111\,696\\
+11&3&181&19\,362\,023&20\,000\,000\\
+12&5&14&1\,003\,869&2\,000\,000\\
+13&11&602&579\,205\,839&600\,000\,000\\
+14&3&112&11\,727\,437&13\,000\,000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A multiplicative estimate}
+The integer \(u\) is odd and prime to \(p_*\). Define
+\[
+ B_m=\prod_{\substack{3\le l<32\\l\ {\rm prime},\ l\ne p_*}}
+ \max_{0\le a\le4}\frac{(a+1)^5l^{4a}}{(1+l+\cdots+l^a)^5}.
+\]
+Then \(\tau(u)u^{4/5}/\sigma_1(u)\le B_m^{1/5}\). Indeed, for \(l\ge32\) the local factor before taking fifth powers is at most \((a+1)/2^a\le1\). For smaller odd primes, once \(a\ge4\) the ratio of consecutive factors is less than \((6/5)3^{-1/5}<1\).
+
+The right side of \eqref{eq:error} divided by the main term is at most
+\[
+ C_m B_m^{1/5}\,\frac{u^{1/5}}{\sqrt j}
+ \le C_m B_m^{1/5}j^{-3/10}.
+\]
+Since \(j\ge t(n)/\eta_m\), with \(\eta_{12}=8\) and \(\eta_m=1\) otherwise, positivity follows whenever
+\begin{equation}\label{eq:cutoff}
+ (t(n)/\eta_m)^3>(C_m^5 B_m)^2.
+\end{equation}
+This is a strict rational comparison. In every row the analytic interval overlaps the finite interval.
+
+\begin{calculation}\label{calc:k4}
+For all seven orders in Table~\ref{tab:four}, \(R_m(n)>0\) for \(0\le n\le K_m^{(4)}\).
+\end{calculation}
+\begin{proof}
+Form \(V=\{P_m(x):x\in\Z,\ P_m(x)\le K_m^{(4)}\}\). For \(m\ne12\), let \(V_1\) be its first at most 128 distinct values. Mark \(V+8V\) and take the union of its translates by \(2V_1+4V_1\). This covers every integer in the interval. At \(m=12\) use the full sum \(V+2V+4V+8V\). The seven intervals contain \(649\,111\,703\) pairs \((m,n)\). The list \(V\) can be generated with \(|x|\le\lfloor\sqrt{K_m^{(4)}}\rfloor\), and all intermediate truncations are safe by nonnegativity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sun}]
+Calculation~\ref{calc:k4} and \eqref{eq:cutoff} settle the seven orders except possibly \(m=12\) with \(16\mid n+12\) above the finite interval. In this case put \(n'=(n+12)/16-12\), so \(0\le n'<n\). The identity
+\[
+ P_{12}(2-4x)=16P_{12}(x)+12
+\]
+lifts a representation of \(n'\) to one of \(16n'+180=n\). This is the descent of \cite[Lemma 5.1]{BK} in the original variables. Strong induction proves the claim.
+
+We recall the remaining positive cases to make the classification explicit. The triangular theorem of eight \cite{Bosma} applies to \(m=3\), since binary arguments cover \(0\) through \(15\). The values of \(P_6(x)=P_3(2x-1)\) on \(\Z\) are exactly the triangular numbers, using \(P_3(y)=P_3(-1-y)\). For \(m=4,5,8\) the sufficient test intervals end at \(15,109,60\), respectively \cite{Bhargava,Ju,JuOh}. Direct enumeration up to those endpoints succeeds. These cases were already known, as recalled in \cite[remark after Conjecture 1.1]{BK}.
+
+For \(m\ge15\) Proposition~\ref{prop:gaps} with \(q=16\) gives at least two omissions. This proves Theorem~\ref{thm:sun} and settles length four in Theorems~\ref{thm:dyadic} and \ref{thm:one}. The shorter lengths were settled in Section~\ref{sec:short}, and Sections~\ref{sec:six} and \ref{sec:five} handled all longer sums.
+\end{proof}
+\section{The minimum rank for arbitrary positive weights}\label{sec:rank}
+\subsection{Small orders}
+For \(3\le m\le11\), Theorem~\ref{thm:dyadic} gives the proposed upper bounds. To check the lower bounds, generate nondecreasing coefficient lists starting with the empty list. If \(g\) is the least nonnegative integer missed by a prefix, its next coefficient is at most \(g\), since every nonzero contribution from that point on is at least the next coefficient. Thus one appends every integer from the last coefficient (initially \(1\)) through \(g\). The empty prefix represents only \(0\).
+
+The following rows give the length tested, the number of lists at that length, and the largest of their least omissions. All entries use the full sumsets up to \(150\) with \(|x|\le18\) as in Section~\ref{sec:short}. Every prefix and every final list has a gap in this range.
+\begin{center}
+\small
+\begin{tabular}{r|rrrrrrrrr}
+\toprule
+\(m\)&3&4&5&6&7&8&9&10&11\\
+\midrule
+Length&2&3&2&2&3&3&3&3&3\\
+Lists&2&7&3&2&7&6&6&6&6\\
+Largest least omission&5&14&11&5&131&14&14&8&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+No universal list can have the tested length or less, since a shorter universal list could be extended. This proves Theorem~\ref{thm:rank} at these orders.
+
+\subsection{Restrictions on the coefficients}
+For \(m\ge12\) put \(k=\lceil\log_2(m-3)\rceil,\ q=2^k,\ L=m-2,\ c=q-L\). The integers \(0,\ldots,m-4\) can only be represented by using \(0,1\) as values of \(P_m\). Since \(j\) coefficients have at most \(2^j\) subset sums, \(r_m\ge k\).
+\begin{lemma}\label{lem:forced}
+Suppose \(k\ge5\) and \(-1\le c\le6\). If a universal vector of length \(k\) exists, its entries, in increasing order, are \(1,2,4,\ldots,2^{k-1}\).
+\end{lemma}
+\begin{proof}
+Let \(a_1\le\cdots\le a_k\) be a candidate and set \(S_i=\sum_{j=1}^i a_j,\ S_0=0,\ S=S_k\). The initial subset sums force
+\begin{equation}\label{eq:subset}
+ S\ge L-2,\qquad a_j\le S_{j-1}+1 .
+\end{equation}
+In fact at the first violation of the second inequality we would have
+\(S_{j-1}+1\le2^{j-1}\le q/2\le L-2\), and this number could not be a subset sum. In particular \(a_j\le2^{j-1}\). For \(D_j=2^j-1-S_j\) we obtain
+\[
+ D_j\ge2D_{j-1},\qquad 0\le\Delta:=D_k\le c+1\le7 .
+\]
+Suppose the first departure is \(a_j=t-h\), with \(t=2^{j-1}\) and \(h\ge1\). Then
+\begin{equation}\label{eq:deficit}
+ \Delta\ge 2^{k-j}h=qh/(2t).
+\end{equation}
+Thus \(t\ge4\) and the first two entries are \(1,2\). If there is a next entry it is larger than \(t\), because \(a_{j+1}\le t\) would give \(D_{j+1}\ge t+h\) and \(\Delta\ge q(t+h)/(4t)>q/4\ge8\).
+
+If \(\Delta\ge c\), take \(N=L\). Since \(S<L\) and \(2(L-1)>L\), \eqref{eq:range} forces \(A=1,B=0\). The only way to make \(A=1\) is \(x_1=-1\) or \(2\) with binary arguments thereafter. The remaining weights cannot contribute \(1\) or \(-2\). We may therefore assume \(\Delta<c\), so \(h\le\Delta\le5\).
+
+\emph{Case \(h=1\).} Put \(N=L+t-1\). We have \(N-S=t-c+\Delta>0\), using \(\Delta\ge4\) when \(t=4\). Also \(N<2(L-1)\), since \(t\le q/2\) and \(L\ge q-6\). Thus \(A=1,\ B=t-1\). The required subset sum after the first coordinate is either \(t\) or \(t-3\). The weights \(2,4,\ldots,t/2\) give only even sums at most \(t-2\). Using \(t-1\) either leaves a deficit of one or overshoots. All later weights exceed \(t\).
+
+\emph{Case \(h=2\) or \(3\).} Now \(t\ge8\) by \eqref{eq:deficit}. Choose \(N=2L+t-2\). We have
+\[
+ N-(L+1+S)=t-2-c+\Delta>0,\qquad N<3(L-1).
+\]
+It follows that \(A=2,\ B=t-2\). Since \(T\) never takes the value \(2\), \(x_1\in\{0,1\}\), \(x_2\in\{-1,2\}\), and the rest are binary. The remaining target is one of \(t,t-1,t-6,t-7\). Earlier weights from \(4\) to \(t/2\) supply only multiples of \(4\) up to \(t-4\). Using \(t-h\) overshoots the last two targets and leaves a deficit between one and three for the first two.
+
+\emph{Case \(h=4\) or \(5\).} Equation~\eqref{eq:deficit} forces \(j=k\). Thus \(\Delta=h\) and \(S-L=c-h-1\in\{0,1\}\). Choose \(N=L+S\). Only \(A=1,2\) are possible. The former requires \(B=S\), whose reflection is \(0\). The latter requires \(B=0\) or \(1\), whereas the first two contributions sum to \(-2,-1,4\) or \(5\), and every other nonzero contribution is at least \(4\). This exhausts all departures.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+First suppose \(k\ge5\). Theorem~\ref{thm:dyadic} gives equality in the subset-sum lower bound when \(c=4\) or \(c\ge7\). Otherwise \(-1\le c\le3\) or \(c=5,6\). Lemma~\ref{lem:forced} leaves only the dyadic vector, which fails by Proposition~\ref{prop:gaps}. Length \(k+1\) suffices by Theorem~\ref{thm:dyadic}, since \(m\le q+3\le2q-5\). Also, in the case \(c=4\) the universal vector of length \(k\) is unique up to permutation.
+
+When \(k=4\), \(12\le m\le19\). Theorem~\ref{thm:sun} handles \(12,13,14\). For \(15\le m\le19\) the proof of \eqref{eq:subset} still applies because \(q/2=8\le m-4\). For clarity we give the entire finite test. Generate nondecreasing prefixes from the empty prefix, appending every integer between the preceding entry (initially \(1\)) and \(1+S_i\). At length four require \(S_4\ge m-4\). Test the surviving tuples in lexicographic order. The least omissions, obtained with \(|x_i|\le7\) since \(P_m(x_i)\ge x_i^2\) and the tests stop at 55, are as follows.
+\begin{center}
+\small
+\begin{tabular}{rrl}
+\toprule
+\(m\)&Tuples&Least omissions\\
+\midrule
+15&10&14, 13, 13, 13, 16, 13, 13, 26, 20, 55\\
+16&6&14, 14, 14, 14, 21, 29\\
+17&4&15, 15, 15, 30\\
+18&2&16, 16\\
+19&1&17\\
+\bottomrule
+\end{tabular}
+\end{center}
+All fail, whereas five dyadic coefficients suffice by Theorem~\ref{thm:dyadic}. Substitution of \(d=c-2\) proves \eqref{eq:rank}.
+\end{proof}
+
+\begin{corollary}
+For every \(k\ge5\),
+\[
+ r_{2^k-4}=r_{2^k-3}=k+1,\qquad r_{2^k-2}=k.
+\]
+\end{corollary}
+Thus the discrepancy with \cite[Theorem 2.1]{KP} and \cite[Theorem 1.4]{Park} persists beyond any fixed threshold on \(m\). The fixed-weight obstructions of Section~\ref{sec:obstruction} and the arbitrary-weight argument above are both needed for this conclusion.
+
+\begin{corollary}[All completing coefficients]\label{cor:complete}
+For either order in \eqref{eq:one} write \(\mathcal E_{m,k}=\{E\}\). For a positive integer \(a\),
+\[
+ F_{m,k}(\mathbf x)+aP_m(y)\text{ is universal}
+ \quad\Longleftrightarrow\quad 1\le a\le E .
+\]
+Every such completion has minimum rank \(k+1\).
+\end{corollary}
+\begin{proof}
+Taking \(y=0\) covers all targets except \(E\). For \(a\le E\), take \(y=1\) and represent \(E-a\), which belongs to \([0,E-1]\). For \(a>E\) every positive contribution of the new term exceeds \(E\). Minimality follows from Theorem~\ref{thm:rank}.
+\end{proof}
+
+Park's completion lemma \cite[Lemma 3.1(6)]{Park} gives \(a=2\) throughout the wider range \(k\ge4,\ 12\le m\le2^k+3\), since binary arguments cover \(0,\ldots,m-4\). The corollary determines every admissible last coefficient for the two families. For example at \(m=28\) every last coefficient from \(1\) to \(235\) works, and \(236\) already fails.
+\section{Reproducibility}\label{sec:checks}
+\subsection{Verification programs}
+The archive contains the source, an integer matrix certificate and reference transcripts. From its root, the following command runs all mathematical checks.
+\begin{center}
+\filename{python -I -B -X utf8 verify.py}
+\end{center}
+The checks use only the standard library of 64-bit CPython 3.11 or later. The program copies the verification modules into a fresh temporary directory, recomputes the data and compares outputs with the stored transcripts, ignoring elapsed times. No downloaded coefficient table is used.
+
+\begin{enumerate}
+\item \filename{verification/boundary.py} checks the short lengths, the small ranks, all 23 boundary vectors and the three-variable slices in Section~\ref{sec:obstruction}.
+\item \filename{verification/exceptions.py} checks both gaps between the initial progressions, the second omissions in Proposition~\ref{prop:gaps} and Calculation~\ref{calc:one}. To run this group alone, append \filename{exceptions} to the command above.
+\item In \filename{verification/dyadic/}, \filename{proof_check.py} generates transfer matrices and checks the finite layers and intervals. The separate program \filename{recheck.py} uses only the displayed matrices in \filename{matrices.json} and the printed bounds as numerical inputs. It interchanges the axes of the table of pairs \((A,B)\), checks the six-variable congruences on the true signed range of \(B\), and verifies the five-variable intervals using a different pair of coefficients. The program \filename{layers.py} reconstructs witnesses and checks Proposition~\ref{prop:299}. The optional \filename{direct.cjs} uses uncompressed byte arrays and Node.js.
+\item The four-variable programs are in \filename{verification/four/}. First, \filename{coefficients.py} constructs the series in \eqref{eq:convolution}. The main computation in \filename{spectral_check.py} uses the rational arithmetic in \filename{exact.py} and the trace tests in \filename{positivity.py}. Every lifted polynomial relation is checked over the rationals. The module \filename{finite_check.py} verifies both the threshold comparisons and the finite sumsets. Additional tests in \filename{attacks.py} detect the loss of the sieve in \eqref{eq:sieve11} or of the restriction \(3\nmid w\) in \eqref{eq:null}.
+\end{enumerate}
+
+\subsection{Additional checks on complex conjugation}
+We record a second way to test the step in \eqref{eq:gram} that uses complex conjugation. This check is useful because the matrix of \(H\) is rational even when its eigenvalues are nonreal. Let \(K=\Hc\) and verify \([H,K]=0\) and \(P_H(K)=0\). Since \(H\) has a cyclic vector, \(K=g(H)\) for a real polynomial \(g\). For an operator \(X\) define
+\[
+ B_X(i,j)=\tr(XH^iK^j),\qquad 0\le i,j<d .
+\]
+For the ten nonzero components with \(p>1\), exact symmetric elimination verifies that \(B_{\Id}\) is positive definite. On \(\R[t]/(P_H)\) this makes
+\(\langle f,g_0\rangle=\tr(f(H)g_0(K))\)
+an inner product. The two annihilating identities ensure it is well-defined. Since
+\[
+ \langle f,tg_0\rangle=\langle g(t)f,g_0\rangle ,
+\]
+multiplication by \(t\) commutes with its adjoint. On complexification it is normal. Hence \(g(\lambda)=\overline\lambda\) for every root of \(P_H\).
+
+The same implementation solves \(A=a(H)\), verifies \(A^\natural=a(K)\), and checks that \(B_X\) is positive semidefinite for
+\(X=(P\Id-AA^\natural)(\Id-E)\).
+The Vandermonde factorization of \eqref{eq:gram} then gives the squared-modulus bound on every cusp line. For the other six nonzero components \(K=H\), and exact sign tests on disjoint real intervals, together with any rational subdivision roots, account for all \(d\) distinct roots of \(P_H\).
+
+\subsection{Three explicit representations}
+The following substitutions illustrate how the large-integer constructions recover integral arguments. They also distinguish a failure of a particular choice of auxiliary variables from a failure of representability.
+
+\emph{A translation at \(m=30\).}
+Take \(N=10^{12}\). One can use \(t=96\) and \(G=35\,714\,144\,248\), since
+\[
+ 31P_{30}(96)=3\,961\,056,\quad G\equiv24\pmod{32},\qquad
+ 31P_{30}(96)+28G=10^{12}.
+\]
+The five arguments obtained in Lemma~\ref{lem:center} can be chosen to give
+\[
+ F_{30,5}(-231200,-38440,-38460,22226,17943)=10^{12}.
+\]
+Subtracting \(96\) from every argument gives linear sum zero and square sum \(2G\).
+
+\emph{The additional condition at \(m=16\).}
+Set \(N=165976\), so \(h=7,\ p=11,\ D=1162111\). Taking \(u=v=-3\) gives \(R=2401\equiv1\pmod8\). The vector \((49,0,0)^\T\) has this norm but reduces to zero modulo \(7\). No integral matrix can transfer it to the required residue. This explains why the argument imposes \(49\nmid D-a\) before applying the three-square theorem.
+
+Instead take \(u=-17,\ v=-549\). Now \(a=603091\le642200\) and \(R=1155\) is divisible by \(7\) but not by \(49\). A suitable triple is \(\mathbf y=(333,95,-52)^\T\), with \(Q_3(\mathbf y)=11^2\cdot1155\). All five coordinates are \(-3\bmod7\). Equation~\eqref{eq:five} gives
+\[
+ F_{16,5}(-2,-78,48,14,-7)=165976 .
+\]
+
+\emph{Changing the layer at \(m=62\).}
+For \(N=840120\) and \(L=60\), the ordinary quotient and remainder give \((A,B)=(14002,0)\), which meets the exclusion in Lemma~\ref{lem:six}. Use \((14003,-60)\) instead. Taking
+\[
+ (b_1,b_2,b_3)=(56,-1,-7),\qquad
+ (z_1,z_2,z_3)=(-193,-1,-13)
+\]
+gives \(R=39957\) in \eqref{eq:diagonal}. Recovering the arguments in pairs yields
+\[
+ F_{62,6}(-110,83,-1,0,-11,2)=840120 .
+\]
+
+\subsection*{Research and writing disclosure}
+OpenAI's Codex was used in the mathematical exploration, derivation of the arguments, implementation and testing of the computations, literature search and preparation of this manuscript. The separate implementations share their underlying mathematical derivations. This preprint has not undergone independent peer review or formal proof verification.
+
+\clearpage
+\phantomsection
+\pdfbookmark[1]{References}{ref-list}
+\begin{thebibliography}{99}
+\small
+\bibitem{Bhargava}
+M. Bhargava, \emph{On the Conway--Schneeberger Fifteen Theorem}, in \emph{Quadratic Forms and Their Applications}, Contemp. Math. \textbf{272}, American Mathematical Society, Providence, RI, 2000, 27--37.
+
+\bibitem{Bosma}
+W. Bosma and B. Kane, \emph{The triangular theorem of eight and representation by quadratic polynomials}, Proc. Amer. Math. Soc. \textbf{141} (2013), 1473--1486. \doi{10.1090/S0002-9939-2012-11419-4}.
+
+\bibitem{BK}
+K. Bringmann and B. Kane, \emph{Conjectures of Sun about sums of polygonal numbers}, La Matematica \textbf{1} (2022), 809--828. \doi{10.1007/s44007-022-00030-1}.
+
+\bibitem{Cooper}
+A. Cooper, \emph{Sun's conjecture on \(p_m(a)+2p_m(b)+4p_m(c)+8p_m(d)\)}, working paper, Zenodo, version 3, November 2026. \doi{10.5281/zenodo.24125245}. First version, \doi{10.5281/zenodo.23790246}.
+
+\bibitem{Deligne}
+P. Deligne, \emph{La conjecture de Weil, I}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{43} (1974), 273--307. \doi{10.1007/BF02684373}.
+
+\bibitem{Three}
+L. Fukshansky, \emph{Geometric Number Theory}, lecture notes, Claremont McKenna College, Theorem 3.3.4.
+\href{https://www1.claremontmckenna.edu/pages/faculty/lenny/papers/GNT_lecture_notes.pdf\#page=62}{Online text}.
+
+\bibitem{Ju}
+J. Ju, \emph{Universal sums of generalized pentagonal numbers}, Ramanujan J. \textbf{51} (2020), 479--494. \doi{10.1007/s11139-019-00142-3}.
+
+\bibitem{JuOne}
+J. Ju, \emph{Almost universal sums of triangular numbers with one exception}, J. Korean Math. Soc. \textbf{60} (2023), 931--957. \doi{10.4134/JKMS.j220231}.
+
+\bibitem{JuOh}
+J. Ju and B.-K. Oh, \emph{Universal sums of generalized octagonal numbers}, J. Number Theory \textbf{190} (2018), 292--302. \doi{10.1016/j.jnt.2017.12.014}.
+
+\bibitem{KOY}
+M. Kida, R. Okano and K. Yokoyama, \emph{On theta functions of binary quadratic forms with congruence condition}, Kyushu J. Math. \textbf{75} (2021), 41--54. \doi{10.2206/kyushujm.75.41}.
+
+\bibitem{KP}
+B. M. Kim and D. Park, \emph{The rank of universal \(m\)-gonal forms}, preprint, 2020.
+\href{https://arxiv.org/abs/2012.15066v1}{arXiv:2012.15066v1}.
+
+\bibitem{Thesis}
+D. Park, \emph{Universal \(m\)-gonal forms}, Ph.D. thesis, Seoul National University, February 2020, Chapter 4.
+\href{https://hdl.handle.net/10371/167878}{hdl:10371/167878}.
+
+\bibitem{Park}
+D. Park, \emph{Completing an universal \(m\)-gonal form with a closing unary piece}, Res. Number Theory \textbf{10} (2024), Paper No. 92. \doi{10.1007/s40993-024-00577-8}.
+
+\bibitem{Stein}
+W. A. Stein, \emph{Modular Forms, a Computational Approach}, Graduate Studies in Mathematics \textbf{79}, American Mathematical Society, Providence, RI, 2007.
+\href{https://wstein.org/books/modform/modform/eisenstein.html}{Chapter 5}.
+
+\bibitem{Sun}
+Z.-W. Sun, \emph{A result similar to Lagrange's theorem}, J. Number Theory \textbf{162} (2016), 190--211. \doi{10.1016/j.jnt.2015.10.014}. See also \href{https://arxiv.org/pdf/1503.03743\#page=20}{the preprint, p.~20}.
+
+\bibitem{Suth}
+A. V. Sutherland, \emph{18.786 Number Theory II, Lecture 12}, Massachusetts Institute of Technology, 2024, Theorem 12.3 and Corollaries 12.4--12.5.
+\href{https://math.mit.edu/classes/18.786/2024/LectureNotes12.pdf}{Lecture notes}.
+\end{thebibliography}
+\end{document}

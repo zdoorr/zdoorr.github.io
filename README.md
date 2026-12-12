@@ -6,6 +6,7 @@ Static HTML and CSS, hosted with GitHub Pages from the `main` branch and root di
 
 ## Content
 
+- `papers/dyadic-polygonal-sums/` contains Justin Du’s independent proof of Sun’s (1,2,4,8) conjecture, the classification of dyadic sums with at most one exception and the minimum-rank results. Version 1 includes the PDF, TeX source, verification package, BibTeX and SHA-256 checksums.
 - papers/gatzweiler-krattenthaler/: the Gatzweiler-Krattenthaler preprint, full abstract, TeX source, verification package, citation metadata, and SHA-256 checksums.
 
 - `index.html`: personal introduction and research list.
@@ -31,4 +32,4 @@ Version 2 is the current Gatzweiler-Krattenthaler manuscript, archived in the im
 
 ## Proposed conjectures
 
-The five English version-2 notes are grouped after the two main papers on the homepage. `papers/conjectures/` contains the collection page, five individual abstract pages and PDFs, BibTeX entries, checksums, and a shared English-source-and-verification supplement. The general statements remain open; the maximum-ambiguity note is an open extremal problem. First public posting: 14 November 2026.
+The five English version-2 notes are grouped after the preprints on the homepage. `papers/conjectures/` contains the collection page, five individual abstract pages and PDFs, BibTeX entries, checksums, and a shared English-source-and-verification supplement. The general statements remain open. The maximum-ambiguity note is an open extremal problem. The collection was first posted on 14 November 2026.

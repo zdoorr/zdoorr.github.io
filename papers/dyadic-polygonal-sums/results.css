@@ -1,0 +1,29 @@
+.article-header h1 { text-wrap: balance; }
+.download-links { padding-top: 0; }
+.results { margin: 32px 0; }
+.results h2 { font: 400 clamp(24px, 3vw, 29px)/1.25 var(--serif); letter-spacing: -.45px; margin: 32px 0 12px; }
+.results p { margin: 0 0 14px; line-height: 1.8; font-size: 16px; }
+.results a, .paper-note a { color: var(--accent); }
+.results table { width: 100%; margin: 24px 0 18px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.results caption { text-align: left; padding-bottom: 9px; font: 18px/1.4 var(--serif); }
+.results th, .results td { padding: 9px 11px; text-align: center; border-bottom: 1px solid var(--line); }
+.results th:first-child { text-align: left; }
+.results thead th { font-size: 13px; line-height: 1.45; font-weight: 600; border-top: 1px solid var(--ink); color: var(--accent); }
+.results tbody th { font-weight: 500; }
+.results tbody tr:nth-child(2), .results tbody tr:nth-child(3) { background: #e9eee8; }
+.results tbody tr:nth-child(2) td:first-of-type, .results tbody tr:nth-child(3) td:first-of-type { font-weight: 600; color: var(--accent); }
+.abstract { padding-top: 26px; border-top: 1px solid var(--line); }
+.abstract math { font-size: clamp(14px, 4vw, 19px); margin: 18px auto; }
+sup, sub { line-height: 0; }
+.paper-note code { color: var(--ink); font-size: .95em; }
+@media (max-width: 600px) {
+  .article-header h1 { font-size: clamp(27px, 7.7vw, 33px); }
+  .article-byline { column-gap: 9px; row-gap: 4px; }
+  .results th, .results td { padding: 8px 5px; }
+  .results thead th { font-size: 12px; }
+  .results table { font-size: 14px; }
+  .results th:first-child, .results th:nth-child(2) { width: 31%; }
+}
+@media print {
+  .results table, .paper-note, .citation-section { break-inside: avoid; }
+}
