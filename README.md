@@ -26,6 +26,8 @@ The site supports search-engine crawling and scholarly metadata; indexing is con
 
 ## Versioned preprint archives
 
+The [dyadic-polygonal-sums-v1 immutable release](https://github.com/zdoorr/zdoorr.github.io/releases/tag/dyadic-polygonal-sums-v1) archives the first public version of the paper on Sun’s conjecture at [commit 021e70b](https://github.com/zdoorr/zdoorr.github.io/commit/021e70b93215b006e320f1178ca7ebe1e1d0a0cb). It includes the PDF, TeX source, verification ZIP, BibTeX and SHA-256 checksums. GitHub published the release on 12 December 2026 at 10:29:09 UTC.
+
 The Gatzweiler-Krattenthaler preprint, version 1, is archived in the immutable GitHub release [gatzweiler-krattenthaler-v1](https://github.com/zdoorr/zdoorr.github.io/releases/tag/gatzweiler-krattenthaler-v1). Its PDF, TeX source, source-and-verification ZIP, and checksum file are attached to the release. GitHub locks the release assets and associated tag; later manuscript revisions should receive new version identifiers.
 
 Version 2 is the current Gatzweiler-Krattenthaler manuscript, archived in the immutable release [gatzweiler-krattenthaler-v2](https://github.com/zdoorr/zdoorr.github.io/releases/tag/gatzweiler-krattenthaler-v2). It includes the clarified Lemma 5.1 proof, a renewed review record, and a self-contained package manifest. The original version-1 release and files are retained.

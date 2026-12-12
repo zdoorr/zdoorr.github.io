@@ -48,6 +48,7 @@
     "inLanguage": "en",
     "creativeWorkStatus": "Preprint",
     "isAccessibleForFree": true,
+    "sameAs": "https://github.com/zdoorr/zdoorr.github.io/releases/tag/dyadic-polygonal-sums-v1",
     "abstract": "We prove Sun’s Conjecture 5.4(ii) for all seven orders m = 7, 9, 10, 11, 12, 13, 14 by a computer-assisted argument in finite Hecke modules, independent of an earlier proof announced by A. Cooper. We formulate and prove a generalization to arbitrary lengths. For P_m(x) = (m − 2)x(x − 1)/2 + x, we classify all pairs m ≥ 3, k ≥ 1 for which F_{m,k}(x) = Σ_{i=1}^k 2^{i−1} P_m(x_i), x ∈ ℤ^k, misses at most one nonnegative integer. For k ≥ 5 and q = 2^k, universality holds precisely for m ≤ q − 5 or m = q − 2. The orders q − 4 and q − 3 miss exactly 9q − 53 and 8q − 36, respectively. These are the only cases of a single exception at any length. No choice of k positive integral weights restores universality at either order. We correct a formula of Kim and Park, determine the minimum rank for every m ≥ 3 and show that consecutive powers of two always attain it.",
     "encoding": {
       "@type": "MediaObject",
@@ -86,6 +87,7 @@
       <nav class="download-links" aria-label="Paper downloads">
         <a class="button" href="./Justin_Du_Dyadic_Polygonal_Sums_preprint_v1.pdf">Read PDF <span aria-hidden="true">↗</span></a>
         <a class="resource-link" href="./Justin_Du_Dyadic_Polygonal_Sums_preprint_v1_source.zip">Source &amp; verification</a>
+        <a class="resource-link" href="https://github.com/zdoorr/zdoorr.github.io/releases/tag/dyadic-polygonal-sums-v1">Immutable release</a>
         <a class="resource-link" href="./Justin_Du_Dyadic_Polygonal_Sums_preprint_v1.tex" download>TeX source</a>
         <a class="resource-link" href="./citation.bib" download>BibTeX</a>
         <a class="resource-link" href="#abstract">Abstract <span aria-hidden="true">↓</span></a>
@@ -127,10 +129,20 @@
         <p>misses at most one nonnegative integer. For <i>k</i> ≥ 5 and <i>q</i> = 2<sup><i>k</i></sup>, universality holds precisely for <i>m</i> ≤ <i>q</i> − 5 or <i>m</i> = <i>q</i> − 2. The orders <i>q</i> − 4 and <i>q</i> − 3 miss exactly 9<i>q</i> − 53 and 8<i>q</i> − 36, respectively. These are the only cases of a single exception at any length. No choice of <i>k</i> positive integral weights restores universality at either order. We correct a formula of Kim and Park, determine the minimum rank for every <i>m</i> ≥ 3 and show that consecutive powers of two always attain it.</p>
       </section>
 
+      <section id="archive" class="paper-note release-record" aria-labelledby="archive-heading">
+        <h2 id="archive-heading">Version 1 archive</h2>
+        <p>GitHub published the <a href="https://github.com/zdoorr/zdoorr.github.io/releases/tag/dyadic-polygonal-sums-v1">immutable release for version 1</a> on <time datetime="2026-12-12T10:29:09Z">12 December 2026 at 10:29:09 UTC</time>. The tag <code>dyadic-polygonal-sums-v1</code> points to <a href="https://github.com/zdoorr/zdoorr.github.io/commit/021e70b93215b006e320f1178ca7ebe1e1d0a0cb">commit 021e70b</a>, the first public version of the paper on this site.</p>
+        <p>The release preserves the PDF, TeX source, verification ZIP, BibTeX entry and <a href="./SHA256SUMS.txt">SHA-256 checksums</a>. GitHub’s release attestation records the tag, commit and file digests. Any future revision will have its own version number.</p>
+        <dl class="checksum-list">
+          <dt>PDF SHA-256</dt>
+          <dd><code>fba2602c0770535a8423b5c7a7e0c19763dff5f3241d762211c3099a3d3e4406</code></dd>
+        </dl>
+      </section>
+
       <section class="paper-note release-record" aria-labelledby="verification-heading">
         <h2 id="verification-heading">Reproducing the computations</h2>
         <p>The <a href="./Justin_Du_Dyadic_Polygonal_Sums_preprint_v1_source.zip">verification package</a> contains the paper, TeX source, Python programs, matrix certificates and reference logs. Unzip it and run <code>python -I -B -X utf8 verify.py</code> with 64-bit Python 3.11 or later. The ten stages use only the standard library. For the single exceptions alone, append <code>exceptions</code> to the command.</p>
-        <p>All ten stages passed. A separate JavaScript implementation checked 1,372,561,587 pairs of an order and a target in the five-variable intervals. It found only the two omissions above. Sections 3 and 4 prove coverage beyond the finite intervals. <a href="./SHA256SUMS.txt">SHA-256 checksums</a></p>
+        <p>All ten stages passed. A separate JavaScript implementation checked 1,372,561,587 pairs of an order and a target in the five-variable intervals. It found only the two omissions above. Sections 3 and 4 prove coverage beyond the finite intervals.</p>
       </section>
 
       <section class="paper-note" aria-labelledby="status-heading">
