@@ -28,6 +28,8 @@ The site supports search-engine crawling and scholarly metadata; indexing is con
 
 ## Versioned preprint archives
 
+The [incomplete-gamma-power-bounds-v1 immutable release](https://github.com/zdoorr/zdoorr.github.io/releases/tag/incomplete-gamma-power-bounds-v1) archives *Sharp power bounds and optimal scales for the upper incomplete gamma function* at [commit a4a58f0](https://github.com/zdoorr/zdoorr.github.io/commit/a4a58f03122a9e702cac19a259d744221da3c26d). GitHub published the five verified files on 13 December 2026 at 05:32:40 UTC.
+
 The [tang-zhang-common-weights-v1 immutable release](https://github.com/zdoorr/zdoorr.github.io/releases/tag/tang-zhang-common-weights-v1) archives the first public version of *Common weights in the linear Tang–Zhang inequality* at [commit 6e9ca04](https://github.com/zdoorr/zdoorr.github.io/commit/6e9ca0455d4de201d8f50e951368846e17ea4e39). GitHub published the PDF, TeX source, verification ZIP, BibTeX and SHA-256 checksums on 13 December 2026 at 03:59:07 UTC.
 
 The [dyadic-polygonal-sums-v1 immutable release](https://github.com/zdoorr/zdoorr.github.io/releases/tag/dyadic-polygonal-sums-v1) archives the first public version of the paper on Sun’s conjecture at [commit 021e70b](https://github.com/zdoorr/zdoorr.github.io/commit/021e70b93215b006e320f1178ca7ebe1e1d0a0cb). It includes the PDF, TeX source, verification ZIP, BibTeX and SHA-256 checksums. GitHub published the release on 12 December 2026 at 10:29:09 UTC.
