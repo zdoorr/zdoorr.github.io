@@ -1,0 +1,1350 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=159mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{16324B}
+\definecolor{accent}{HTML}{00675F}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered=true,
+ pdftitle={Common weights in the linear Tang--Zhang inequality},pdfauthor={Justin Du},
+ pdfsubject={An all-degree bound for t at least 7/6 and uniform estimates for t greater than one}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\linespread{1.07}
+\raggedbottom
+\widowpenalty=7000 \clubpenalty=7000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{conj}[theorem]{Conjecture}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\bb}{\mathrm B}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Zp}{\cite{Z}}
+\newcommand{\heading}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\ifdefined\overlayheads\pagestyle{empty}\else\pagestyle{plain}\fi
+\begin{document}
+\pdfbookmark[1]{Common weights in the linear Tang--Zhang inequality}{title}
+\begin{center}
+{\small\sffamily\color{accent}RESEARCH PREPRINT \qquad 13 DECEMBER 2026}\\[15pt]
+{\huge\bfseries\color{ink} Common weights in the linear\\[4pt] Tang--Zhang inequality}\\[12pt]
+{\Large Justin Du}
+\end{center}
+\begin{abstract}
+Let \(a\) and the \(m\) zeros of \(P\) lie in the closed unit disk. We study the mean reciprocal distance from \(a\) to the zeros of \(P+t(z-a)P'\). We conjecture the sharp degree-independent lower bound \(\min\{1,(1+t)/2\}\). We give a computer-assisted proof of strict inequality above \(1\) for every real \(t\ge7/6\) and every degree. For every \(t>1\) we obtain the same conclusion for \(m\le9\), for \(m\ge10^6\), and in an explicit annulus for the marked point. These latter results use specified estimates and, in low degrees, certificates from Zhang's preprint. A fractional integral representation gives a common bound for two kernels with optimal uniform coefficient \(\exp(\gamma)\). We also establish a local two-sided result at \(t=1\), a sharp reflection criterion below \(1\), and counterexamples for a single unequal weight. The common-weight problem remains open in intermediate ranges.
+\end{abstract}
+\noindent\textit{Keywords.} Generalized derivatives, polynomial zeros, reciprocal distances, incomplete gamma function, interval arithmetic.
+
+\sect{Introduction and main results}
+Let \(m\ge1\), \(n=m+1\), and let \(a,z_1,\ldots,z_m\) belong to the closed unit disk. Multiplicities are allowed. Put
+\[
+ P(z)=\prod_{i=1}^m(z-z_i),\qquad Q_t(z)=P(z)+t(z-a)P'(z),\qquad t>0.
+\]
+Denote the zeros of \(Q_t\), counted with multiplicity, by \(\eta_j\). For \(\lambda>0\) write
+\[
+ M_\lambda(t)=\left(\frac1m\sum_{j=1}^m |a-\eta_j|^{-\lambda}\right)^{1/\lambda},
+ \qquad c(t)=\min\{1,(1+t)/2\},
+\]
+with the value \(+\infty\) at a zero distance. The marked root has weight one and every other root has weight \(t\). At \(t=1\), \(Q_1=((z-a)P)'\). The linear case of the conjecture of Tang and Zhang \cite[Sec.~1.3]{TZ} asks for \(M_1(1)\ge1\). Zhang \cite[Thm.~1.2]{Z} gives a proof and classifies equality. The first moment controls the distance to the nearest zero of \(Q_t\) and, by the power mean inequality, every \(M_\lambda\) with \(\lambda\ge1\).
+
+\begin{conj}\label{problem}
+For every configuration and every \(t>0\), \(M_1(t)\ge c(t)\), strictly if \(t>1\).
+\end{conj}
+The constant cannot increase at any fixed \(t\). For \(a=1,\ P=(z+1)^m\), the mean equals \((1+t)/2\). For \(a=0,\ P=z^m-1\), it equals \((1+mt)^{1/m}\to1\). If \(t=v/u\) for positive integers \(u,v\), differentiation of \((z-a)^uP^v\) leaves \(u(z-a)^{u-1}P^{v-1}Q_t\). The question concerns precisely the \(m\) zeros left after these prescribed factors are removed.
+
+\begin{theorem}[All degrees]\label{thmall}
+For every real \(t\ge7/6\) and every \(m\ge1\), \(M_1(t)>1\).
+\end{theorem}
+\begin{theorem}[All weights above one]\label{thmrange}
+For every real \(t>1\), we have \(M_1(t)>1\) throughout the union of the ranges
+\[
+ m\le9,\qquad m\ge10^6,\qquad m\ge6\ \text{and}\ |a|\ge1-\frac{1}{20m^2}.
+\]
+\end{theorem}
+\begin{theorem}[Other weight ranges]\label{thmother}
+Conjecture~\ref{problem} holds for collinear configurations and for \(0<t\le1\) with \((m-1)t^2\le1+2t\). For fixed \(n\) and all configurations, in some neighborhood of one,
+\[
+ M_1(t)\ge
+ \begin{cases}(1+t)/2,&t\le1,\\1+(t-1)/n,&t\ge1.\end{cases}
+\]
+Consequently there exists an absolute \(\epsilon_0>0\) such that \(M_1(t)>1\) for every \(m\) and \(1<t<1+\epsilon_0\).
+\end{theorem}
+\heading{Scope and dependencies}
+Sections~\ref{sec:base}--\ref{sec:sharp} develop the analytic tools. Section~\ref{sec:76} and Appendix~\ref{sec:boxes} prove Theorem~\ref{thmall} with the enclosed integer certificates, independently of Zhang's first-moment theorem. This includes the thresholds \(2,3/2,4/3,5/4,6/5\). Sections~\ref{sec:conc}--\ref{sec:big} give a transfer argument for Theorem~\ref{thmrange}. We cite specific scalar estimates and low-degree tests of \Zp\ only after establishing the weighted inputs they need. Section~\ref{sec:other} proves Theorem~\ref{thmother}, using the full ordinary theorem and its equality cases for the local assertion. The last claim follows by taking the minimum of finitely many right-hand widths below \(10^6\). It gives no numerical value of \(\epsilon_0\). Appendix~\ref{sec:asy} supplies a separate, qualitative high-degree argument uniform in \(t\ge1\) without interval calculations.
+
+The unresolved part above one is confined to \(10\le m<10^6,\ 1<t<7/6,\ |a|<1-1/(20m^2)\), subject to the further restrictions proved below. This is a finite range of degrees with continuous parameters. Section~\ref{sec:limits} explains why an unmodified replay of all the ordinary certificates would leave a logical gap.
+
+\sect{Reciprocal coordinates and reflection}\label{sec:base}
+We may assume \(P(a)\ne0\). Rotate so \(0\le a\le1\). Put
+\[
+ b=1/t,\quad s=1-b,\quad q_j=(a-\eta_j)^{-1},\quad d_i=(a-z_i)^{-1},
+ \quad r_j=|q_j|,\quad \pp=\prod_j r_j .
+\]
+Throughout, \(\EE\) denotes an arithmetic mean over the indicated list or expectation under a specified distribution. Write \(\mu=\EE q,\ S=\EE r^2\). The polynomials
+\begin{equation}\label{fg}
+ F(w)=\prod_j(1-wq_j)=\frac{Q_t(a-w)}{P(a)},\qquad
+ G(w)=\prod_i(1-wd_i)=\frac{P(a-w)}{P(a)}
+\end{equation}
+satisfy \(F=G+twG'\). In particular
+\begin{equation}\label{basic}
+ G(w)=b\int_0^1 v^{b-1} F(wv)\dd v,\quad
+ \sum q_j=(1+t)\sum d_i,\quad \pp=\frac{1+mt}{|P(a)|}.
+\end{equation}
+Noncoincident zeros solve \(b/(z-a)+\sum_i1/(z-z_i)=0\). Conjugation expresses each as a convex combination of the original points. Coincident zeros also lie in their convex hull. Consequently \(r_j\ge1/(1+a)\) and \(|1-aq_j|\le r_j\). At \(a=1\), \(\Rea d_i\ge1/2\) gives \(M_1(t)\ge(1+t)/2\). At \(a=0\) the product gives \(M_1(t)\ge(1+mt)^{1/m}>1\).
+
+\heading{Normalization}
+Until Section~\ref{sec:other} take \(t>1\). If \(M_1(t)\le1\), contracting all points about \(a\) by the factor \(M_1(t)\) leaves them in the disk and gives \(\EE r=1\), with the same \(a\). Hence \(0<a<1,\ \pp\le1,\ (1+a)^m\ge1+mt\). Where a contact condition is useful one can instead first normalize the smallest enclosing disk, as in \cite[Sec.~3]{Z}. This only decreases \(M_1\). The marked point is then interior. The boundary roots admit weights \(\theta_i\ge0\) with sum one and \(\sum\theta_i z_i=0\), since otherwise moving the center would decrease the radius. Each \(\theta_i\le1/2\), whence \(|\sum z_i|\le m-2\). Move the marked point towards zero until equality of the mean is attained. Continuity of the roots and divergence at any first collision justify this step. Only the latter normalization assumes the contact condition.
+
+Set
+\[
+ h=1-a^2,\quad \ell=(1+a)^{-1},\quad x=ma\Rea\mu,\quad N=ma^2,\quad
+ D^2=\sum(r_j-1)^2=m(S-1).
+\]
+The nonnegative quantities \(c_j=r_j-1+a\Rea q_j,\ C_j=r_j^2-|1-aq_j|^2\) satisfy
+\[
+ \sum c_j=x,\qquad C:=\sum C_j=2x-N+hD^2,\qquad |a+hq_j|^2=1+hC_j .
+\]
+With \(f(v)=\prod|a+hvq_j|\), evaluation at \(w=-h/a\) yields
+\begin{equation}\label{ref}
+ 1\le b\int_0^1v^{b-1}f(v)\dd v,\qquad
+ f(1)\ge1+tm(1-a).
+\end{equation}
+Indeed \(|a^mG(-h/a)|\ge1\) by \(|1-az_i|\ge|a-z_i|\), and the additional factor in \(a^m F(-h/a)\) is \(1+th\sum(1-az_i)^{-1}\), with each real part in the sum at least \(\ell\).
+For \(v<\ell\), \(f(v)\le(a+hv)^m<1\). Each squared factor
+\(a^2+hv(1+C_j)-h^2v(1-v)r_j^2\) increases on \([1/2,1]\). Thus \(f-1\) changes sign once. Replacing the decreasing density by its value at that crossing increases its integral against \(f-1\). This proves
+\begin{equation}\label{refint}
+ 1\le\int_0^1 f(v)\dd v\le\int_0^1(a+hv)^m\dd v .
+\end{equation}
+For \(m\le4\) this is impossible by power means, since one minus the fourth-power integral is \((1-a)^3(1+a)(a^4-3a^3+3a+4)/5>0\).
+
+\begin{lemma}\label{peaks}
+At the normalized level, writing \(M=\max r_j\), we have
+\[
+ M\le ma\ell,\quad \max|d_i|\le m/2,\quad S\le\frac{ma^2+1+2/m}{(1+a)^2}.
+\]
+\end{lemma}
+\begin{proof}
+Adapt \cite[Lemma 3.2]{Z}. The numbers \(u_j=(1+a)r_j-1\ge0\) sum to \(ma\). With \(\delta=1-a\), \(1+m\delta\le\prod(1+\delta u_j)\). If the sum \(v\) outside one entry were below one, the product would be at most \((1+\delta(ma-v))/(1-\delta v)\), giving \(v\ge1\). Thus \(u_j\le ma-1\) and \(\sum u_j^2\le(ma-1)^2+1\) by concentrating mass at the cap (for \(ma<2\) use \(\sum u_j^2\le ma(ma-1)\)). For \(|w|<2/m\), each \(|wq_j|<1\) and \(\sum\arcsin|wq_j|\le(\pi/2)\sum |wq_j|<\pi\). Each factor of \(F(vw)\) has arguments in a one-sided interval starting at zero. The product stays in an open half-plane through zero, so its positive weighted integral \(G(w)\) cannot vanish.
+\end{proof}
+
+\begin{lemma}[Two reflected products]\label{reflection}
+Let \(g_1\in(0,a)\) solve \(a-g=g(1-ag)/(1+m(1-ag))\). Then
+\begin{align}
+ f(1)&\ge1+th(m-x/(1+t))\ge1+h(m-x/2),\label{p1}\\
+ \prod_j\frac{|1-(a-g_1)q_j|}{|g_1+(1-ag_1)q_j|}&\le[1+m(1-ag_1)]^{-1}.\label{p2}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write \(Q=Q_t,\ Q^*(z)=z^m\overline{Q(1/\bar z)}\), and
+\(T=[1+tm(1-az)]P-tz(1-az)P'\).
+On the circle let \(L=1-az,\ u=zP'/P\). The difference \(|Q/P|^2-|T/P|^2\) equals
+\((2t\Rea L+mt^2|L|^2)(2\Rea u-m)\ge0\).
+Since \(Q^*\) is zero-free inside and boundary singularities of the quotient are removable by this comparison, \(|T|\le|Q^*|\) throughout the disk. Evaluate at \(a\) and take real parts using \(aP'(a)/P(a)=ma\mu/(1+t)\) to get \eqref{p1}.
+
+Let \(g_b\) solve \(a-g=g(1-ag)/(b+m(1-ag))\). Equivalently
+\(d(g):=1+m-ma/g=b(a-g)/(g(1-ag))\). The two sides are increasing and decreasing respectively, so \(ma/(m+1)<g_b\le g_1<a\) uniquely. At \(g_b\), eliminating \(P'\) gives \(T=[1+tm(1-ag_b)]Q\), hence \(|Q/Q^*|(g_b)\le d(g_b)\). On \([g_b,g_1]\),
+\(d'/(1-d^2)>1/(1-g^2)\), since
+\(a(1-g^2)-2g(a-g)=a(1-g)^2+2(1-a)g^2>0\).
+The Schwarz--Pick inequality for \(Q/Q^*\), followed by integration, gives
+\[
+ \operatorname{arctanh}|Q/Q^*|(g_1)
+ \le\operatorname{arctanh}d(g_b)+\int_{g_b}^{g_1}\frac{\dd g}{1-g^2}
+ \le\operatorname{arctanh}d(g_1).
+\]
+Factorization proves \eqref{p2} at the original point of \cite[Lemma 5.1]{Z}.
+\end{proof}
+
+\begin{lemma}\label{xone}
+If \(m\ge5\) then \(x>1\).
+\end{lemma}
+\begin{proof}
+With \(\Lambda=\log f(1)\), \(x\ge\Lambda/(1+a)\) and \(C\ge2\Lambda/h\).
+For the former use \(|a+hq_i|\le1+(1+a)c_i\). Indeed, putting \(p_i=(1-a)r_i-1\), the difference of squares is
+\((1+a)(c_i-p_i)[(1+a)(c_i+p_i)+2a]\ge0\) since \(c_i\ge p_i\ge-2a/(1+a)\) and \(c_i\ge0\).
+Suppose \(x\le1\). Put \(v=h(m-1/2),\ p=1+a\). By \eqref{p1} and
+\(D^2\le m(m-1)a^2/p^2\) (square the sum of \(r_i-\ell\)),
+\[
+ v\le\e^p-1,\qquad 2\log(1+v)-2h\le(v+h/2)a^2((v-h/2)/p^2-1).
+\]
+If \(a\le.4\), then \(v\ge3.78>\e^{1.4}-1\). Otherwise the left side is positive as \(\log(1+4.5h)>h\), so \(v>p^2\). Enlarge the right side to \(a^2v(v/p^2-1)\). The difference is concave in \(v\). At \(p^2\), \(\log(1+p^2)>1\). At \(\e^p-1\) the left side is \(2ap\) and the right side is at most \(.96a^2p^2<2ap\), since \((\e^p-1)/p^2\le1.6\) on \([1.4,2]\) by checking its endpoints. This is a contradiction.
+\end{proof}
+
+
+\sect{Fractional primitives}
+Write \(\bb=\bb(b,m+1)=\int_0^1 y^{b-1}(1-y)^m\dd y\), with the arguments suppressed when unambiguous. For \(\Rea z\ge0\) use principal powers and put
+\[
+ \KK_b(z)=\frac1{\Gamma(b)}\int_0^\infty\e^{-y}(y+z)^{-s}\dd y,\qquad
+ \RR_{b,m}(z)=\frac1{\bb}\int_0^1 (1-y)^m(y+(1-y)z)^{-s}\dd y.
+\]
+Both functions equal one at zero. Taking the real part of the argument gives an upper bound for the modulus, which is at most one. Let \(F_i,F_{ij}\) denote products with the indicated factors removed. Set \(K(w)=\KK_b(m\mu w)\), \(R(w)=\RR_{b,m}(\mu w)\).
+
+\begin{lemma}\label{ident}
+For \(0<w\le a\),
+\begin{align}
+1={}&K(w)F(w)+\frac{(m\mu w)^bG(w)}{\Gamma(1+b)}
+ +\int_0^w vK(v)\sum_i q_i^2 F_i(v)\dd v,\label{unc}\\
+1={}&(1-\mu w)R(w)F(w)+\frac{(\mu w)^b G(w)}{b\bb}\notag\\
+&+\frac{1}{m}\int_0^w vR(v)\sum_{i<j}(q_i-q_j)^2F_{ij}(v)\dd v .\label{cen}
+\end{align}
+\end{lemma}
+\begin{proof}
+Integration by parts gives \(K'=m\mu K-(m\mu)^bw^{b-1}/\Gamma(b)\). A linear substitution for \(0<z<1\) gives \((1-z)^{m+1}\bb\RR_{b,m}(z)=\int_z^1 y^{b-1}(1-y)^m\dd y\). Differentiating and continuing in the right half-plane gives
+\(((1-\mu w)R)'=m\mu R-\mu^bw^{b-1}/\bb\).
+Use
+\[
+ F'+m\mu F=-w\sum q_i^2F_i,\qquad
+ (1-\mu w)F'+m\mu F=-\frac{w}{m}\sum_{i<j}(q_i-q_j)^2F_{ij},
+\]
+the second by \(F_i-F_j=w(q_i-q_j)F_{ij}\). Integrate the derivatives of \(KF\) and \((1-\mu w)RF\), then apply \eqref{basic}. The singularity at zero is integrable.
+\end{proof}
+
+\heading{Endpoint costs}
+Let \(H_j=\sum_{i=1}^j1/i\) and let \(\gamma\) be Euler's constant. The products
+\[
+ (m+b)\bb=\prod_{i=1}^m(1-s/i)^{-1}\ge\e^{sH_m},\qquad
+ \Gamma(1-s)\ge\e^{\gamma s}
+\]
+follow from the beta recurrence and log convexity. Since \(|G(w)|=b\pp |P(a-w)|/(m+b)\), the centered primitive in \eqref{cen} costs at most
+\[
+ w|\mu|\pp|P(a-w)|(\e^{H_m}w|\mu|)^{-s}.
+\]
+For any \(c\) with \(\Rea c>0\), replacing \(m\mu\) by \(c\) in \(K\) gives, whenever \(w|c|\ge(1+1/m)\e^{-\gamma}\),
+\begin{align}
+ 1\le{}& |F(w)|+\frac{w|c|}{n}\pp |P(a-w)|\notag\\
+ &+\int_0^w\abs{(m\mu-c)F(v)+v\sum_j q_j^2 F_j(v)}\dd v .\label{free}
+\end{align}
+Indeed the primitive divided by \(w|c|\pp|P(a-w)|/n\) is bounded by
+\[
+ (w|c|)^{-s}\frac{m+1}{(m+b)\Gamma(b)}
+ \le ((1+1/m)\e^{-\gamma}/(w|c|))^s .
+\]
+by convexity of \(\log(n/(n-s))\) in \(s\). Thus \(c=m\mu,\ w=a\) always works by Lemma~\ref{xone}. In particular \(|P(0)|\le1,\ |F(a)|\le\pp\) recover the numerical upper bounds of \cite[(1.3), (4.2)]{Z}. Both primitive costs at \(a\) improve by at least the factor \(\exp[-s(\gamma-\log(1+1/m))]\) relative to those bounds.
+
+For a shorter integral ending at \(w\), one may complete its primitive to \(a\) and subtract the tail. If \(wm|\mu|\ge\e^{-\gamma}\), then throughout \(w\le v\le a\),
+\[
+ \frac{|m\mu|^b v^{-s}}{\Gamma(b)}\le m|\mu|,\qquad
+ \frac{|\mu|^b v^{-s}}{\bb}\le n|\mu|.
+\]
+The second only requires \(w|\mu|\ge\e^{-H_n}\). The same estimates for the absolute tail integrals as at \(t=1\) therefore apply.
+
+\begin{lemma}\label{sandwich}
+For real \(y\ge0\),
+\begin{equation}\label{sand}
+ (1+1/m)^{-s}\KK_b(y)
+ \le \KK_b((1+1/m)y)
+ \le \RR_{b,m}(y/m)\le \KK_b(y).
+\end{equation}
+Moreover \(\KK_b(y)\) increases with \(b\in(0,1)\).
+\end{lemma}
+\begin{proof}
+Substituting \(p=y'/(1-y')\) for the integration variable \(y'\) and taking \(W\) gamma distributed with shape \(m+1\) and rate one gives
+\[
+ \RR_{b,m}(z)=\frac1{\bb}\int_0^\infty
+ \frac{(p+z)^{-s}}{(1+p)^{m+b+1}}\dd p
+ =\EE\,\KK_b(zW)\quad(z\ge0).
+\]
+The last equality follows by scaling the integration variable in \(\KK_b\) by \(W\). Convexity of \(\KK_b\) and \(\EE W=m+1\) give the lower comparison, and the leftmost inequality is pointwise. For the upper comparison write
+\(\KK_b(y)=\EE[(U_b/(U_b+y))^s]\), with \(U_b\) gamma distributed with shape \(b\) and rate one. For fixed \(u>0\), \(r\mapsto(ur/(ur+y))^s\) is concave. Apply Jensen to \(r=m/W\), whose mean is one. Finally the integrand increases in \(u,b\) and \(U_b\) increases in stochastic order by the gamma addition law.
+\end{proof}
+
+\sect{An optimal common kernel coefficient}\label{sec:sharp}
+Set \(t=1+1/k,\ b=k/(k+1),\ s=1/(k+1),\ \tau=1/k\). Define
+\(U_k=\Gamma(b)^k\) and \(C_k^*=\inf_{y>0}y^{-b}(\KK_b(y)^{-k}-1)\).
+\begin{theorem}\label{kmain}
+For real \(k\ge3\),
+\begin{equation}\label{sharp}
+ \boxed{\displaystyle \KK_b(y)\le(1+\e^\gamma y^b)^{-1/k}\quad(y\ge0).}
+\end{equation}
+The inequality is strict for \(y>0\). The coefficient \(\e^\gamma\) is the largest constant valid simultaneously for these \(k\). With \(U=U_k\), the optimal coefficient at fixed \(k\) satisfies
+\begin{equation}\label{asym}
+ \boxed{\displaystyle 1-\frac{C_k^*}{U}\sim s\,U^{-1/s}
+ \quad (k\to\infty).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Dominated convergence gives \(y^s\KK_b(y)\to1/\Gamma(b)\), hence \(C_k^*\le U_k\). The Euler product gives
+\[
+ \log\Gamma(1-s)=\gamma s+\sum_{n\ge2}\zeta(n)s^n/n .
+\]
+Thus \(U_k\to\e^\gamma\). For \(s\le1/4\), using \(.577<\gamma<.578,\ \zeta(2)>1.644,\ \zeta(3)>1.2\), we obtain
+\begin{equation}\label{gap}
+ \frac{\log\Gamma(b)-\gamma\tau}{s^2}
+ \ge .822-.578-\frac{.578-.4}4-\frac{.578-.25}{16}
+ -\frac{.578}{48}>.166 .
+\end{equation}
+The last term uses \(\sum_{j\ge3}s^j\le1/48\). Also \(\log U_k\le.578 b+s<1\) by \(\zeta(j)\le2\) for \(j\ge2\).
+
+For \(\e^\gamma\le c\le U_k\) set \(u=(1+cy^b)^{-1},\ g=u^\tau\). Differentiation gives
+\[
+ y^s\e^y(\e^{-y}(g-\KK_b))'=1/\Gamma(b)-f(u),\quad
+ f(u)=scu^{1+\tau}+c^{-\tau}(1-u)^\tau .
+\]
+The sign of \(f'\) is that of \(c^{k+1}u(1-u)^{k-1}-1\). For \(r=.133\) we have \(\e^{4\gamma}r(1-r)^2>1,\ \e^\gamma(1-r)>1\). The product is unimodal and exceeds one at \(r\), so the derivative has consecutive signs \(-,+,-\). At its smaller zero \(u_0<r\),
+\[
+ c^\tau f(u_0)=(1-u_0)^{\tau-1}(1-bu_0).
+\]
+Write \(D_b(u)=-\log((1-u)^{\tau-1}(1-bu))\) and \(B(u)=4u/3-5u^2/6\). For \(0\le u\le r\),
+\begin{equation}\label{Dgap}
+ D_b(u)=\sum_{n\ge1}\frac{b^n-1+\tau}{n}u^n
+ \le s^2\left(\frac{u}{b}-\frac56u^2\right)\le s^2B(u).
+\end{equation}
+Indeed the first coefficient is \(s^2/b\), the second divided by \(s^2\) is \((-1/s+1+1/b)/2\le-5/6\), and later coefficients are negative. Now \(B(u)\le B(r)<.163\). With \(c=\e^\gamma\), \eqref{gap} implies \(f(u_0)>1/\Gamma(b)\), whereas \(f(1)=sc<b\le1/\Gamma(b)\) by log convexity. As \(u\) decreases from one to zero, \(\e^{-y}(g-\KK_b(y))\) first increases and then decreases, with both endpoint limits zero. This proves \eqref{sharp}. The same proof works whenever
+\begin{equation}\label{kc}
+ D_b(u_0)\le\log\Gamma(b)-\tau\log c,\qquad \e^\gamma\le c\le U_k.
+\end{equation}
+
+Jensen's inequality gives \(\KK_b(y)\ge(1+y)^{-s}/\Gamma(b)\). Hence
+\[
+ C_k^*\le U(1+1/y)^b-y^{-b}\le U+Ub/y-y^{-b}.
+\]
+Taking \(y=U^{1/s}\) yields \(C_k^*/U\le1-sU^{-1/s}\). For a matching lower bound, note that
+\[
+ u_0=c^{-(k+1)}(1-u_0)^{-(k-1)}
+ \le \rho_0:=r[\e^\gamma(1-r)]^{-(k-3)} .
+\]
+by the two inequalities at \(r\). Define
+\[
+ c_0=U\exp[-bsB(\rho_0)],\qquad
+ \rho_1=c_0^{-(k+1)}(1-\rho_0)^{-(k-1)},\qquad
+ c_1=U\exp[-s\rho_1].
+\]
+By \eqref{gap}, \(c_0\ge\e^\gamma\), and \(\log\Gamma(b)-\tau\log c_0=s^2B(\rho_0)\), giving \(C_k^*\ge c_0\) by \eqref{kc}. If \(c_1\ge c_0\), its smaller zero is at most \(\rho_1\), and \(D_b(u_0)\le s^2u_0/b\) gives \(C_k^*\ge c_1\). Otherwise the latter bound already follows. Thus
+\[
+ sU^{-1/s}\le 1-C_k^*/U\le1-\e^{-s\rho_1}\le s\rho_1.
+\]
+Since \(\rho_0\) decays exponentially, \(\rho_1/U^{-1/s}=\exp[bB(\rho_0)](1-\rho_0)^{-(k-1)}\to1\).
+\end{proof}
+The expansion gives \(\log U_k=\gamma+(\zeta(2)/2-\gamma)s+O(s^2)\). If \(y_k\ge1\) and \(\log y_k/k\to\lambda\in[0,\infty]\), the bounds \((1+y_k)^{-s}/\Gamma(b)\) and \(y_k^{-s}/\Gamma(b)\) show that the kernel tends to \(\e^{-\lambda}\). By \eqref{sand} this holds for the centered kernel at \(y_k/m\) for any sequence of degrees.
+
+\begin{prop}\label{ninefive}
+The coefficient \(9/5\) in place of \(\e^\gamma\) works for \(4\le k\le20\) and fails for \(k\ge21\). Among positive integers it works precisely for \(4,\ldots,20\).
+\end{prop}
+\begin{proof}
+With \(c=9/5\), \(L(s)=\log U_k\) is concave since
+\[
+ L(s)=\gamma+(\zeta(2)/2-\gamma)s+
+ \sum_{n\ge2}\left(\frac{\zeta(n+1)}{n+1}-\frac{\zeta(n)}n\right)s^n .
+\]
+For the three intervals use the following parameter pairs in the indicated order.
+\[
+ [4,6],\ [6,12],\ [12,20]\qquad
+ (r_1,G)=(.07,.015),\ (.019,.005),\ (.0005,.0001).
+\]
+At the left endpoint \(p\) in each case,
+\(c^{p+1}r_1(1-r_1)^{p-1}>1,\ c(1-r_1)>1\), so \(u_0<r_1\).
+At both endpoints \(L(s)-\log c>G\). Thus
+\(D_b(u_0)/\tau\le s u_0<r_1/(p+1)<G\) and \eqref{kc} applies.
+The checks in \file{kernel/verify.py} use the Euler product through order seven for lower bounds and through order four with tail at most \(k\zeta(4)s^5/[5(1-s)]\) for upper bounds. They give \(L(1/22)<\log c<L(1/21)\), so concavity excludes every \(k\ge21\). Also \(U_1<c\) and \(U_2<1.85\), whence \(C_2^*\le U_2-1/(3U_2^2)<c\). For \(k=3\) use the third-order Taylor lower bound for \((1+u/16)^{-s}\) under the exponential density. This gives
+\[
+ \Gamma(b)16^s\KK_b(16)\ge
+ T=1-\frac{s}{16}+\frac{s(s+1)}{16^2}-\frac{s(s+1)(s+2)}{16^3}.
+\]
+and \(C_3^*\le U_3/T^3-1/8< c\) since \(U_3<1.841\).
+\end{proof}
+
+
+\sect{The all-degree bound at seven sixths}\label{sec:76}
+Assume \(t\ge7/6\). By \eqref{ref} and the arithmetic--geometric mean inequality,
+\begin{equation}\label{radcut}
+ 1\le \int_0^1(a+h v^{7/6})^m\dd v
+ =\sum_{i=0}^m\binom mi\frac{6a^{m-i}h^i}{6+7i}.
+\end{equation}
+For \(m=6\), one minus the polynomial on the right has nonnegative Bernstein coefficients of degree 12 on each interval \([j/16,(j+1)/16]\), \(0\le j<16\), with positive first coefficient. The adjoining code \file{outer_7_6.py} checks this over the rationals. This excludes \(m\le6\) by power means.
+
+For \(m\ge7\), let \(K_*(y)=(1+9y^{6/7}/5)^{-1/6}\). Lemma~\ref{sandwich} and Proposition~\ref{ninefive} majorize the modulus of \(K(av)\) by \(K_*(xv)\). With
+\[
+ \delta=\frac{|ma\mu|^b}{(m+b)\Gamma(b)}\le m^{b-1},\qquad
+ E(v)=v\sum_i a^2r_i^2|F_i(av)|,
+\]
+equation \eqref{unc} implies
+\begin{equation}\label{target}
+ 1\le K_*(x)|F(a)|+\delta \pp+\int_0^1 K_*(xv)E(v)\dd v.
+\end{equation}
+Here \(\Gamma(b)\ge1\) by log convexity. In this section and Appendix~\ref{sec:boxes}, set
+\[
+ u_i=r_i-1,\quad u=1-v,\quad \chi=uv,\quad
+ L_i=1+vu_i,\quad H=\prod L_i,\quad T=\sum u_i^2/L_i.
+\]
+We have \(H(1)=\pp,\ H'=-vTH,\ D^2/(1+Dv)\le T\le2D^2\). Write \(h_i=|1-avq_i|/L_i\le1,\ A_i=\prod_{j\ne i} h_j,\ B_i=a^2r_i^2-u_i^2=2c_i-C_i\). Then
+\begin{equation}\label{ang}
+ p_i=1-h_i^2=\frac{2\chi c_i+v^2 C_i}{L_i^2}
+ =\frac{\chi B_i+v C_i}{L_i^2}.
+\end{equation}
+Since \(S_v:=\sum r_i^2/L_i=m+u^2T\) by \(r_i=L_i+uu_i\),
+\[
+ E/H=v\sum_i\frac{a^2 r_i^2}{L_i}A_i
+ \le vT+2v\sum_i\frac{c_i}{L_i}A_i .
+\]
+\begin{lemma}\label{Wlemma}
+For \(0<v<1\) the last term on the right is bounded by
+\[
+ W(v)=\min\left\{\frac{2vx}{1-v/2},\
+ \sqrt{\frac{(2-v)vx}{1-v}},\ \frac{1+Dv}{1-v}\right\}.
+\]
+\end{lemma}
+\begin{proof}
+The first bound follows from \(L_i\ge1-v/2\). Put \(p_i^*=2\chi c_i/L_i^2\le p_i\). Since \(c_i\le2r_i-1\), maximizing \((2r-1)/(1-v+vr)^2\) at \(1/v\) gives \(p_i^*\le2(1-v)/(2-v)\). With \(s'=\sum p_i^*\), Cauchy--Schwarz gives
+\[
+ 2\chi\Big(\sum c_i A_i/L_i\Big)^2
+ \le x\sum_i p_i^*\prod_{j\ne i}(1-p_j^*)
+ \le x\e^{\max p_i^*}s'\e^{-s'}\le x\e^{-v/(2-v)}\le x(1-v/2).
+\]
+For the third bound use \(L_i\le1+Dv\) and \(\sum p_i A_i\le1\). Combine factors in pairs using \((1-y^2)z+(1-z^2)y\le1-y^2z^2\) for \(y,z\in[0,1]\).
+\end{proof}
+
+\heading{Large radial dispersion}
+Write \(H_d(v)=(1+dv)\e^{-dv},\ K_v=K_*(xv)\). If \(0\le d\le D\), then \(R=H/H_d\) decreases from one. It suffices to show
+\begin{equation}\label{outer}
+ \int_0^1 K_v[-H_d'+H_d W]\dd v+H_d(1)(K_1+1)<1 .
+\end{equation}
+Indeed, let \(I(z)\) be the integral stopped at \(z\), \(J(z)=I(z)+K_zH_d(z)\).
+Since \(W\) is increasing and \(K_v\) is log convex (differentiate \(-(\log K_v)'=(1-K_v^6)/(7v)\)), \(J'=K_v H_d[W+(\log K_v)']\) changes sign at most once from negative to positive. Thus \(J(z)<1\) for \(0<z\le1\) under \eqref{outer}. Substitute \(H=RH_d\) in \eqref{target} using \(E\le-H'+HW\), \(\delta\le1\) and \(|F(a)|\le H(1)\). Integration by parts bounds its right side by
+\[
+ \int_0^1(-R'(z))J(z)\dd z+R(1)[I(1)+H_d(1)(K_1+1)]<1 .
+\]
+
+For \(D\ge40\) take \(d=D,\ Y=x/D\). The measure \(-H_D'\dd v\) with an atom of mass \(H_D(1)\) at 1 has mass \(2/\e\) on \([1/D,1]\). The deficit in its \(K_v\)-average is at least
+\((2/\e)(1-K_*(Y))\ge.115\min(1,Y^{6/7})\) by concavity in \(Y^{6/7}\). The extra \(H_D(1)\) costs at most \(.001\min(1,Y^{6/7})\), using \(x\ge3/8\). From \(W\le2xv(1+v)\) the angular integral costs at most \((6+16/D)Y/D\), sufficient when \(Y\le1/40\) or when \(D\ge84,\ Y\le1\). For \(D\ge84,\ Y\ge1\), integrate the third bound up to \(1/4\) to get \(20/(3D)\). On the rest combine the second and third bounds with exponents \(2/7,5/7\) to obtain
+\begin{equation}\label{cap}
+ K_v W\le (5/9)^{1/6}(2-v)^{1/7}(1+Dv)^{5/7}(1-v)^{-6/7}.
+\end{equation}
+As \(Dv\ge21\), the remaining integral costs at most \(7\cdot2^{1/7}22^{12/7}\e^{-21}<.001\).
+
+For \(16\le D\le84\) the consecutive cut points are \(16,18,21,26,32,40,52,68,84\). Use the lower endpoint as \(d\), the upper endpoint in \(W\) and \eqref{cap}. Start \(x\) at \(3/8\) if \(d<40\), otherwise at \(d/40\). The file \file{outer_7_6.py} proves \eqref{outer} on \(31,26,23,20,21,17,17,17\) intervals respectively. It uses denominator \(2^{168}\) and panels with endpoints \(v_i=1-(1-i^2/l^2)^7,\ l=4096\). Bound increasing factors at the right, decreasing ones at the left, and use the left endpoint of the \(x\)-interval in the kernel and the right in \(W\). The singular factor in \eqref{cap} integrates to \(7(2i+1)/l^2\) on a panel. Only \eqref{cap} is used for the angular term when \(x\ge65536\). A second implementation, \file{audit_outer.py}, uses 448 intervals, a different grid and a cutoff of 10000.
+
+\heading{Large \(N\) with \(D<16\)}
+If \(N\ge2^{18}\), then \(x\ge.498N\), \(K_v\le1.01(Nv)^{-1/7}\). Expand
+\begin{equation}\label{Z}
+ Z_i:=B_i/L_i^2=a^2+2a^2u u_i/L_i-(1-a^2u^2)u_i^2/L_i^2 .
+\end{equation}
+With \(\sum u_i/L_i=-vT,\ L_i\ge(1+u)/2\), this gives
+\[
+ \sum Z_i\ge N-\big[2a^2uv+2(1-a^2u^2)/(1+u)\big]T\ge N-2T .
+\]
+For the last inequality check \(a^2=0,1\) in the affine coefficient. Deleting one term costs at most \(289\), since \(r_i/L_i\le1+D\). As \(T\le512\), the remaining sum exceeds \(.9N\). Hence by \eqref{ang},
+\[
+ A_j\le\e^{-\sum_{i\ne j}p_i/2}\le\e^{-.45 N\chi},\qquad
+ E\le v(N+512)\e^{-.45N\chi}.
+\]
+Split at \(3/4\), using \(\chi\ge v/4\) before the split and \(\chi\ge3(1-v)/4\) after it. With \(\delta\le N^{-1/7}\), the right side of \eqref{target} is at most
+\[
+ 2.01N^{-1/7}+(1+512/N)
+ \left(\frac1{.1125^2N}+\frac{1.01(4/(3N))^{1/7}}{.3375}\right)<.865 .
+\]
+
+\heading{Compact domain}
+For \(m=7,\ldots,20\), respectively, \eqref{radcut} excludes \(a\ge a_*\) with
+\[
+ 100a_* =79,88,91,93,94,95,95,96,96,97,97,97,98,98.
+\]
+Substitute \(a=(a_*+z)/(1+z)\) in one minus the integral and clear \((1+z)^{2m}\). All coefficients are nonnegative and the constant is positive, checked by \file{radii.py}. We are left with \(D\le16,\ N\le2^{18}\). Appendix~\ref{sec:boxes} proves that the right side of \eqref{target} is strictly less than one throughout this domain. This completes the computer-assisted proof of Theorem~\ref{thmall}.
+
+
+\sect{Concentration and the boundary annulus}\label{sec:conc}
+The following transfer retains all eight constants of \cite[Lemma 6.1]{Z}. The distinction between the two centroids is essential.
+\begin{prop}\label{concentrate}
+For an interior marked point with \(\EE r\le1\), \(S>C|\mu|^2\) for \(n\ge n_0\), where
+\[
+\begin{array}{c|cccccccc}
+n_0&7&10&13&19&27&37&61&121\\ \hline
+C&11/10&23/20&6/5&5/4&32/25&13/10&33/25&4/3
+\end{array}
+\]
+\end{prop}
+\begin{proof}
+Assume \(\mu\ne0\) and set \(p_i=\mu(a-z_i),\ v_j=q_j/\mu,\ \xi_j=v_j-1,\ R=|\mu|,\ S_1=\EE|v|,\ g=\EE(1/v),\ A=\EE|\xi|^2,\ \alpha=C-1\).
+Then \(RS_1\le1,\ \EE v=1,\ R\le1\), and \(0,p_i,1/v_j\) lie in a common disk of radius \(R\), so \(|v_j|\ge1/2\). Suppose \(A\le\alpha\). With \(B_b=\mathrm B(b,m+1)\), put
+\[
+ D_b=B_b^{-1}\int_0^g z^{b-1}\prod_j(1-zv_j)\dd z.
+\]
+The list estimates of \cite[(6.2)--(6.5)]{Z} use only the conditions on \(v\) above. In particular,
+\[
+ |g-1|\le2A,\quad \EE|1-gv|^2\le A R_0(A),\quad
+ R_0(A)=\frac{1+12A+16A^2}{(1+2A)^2}.
+\]
+Indeed \(g-1=\EE(\xi^2/v)\), and the quadratic majorant for \(r^{-2}\) in \Zp\ gives \(\EE|v|^{-2}\le R_0(A)\). Apply Cauchy--Schwarz to \(1-g=\EE[\xi(1/v-g)]\). For a list \(y\), let \(e_j^*(y)=e_j(y)/\binom mj\) be its normalized elementary symmetric functions. On the first part of the path \(0,1,g\),
+\[
+ \frac1{B_b}\int_0^1 z^{b-1}\prod(1-zv_j)\dd z
+ =1+\sum_{j=2}^m(-1)^je_j^*(\xi)\prod_{i=1}^j(1-s/i).
+\]
+The ordinary successive-derivative estimate \(|e_j^*(\xi)|\le[(j-1)A/(m-1)]^{j/2}\) applies to the auxiliary centered list. On the second part \(|z|\ge1-2\alpha\ge1/3\), so
+\[
+ |z|^{-s}/(nB_b)\le 3^s\e^{-sH_n}\le1,\qquad H_n=\sum_{j=1}^n1/j .
+\]
+Consequently \(|D_b-1|\le A(Q+L)\) with the same bounds as \cite[(6.3), (6.7)]{Z}. Explicitly, with \(B=\alpha R_0(\alpha)\),
+\begin{align*}
+ Q&=\sum_{j=2}^5\left(\frac{j-1}{n_0-2}\right)^{j/2}\alpha^{j/2-1}
+ +\frac{n_0-4}{2}\left(\frac{125\alpha^2}{(n_0-2)^3}+\alpha^{(n_0-3)/2}\right),\\
+ L&=\frac{4 B^{(n_0+1)/2}}{B-\alpha},\quad
+ H=\min\left\{\frac{n_0-1}{2(1+\sqrt{(n_0-1)\alpha})^2},
+ \frac1{\sqrt{1+\alpha}(1+\sqrt{1+\alpha})}\right\}.
+\end{align*}
+For the first bound use the secant majorant of the convex summand on \(6\le j\le n-1\). For the second, use the chord of \(\EE|1-zv|^2\) on \([1,g]\) and raise it to \(m/2\) by arithmetic--geometric mean. Each column satisfies \(B<1,\ (Q+L)\alpha<1/2,\ (Q+L)+(Q+L)^2\alpha<H\), checked by \file{transfer/verify.py}. Thus \(\log|D_b|\ge-HA\). The second-order bound for \(\log r\) about \(S_1\) on \(r\le1+\sqrt{mA}\), together with \(\log S_1\ge(S_1-1)/S_1\), gives
+\[
+ n\log S_1-\sum\log|v_j|\ge
+ \frac{m(1+A-S_1^2)}{2(1+\sqrt{mA})^2}+\frac{S_1^2-1}{S_1(S_1+1)}\ge HA .
+\]
+
+Put \(M=m+b,\ g_0=m\EE p/n\). Leading coefficient comparison gives
+\(g=(M-1)\EE p/M\), whence \(|g-g_0|\le2sR/(nM)\).
+By the parallel-axis identity for the original \(n\) points \(0,p_i\), followed by arithmetic--geometric mean,
+\[
+ |g|\prod_i|g-p_i|\le R^n \exp(2s^2/(nM^2)).
+\]
+The weighted primitive \eqref{basic} and its leading coefficient give
+\[
+ |D_b|=\frac{|g|^b\prod_i|g-p_i|\prod_j|v_j|}{(m+b)B_b}.
+\]
+As \((m+b)B_b\ge\e^{sH_m}\) and \(\log3+2/(nM^2)<H_m\), we get \(|D_b|<R^n\prod|v_j|\). Thus \(n\log(RS_1)>0\), even if \(A=0\), a contradiction.
+\end{proof}
+
+\subsection{A translated Newton inequality}
+Assume \(m\ge6,\ \delta=1-a,\ \epsilon=m\delta\le.07\). Define
+\[
+ R_j=(1+a)r_j-1,\quad Q_j=(1+a)q_j-1,\quad V_i=(1+a)d_i-1,
+ \qquad B=e_2^*(R).
+\]
+The symbols \(Q_j\) here denote translated coordinates. By Lemma~\ref{peaks},
+\[
+ 0<B=a^2-(1+a)^2(S-1)/(m-1)\le1,\qquad \max_i|V_i|\le n.
+\]
+Indeed the \(R_j\) sum to \(ma\) and none exceeds \(ma-1\). Translating the coefficient relation in \eqref{fg} gives
+\[
+ e_j^*(Q)=(1+jt)e_j^*(V)+jte_{j-1}^*(V).
+\]
+In particular
+\begin{equation}\label{newton}
+ e_2^*(Q)-e_3^*(Q)=2t\EE V+(1-t)e_2^*(V)-(1+3t)e_3^*(V).
+\end{equation}
+Put \(A=\EE|V|^2,\ \EE V=-u+\mathrm i\beta,\ d=(1+a)(1-\Rea\mu),\ c=\EE|\Rea V|,\ Y=\delta A\).
+Since \(2\Rea V_i\ge-\delta|V_i|^2\), the first coefficient identity and \(|\mu|\le1\) give
+\[
+ c\le Y-u,\quad 2u\le Y,\quad d+\delta=2u-(t-1)(1-u)\le2u,\quad \beta^2\le d.
+\]
+Here \(u\le1\) follows from \(x\ge0\). Comparing second coefficients yields
+\[
+ (1+2t)A=m(a-d+u)^2-mt^2\beta^2-2tu
+ -\Rea\EE Q^2+2(1+2t)\EE(\Rea V)^2 .
+\]
+Write \(\eta'_j=R_j-\Rea Q_j\). Then \(\Rea(Q_j^2)=R_j^2-(4R_j+2)\eta'_j+2(\eta'_j)^2\), so
+\(\Rea\EE Q^2\ge ma^2-(m-1)B-4md\). Use \(0\le a-d+u=t(1-u)\le a+u\) and \(\EE(\Rea V)^2\le n(Y-u)\), then multiply by \(3/(1+2t)\) to get
+\[
+ 3A\le(m-1)B+11mu+6n(Y-u)
+ \le(m-1)B+10mY .
+\]
+The last step uses \(u\le Y/2,\ m\ge6\). Consequently
+\begin{equation}\label{Ab}
+ A\le (m-1)B/(3-10\epsilon),\quad
+ \rho:=A/m\le10/23,\quad Y\le7/230,\quad 1+3t<4.1 .
+\end{equation}
+where \(t-1\le2u/(1-u)\).
+
+Now \(\Rea e_2^*(V)\ge[A-2nY-m\beta^2]/(m-1)\ge0\). The new quadratic term in \eqref{newton} has nonpositive real part. Set \(C=m^2/((m-1)(m-2)),\ p=u/Y\in[0,1/2]\), noting that \(2u\ge\delta>0\). The purely algebraic estimate of \cite[Lemma 9.1]{Z} applies with \(\EE|\Ima Q|^2\le2mad,\ (\EE|\Ima Q|)^2\le2(1+a)d-d^2\), obtained from \(|\Ima Q_j|^2=\eta'_j(2(R_j+1)-\eta'_j)\). Newton's inequality \(e_3^*(R)\le B^2/a\) and \eqref{newton} give
+\[
+ B(1-B/a)\le C(6d+15d^2)-2u+(1+3t)|\Rea e_3^*(V)|.
+\]
+Expanding the third elementary symmetric function into power sums as in \cite[(9.12)]{Z}, using \(\max|V_i|\le\sqrt{mA}\), gives
+\[
+ |\Rea e_3^*(V)|/C
+ \le u^3+3u\beta^2+3u\rho+6|\beta|\sqrt\rho\,c+6\rho c .
+\]
+Divide by \(CY\) and use \(d\le2u\le Y,\ c\le(1-p)Y\) to bound the right side of the preceding inequality for \(B(1-B/a)\), after division, by
+\[
+ (12-2/C)p+15Y+
+ 4.1\left[Y^2/8+1.5Y+3p\rho+6(1+\sqrt\epsilon)(1-p)\rho\right].
+\]
+This is at most \(12-2/C+12\rho+84Y\). The terms involving \(Y\) are at most \(22Y\). Check the rest at \(p=0,1/2\), using \(4.1(6+6\sqrt\epsilon)\rho\le10+12\rho\) and \(4.1(4.5+3\sqrt\epsilon)\rho\le5+12\rho\), respectively. Substitution now gives
+\begin{equation}\label{Phi}
+ 1-B/a\le\epsilon f\left[10+\frac{24}{m-2}+\frac2m+
+ 12f\frac{m-1}{m-2}(1+7\epsilon)B\right],\quad f=(3-10\epsilon)^{-1}.
+\end{equation}
+For \(\epsilon\le.01\) this is below \(6\epsilon\) if \(m\ge20\) and below \(8\epsilon\) if \(m\ge6\). On the other hand \(1-B/a\ge4(S-1)/(m-1)\). If \(\delta\le1/(20m^2)\), then \(d\le Y\le\epsilon/2\), so Proposition~\ref{concentrate} gives \(S>1.1(1-\epsilon/2)^2\). Thus \(4(S-1)>.4(m-1)/m\), a contradiction. The contraction preserving \(a\) proves the annulus assertion.
+
+For the 409 boundary bands at \(20\le m\le79\) in \cite[Sec.~9.1]{Z}, the least margins in \(.01-\epsilon\) and \(4(S-1)/(m-1)-6\epsilon\) are \(3/12800\) and \(36545017728203/67553994410557440\). These comparisons were recomputed using the exact input fractions from \cite{data}.
+
+\sect{Signed radial integrals and low degrees}\label{sec:low}
+\begin{lemma}\label{signed}
+If \(m\ge8,\ r_j\ge1/2,\ \sum r_j=m,\ ma\ge1,\ 0<a\le1,\ 0<s<1\), then
+\begin{equation}\label{sign}
+ \int_0^1 v^{-s}\prod_j(1-av r_j)\dd v
+ >(ma)^s\int_0^1\prod_j(1-av r_j)\dd v .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put \(z=mav,\ H(z)=\prod(1-zr_j/m)\). It suffices to prove \(\int_0^{ma}(z^{-s}-1)H(z)\dd z>0\). On \([0,1]\), \(H\ge1-z\), giving at least \(3s/4\) by \(z^{-s}-1\ge-s\log z\). For \(z>1\) use \(1-z^{-s}\le s\log z\). We show \(\int_1^m(\log z)H(z)_+\dd z<3/4\).
+
+When no factor is negative, \(H\le\e^{-z}\), contributing at most \(\e^{-1}\log2<.26\) by Jensen. If exactly \(j>0\) factors are negative, only even \(j\) matter. Write \(p=1-z/(2m)\). Each other factor is at most \(p\), and the negative factors have mean absolute value at most \(z/(2j)-p\) since \(\sum(r_i-1/2)=m/2\). Thus
+\[
+ H(z)_+\le B_j(z):=p^{m-j}\left(\frac{z}{2j}-p\right)_+^j .
+\]
+For \(j=m\) this vanishes on the interval. For \(8\le m<60\), put \(I_j=\int_0^m B_j,\ J_j=\int_0^m zB_j\). Jensen bounds the even contribution by \(\sum I_j\log(J_j/I_j)<.393\). The file \file{transfer/verify.py} integrates powers exactly starting at \(2mj/(m+j)\) and uses rational logarithm bounds.
+
+If \(m\ge60,\ 2\le j\le16\), substitute \(z=2m(j+u)/(m+j)\) and extend the upper limit to \(2m\), so \(0\le u\le m\). The resulting mass and mean from beta integration are
+\[
+ I'_j=\frac{2m}{m+j}\left(\frac{m}{m+j}\right)^{m-j}
+ \frac{m^{j+1}j!(m-j)!}{j^j(m+1)!},\qquad
+ J'_j/I'_j=\frac{2m}{m+j}\left(j+\frac{m(j+1)}{m+2}\right)<4j+2 .
+\]
+By \(\log(1+y)\ge y-y^2/2\), the contribution of these even indices is at most
+\[
+ \sum_{\substack{2\le j\le16\\2\mid j}}
+ \frac{2j!\log(4j+2)}{j^j}\exp\left[-j(1-j/60)(1-j/120)\right]
+ \prod_{i=0}^{j-1}\frac{60}{60-i}<.37 .
+\]
+For \(j\ge18\) we must have \(z\ge j\). Since \((y-1)_+\le\e^{y/3}\) and \(-\log p\ge(1-p)(2/3+1/(3p))\) on \([1/2,1]\) by the first three terms of its series, \(B_j\le p^m\e^{z/(6p)}\le\e^{-z/3}\). There is just one count \(j\) for each \(z\). This part costs at most \(\int_{18}^\infty\log z\,\e^{-z/3}\dd z\le(19/2)\e^{-6}<.024\).
+\end{proof}
+
+\heading{Signed error tests}
+Let \(F_r(av)=\prod(1-avr_i)\), with \(\Rea F(av)\ge F_r(av)-L_1(v)-L_2(v)\) for nonnegative errors. Suppose \(L_1\) is supported on \(v\ge1/(ma)\) and \(\int_0^1 v^{-1}L_2\le ma\int_0^1 L_2\). By concavity of \(x^s\), weighting by \(v^{-s}\) increases the total error by at most a factor \((ma)^s\). Since \(\abs{\int_0^1 v^{-s}F(av)\dd v}\le\pp/(m+b)\) and \(ma\ge\log n>2\) implies \((ma)^s\ge n/(m+b)\), Lemma~\ref{signed} gives
+\begin{equation}\label{radtest}
+ n\int_0^1 F_r(av)\dd v-\pp\le n\int_0^1 (L_1+L_2)\dd v .
+\end{equation}
+This retains \cite[(E.60)]{Z}. Indeed its first-order loss starts at \(avM>1\). The second-order majorant divided by \(v^2(1-av)^{m-2}\) is nondecreasing. In the first branch of (E.58), after dividing the base by \((1-w)^2\), the subtracted term \((1-wM)_+^2/(1-w)^2\) decreases and the others increase. Each linear factor in (E.59) divided by \(1-w\) increases, and minima preserve the order. Here \(w=av\). Thus the mean of \(1/v\) under the second-order bound is at most its mean under the density proportional to \(v^2(1-av)^{m-2}\), at most \((3+(m-2)a)/2\le ma\). Expand \((1-a+a(1-v))^{m-2}\). The component means are \((3+j)/2\) and the binomial weights are tilted by the decreasing \(\mathrm B(3,j+1)\). The final inequality follows from \((1+3/(m+2))^m<m+1\), checked for \(8\le m<20\) and immediate thereafter from \(\e^3<21\).
+
+\heading{Centered expansion}
+Let \(z=a\mu,\ \rho=|z|,\ D_a=|1-z|,\ E_j=e_j^*(q-\mu)\). Integrating \(\prod(1-zv-av(q_i-\mu))\) term by term in \eqref{basic}, the zeroth term satisfies
+\[
+ \frac{z^b}{B_b}\int_0^1 v^{b-1}(1-zv)^m\dd v=1-(1-z)^n\RR_{b,m}(z).
+\]
+The first-order term vanishes. Thus, with \(B_b=\mathrm B(b,m+1)\),
+\[
+ 1\le D_a^n+\rho\pp+
+ \frac{\rho^b}{B_b}\sum_{j=2}^m\binom mj a^j|E_j|
+ \int_0^1 v^{j-s}|1-zv|^{m-j}\dd v .
+\]
+Each integral including its prefactor \(\rho^b/B_b\) is at most its value for \(b=1\). Indeed, let \(T\) be the mean of \(1/v\) under the density proportional to \(v^j|1-zv|^{m-j}\). The ratio \(|1-zv|/(1-\rho v)\) increases, so \(T\) is at most the corresponding mean for \(v^2(1-\rho v)^{m-2}\). If \(m\rho\ge1.2\), the preceding mixture gives
+\[
+ T\le(3+(m-2)\rho)/2\le1.75m\rho<\rho\e^{H_n}.
+\]
+Otherwise \(1<m\rho<1.2\) by Lemma~\ref{xone}. Since \((m-2)\rho/(1-\rho)\le1.2\), comparison with \(v^2\e^{-1.2v}\) gives \(T<7/4<\rho\e^{H_n}\). Apply Jensen and \(1/(nB_b)\le\e^{-sH_n}\). This proves the transfer of (E.54), including the factor \(\rho\). Alternatively, use the chord \(1-v+vD_a\). The beta coefficients then acquire the factors displayed in
+\[
+ \binom mj\binom{m-j}l
+ \frac{\mathrm B(b+j+l,m-j-l+1)}{\mathrm B(b,m+1)}
+ =\binom{j+l}j\prod_{p=1}^{j+l}(1-s/p).
+\]
+The two deletion tests (E.56) and (E.57) follow directly from \eqref{cen} with \(|F(a)|\) retained and the unchanged algebraic radial identity \cite[(4.4)]{Z}.
+
+\subsection{The degree-six calculation}
+For \(m=5\), following \cite[Appendix E.1]{Z}, put \(\delta=1-a,\ e=1-\Rea\mu,\ d=1-|\mu|,\ u=S-1,\ V=u+2d-d^2\) and
+\[
+ I(y)=\int_0^1(a+hvy)^5\dd v,\quad I=I(1),\qquad \lambda=a/(a+2h).
+\]
+Here \(I=I(1)\). The three polynomial tests in \file{kernel/verify.py} are
+\begin{align*}
+ &1-I>0 &&(0\le a\le .74),\\
+ &(16-15I-a^5-5a^4h/2)/\delta^3>0 &&(.74\le a<1),\\
+ &(a+2h)^5[1-I(1-\lambda\delta/5)]/\delta^2>0 &&(.74\le a<1).
+\end{align*}
+After cancellation at one, the degrees are \(10,7,18\), and the smallest Bernstein coefficients on the respective closed intervals exceed \(.0015,19,.16\). By \eqref{refint}, \(a>.74\). Maclaurin's inequalities bound the normalized symmetric functions of \(r\) of order at least two by \(1-u/4\), giving
+\[
+ 1\le I-\frac u4(I-a^5-5a^4h/2).
+\]
+Thus \(u\le1/4\) by the second test and \(r_j\le1+2\sqrt u\le2\). The difference of squares gives
+\[
+ |a+hvq_j|\le a+hvr_j-\frac{ahv(r_j-\Rea q_j)}{a+hvr_j}
+ \le a+hv[r_j-\lambda(r_j-\Rea q_j)] .
+\]
+Consequently \(1\le I(1-\lambda e)\) by arithmetic--geometric mean. The third test forces \(e<\delta/5\), so
+\[
+ |\mu|\ge.948,\quad D_a^2\le\delta^2+.4a\delta,\quad
+ D_a^6\le .012\delta,\quad V\le u+.4\delta .
+\]
+On \([1/2,2]\), \(r-1-\log r\ge.3(r-1)^2\) by differentiation. Hence \(1-\pp\ge1-\e^{-1.5u}\ge39u/32\) and
+\begin{equation}\label{sixlow}
+ 1-a|\mu|\pp=\delta+ad+a|\mu|(1-\pp)\ge\delta+ad+1.15au.
+\end{equation}
+For \(y_i=q_i-\mu\), \(\sum|y_i|^2=5V,\ \max|y_i|\le2\sqrt V\), so
+\[
+ |E_j|\le c'_j V^{j/2},\qquad (c'_2,c'_3,c'_4,c'_5)=(1/4,1/3,.7,1).
+\]
+The second and third orders follow from power sums, the last by arithmetic--geometric mean. For the fourth use \(|\prod(1+zy_i)|\le(1+|z|^2V)^{5/2}\) on \(|z|=2/\sqrt V\) and Cauchy's coefficient estimate, with \(V=0\) immediate. The centered expansion and the chord bound now imply
+\[
+ \delta+ad+1.15au\le .012\delta+aVK,\qquad
+ K=\sum_{j=2}^5 c'_j a^j V^{(j-2)/2}
+ \sum_{l=0}^{5-j}\binom{j+l}{j}D_a^l .
+\]
+On each of the 52 intervals \(i/200\le\delta\le d_+=(i+1)/200\) use \(a\le1-i/200,\ D_a^2\le d_+(.4+.6d_+),\ V\le.25+.4d_+\). Rounding the roots upwards to multiples of \(10^{-6}\) gives \(K<1.129537<1.14\). As \(V\le u+2d\), we get \(.988\delta+.01au\le1.28ad\le.256\delta\), a contradiction.
+
+\subsection{Use of the remaining low-degree certificates}
+We specify the dependencies on \cite[Appendix E]{Z} using its original degree \(n\).
+For \(n=7\) the centered expansion gives (E.16). The other steps of E.2 use \eqref{refint}, Lemma~\ref{peaks} and scalar bounds. For \(n=8\), (E.25) follows from \eqref{cen}. For \(n=9\) the same applies to (E.36). For (E.40)--(E.43) one has \(a\ge.7\). The first error starts at \(v=1/4\). On \([0,.3]\) the second error divided by \(v^2(1-v/2)^6\) increases. The mean of \(1/v\) under this reference density on the subinterval is below \(5.6\le ma\), and beyond it \(1/v\le10/3\). Hence \eqref{radtest} applies. The original exact programs for these three degrees were replayed, including the 28 rectangles and the additional full rectangle in degree nine.
+
+For \(n=10\), (E.52) uses only reflection. We established (E.54), (E.56), (E.57), and (E.60) above. The scalar corner test of E.6.4 therefore applies too. We invoke the interval computation of E.6.5 on its 24 dyadic intervals, after checking the four numerical tests in \file{certified_audit.cpp}. This computation was not rerun here. This proves the low-degree part of Theorem~\ref{thmrange}.
+
+
+\sect{Uniform exclusion in high degree}\label{sec:big}
+We now prove the large-degree part of Theorem~\ref{thmrange}. We first transfer two estimates from \Zp, then give a separate argument with an explicit cutoff. The cutoff is chosen for simple estimates.
+
+\subsection{One distinguished reciprocal}
+Suppose \(Q=q_{j_0},\ R=|Q|=\max r_i>3,\ T=F_{j_0}\). Let \(\nu\) be the mean of the other reciprocals,
+\(B=\sum_{i\ne j_0}|q_i-\nu|^2,\ K=(R-1)/a-2\ell\). Summing \(c_i\ge0\) over these indices gives \((m-1)\Rea\nu\ge(R-1)/a\). Define
+\[
+ \Delta=(m+b)\nu-bQ,\quad B'=\mathrm B(b,m),\quad
+ C(w)=\Delta\,\RR_{b,m-1}(\nu w)-\frac{Q(\nu w)^b}{B'} .
+\]
+Using the centered derivative for the \(m-1\) remaining terms gives
+\begin{align*}
+ \Delta={}&(1-a\nu)C(a)T(a)+\frac{(m+b)\nu^{b+1}a^b}{bB'}G(a)\\
+ &+\frac1{m-1}\int_0^a w C(w)\sum_{i<j,\ i,j\ne j_0}
+ (q_i-q_j)^2F_{ijj_0}(w)\dd w .
+\end{align*}
+Indeed the part of the derivative of \((1-w\nu)C(w)T(w)\) proportional to the undifferenced product is
+\[
+ -\frac{\nu^b w^{b-1}}{B'}\{\Delta+Q[b-(m+b)\nu w]\}T(w)
+ =-\frac{(m+b)\nu^{b+1}w^{b-1}}{B'}F(w).
+\]
+The factor \(1/b\) enters only when integrating this expression using \(G(a)\).
+The chord majorant \(|F_{ijj_0}(w)|\le\e^{-Kw}\) follows because the remaining \(r_i-1\) sum to at most \(3-R-2\ell=-aK\). Use the pairwise variance identity and extend the integral to infinity. With \(E\) the sum of the two endpoint costs,
+\[
+ |\Delta|(1-B/K^2)\le E+
+ \frac{BR|\nu|^b\Gamma(2+b)}{B' K^{2+b}}
+ \le E+\frac{2mBR|\nu|}{K^3}.
+\]
+We used \(\Gamma(2+b)/\Gamma(b)=b(1+b)\le2,\ \Gamma(m+b)/\Gamma(m)\le m^b\) by Jensen, and \(K\le m|\nu|\).
+If \(R\ge4\), then \((a|\nu|)^b/(bB')\le ma|\nu|\), since \(ma|\nu|\ge R-1\) and \(\log\Gamma(2-s)\ge-(1-\gamma)s\). Also \(|\nu|,|1-a\nu|\le1,\ \pp\le R\e^{1-R},\ |T(a)|\le\e^{1-R}\), giving
+\[
+ E\le(2mR+n+R)\e^{1-R}\le3\|q\|_2^3\e^{1-R}.
+\]
+Here and below \(\|q\|_2=(\sum r_i^2)^{1/2}\).
+This is the upper estimate of \cite[(5.22)]{Z}, with our new \(\Delta\). Since \(R\ge|\nu|\), we still have
+\[
+ |\Delta|\ge n|\nu|-R,\qquad
+ \Rea\Delta\ge n\Rea\nu-R ,
+\]
+which are the lower estimates used after (5.29), in (5.32), and in (8.10)--(8.16) of \Zp. Thus the real comparisons in \cite[Lemmas 5.6 and 8.2]{Z}, with the peak bound of Lemma~\ref{peaks}, give, for \(L=\|q\|_2,\ W_j=1-r_j^2/L^2,\ \delta=1-a\),
+\begin{equation}\label{dominant}
+ \delta r_j\le1\quad\Longrightarrow\quad
+ W_j>1/25\ (m\ge100),\qquad W_j>7/100\ (m\ge1000).
+\end{equation}
+In either contradiction assumption the indicated entry is maximal and \(R\ge\sqrt{.93m}>4\), so the endpoint estimate indeed applies.
+
+\subsection{The small-radius input}
+Assume \(m\ge10^6\). We exclude \(a\le.1\) using the scalar estimates of \cite[Appendix B.2]{Z}, detailing the replacement of the primitive. Use \(u=\sqrt m\,w,\ B=\{j:r_j\le3\},\ \xi=m^{-1}\sum_{B}q_j^2,\ T=a\sqrt m\).
+The product bounds (B.1)--(B.11), (B.13)--(B.18) use disk geometry, \(\sum r_i=m\), logarithmic expansions and \eqref{ref}. Without centering the quadratic term one can use \eqref{free} with \(c=m\mu\) in (B.24). The subtraction in B.2.3 occurs in the region (B.22) of positive retained quadratic coefficient, hence \(\Rea\xi>0\).
+
+Specifically, with the nonnegative \(z_0=I_0/2\) of that calculation, take \(c=m\mu+\sqrt m\,z_0\xi\). Then \(a\Rea c\ge x>1\) and the primitive in \eqref{free} costs at most \(a+Tz_0|\xi|/n\). Applying \(F_j=F+wq_jF_j\) to the bounded entries before taking absolute values gives the integrand
+\[
+ \xi(u-z_0)F+\frac{u^2}{m^{3/2}}\sum_{j\in B}q_j^3 F_j
+ +\frac u m\sum_{j\notin B}q_j^2 F_j .
+\]
+with the polynomials evaluated at \(u/\sqrt m\). This is exactly the cost required in (B.25). The unshifted estimates of B.2.4 use \eqref{free} with \(z_0=0\). Thus the scalar comparisons of B.2 exclude this range. We have not assumed the unweighted primitive bound (B.12) itself.
+
+\subsection{Radial variables}
+Henceforth \(a>.1\) and \(m\ge10^6\). In this section rescale the dispersion by \(A\), writing
+\[
+ A=aL>100,\quad \beta_i=(r_i-1)/A,\quad D^2=\sum_i\beta_i^2,
+\]
+\[
+ p_i=r_i/L,\quad \gamma_i=(r_i-1+a\Rea q_i)/A,\quad \sigma=\sum_i\gamma_i=x/A .
+\]
+Then \(\gamma_i\ge0,\ \sum p_i^2=1,\ 1-a^2D^2=m/L^2,\ 2\sigma\ge A(1-D^2)\). For \(0\le y\le A\) set
+\[
+ H(y)=\prod_i(1+y\beta_i),\quad
+ h_i(y)=|1-yq_i/L|/(1+y\beta_i),\quad
+ M(y)=\sum_i p_i^2 |F_i(y/L)|.
+\]
+The chord bound gives \(0\le h_i\le1\). Let \(H_i\) denote a deletion. Equation \eqref{free} gives the first inequality below. For the other bounds we use the elementary estimates of \cite[(8.4)--(8.6)]{Z}.
+\begin{align}
+ 1-2\pp&\le\int_0^A y M(y)\dd y,\label{master}\\
+ M(y)&\le\min\{H(y),\exp(1/2-\sigma y+y^2/2)\},\qquad
+ H(y)\le(1+Dy)\e^{-Dy}.\label{major}
+\end{align}
+Indeed \(\sum p_i^2/(1+y\beta_i)\) is convex and at most one at each endpoint. Use \(\log|1-z|\le-\Rea z+|z|^2/2\) for the Gaussian bound, at deletion cost at most \(1/2\). The radial bound follows by integrating
+\[
+ -H'(y)=y\sum_i\beta_i^2H_i(y)\ge yD^2 H(y)/(1+Dy).
+\]
+Writing \(E=-\log\pp\), the identity \(\phi(d)=d-\log(1+d)=d^2\int_0^1v/(1+vd)\dd v\) gives \(\phi(ud)\ge u^2\phi(d)/(2-u)\) for \(d\ge-1/2,\ 0\le u\le1\). Thus
+\[
+ H(Au)\le\exp[-Eu^2/(2-u)],\quad 0\le u\le1.
+\]
+Expanding squares as in \eqref{ang} gives
+\begin{equation}\label{phase}
+ h_j(y)\le\exp[-\gamma_j f_j(y)],\qquad
+ f_j(y)=\frac{y(1-y/A)}{(1+y\beta_j)^2},\qquad
+ (p_j^2-\beta_j^2)_+\le2\gamma_j/A .
+\end{equation}
+
+\heading{Case \(D<.2,\ E\ge5\)}
+We have \(x>.48A^2\). Entries with \(r_j>2\) contribute at most \(.12A^2\) to \(x\), since \(A\gamma_j\le3(r_j-1)^2\) there. After any single deletion the bounded entries contribute more than \(.35A^2\). Their denominators in \(f_j\) are at most four, so \eqref{phase} and radial convexity yield
+\[
+ M(Au)\le H(Au)\exp[-.087 A^2u(1-u)] .
+\]
+Split \(A^2\int_0^1 u M(Au)\dd u\) at \(.5,.99\). Use \(u(1-u)\ge u/2\) first, then \(u(1-u)\ge(1-u)/2\), and finally \(H(Au)\le\e^{-4.85}\) and \(u\ge.99\). The sum is bounded by
+\[
+ \frac1{.0435^2 A^2}+\frac{\e^{-.000435 A^2}}{.0435}
+ +\frac{\e^{-4.85}}{.087\cdot.99} .
+\]
+For \(A\ge100\) this is less than \(.46\), contradicting \eqref{master}.
+
+\heading{Case \(D<.2,\ E<5\)}
+Since \(\phi(7.5)>5\), \(r_i<8.5\), and \(d^2/\phi(d)\) increases to less than 11 at \(d=7.5\). Thus \(\sum(r_i-1)^2<55,\ S<1.000055\). For \(Z=\EE z_i\) we have
+\[
+ \EE(1/q)=\frac{m+b-1}{m+b}(a-Z).
+\]
+If \(\Rea Z\le a/4\), then \(|q-\overline{1/q}|\le3|r-1|\) gives
+\(\Rea\mu\ge.75a(1-1/m)-3\sqrt{55/m}>.525a\), so \(\sigma>.524A\). On the two halves of \([0,A]\), \(M(y)\) is at most \(\e^{.5-.274Ay}\) and \(\e^{.5-.024Ay}\), respectively. Hence \(\int yM<.004\) and \(|F(a)|\le\e^{-.024A^2}\). Proposition~\ref{concentrate} gives \(|\mu|<.87\), contradicting \eqref{free} with \(c=m\mu\).
+If \(\Rea Z>a/4\), then \(|P(a/2)|\le(1+a^2/4-a\Rea Z)^{m/2}\le1\). Apply \eqref{free} at \(a/2\) with the same center, using \(\sigma>.48 A\). The primitive costs at most \(1/2\) and the other terms together less than \(.005\) by the first-half estimate with \(.23\) in place of \(.274\).
+
+\subsection{Drift and mass of a deleted product}
+Now \(D\ge.2\) and \(\pp\le21\e^{-20}\). Equations \eqref{master}--\eqref{major} imply \(1-2\pp\le3/D^2\), so \(D<1.74\). If \(\sigma\ge4\), use the scalar inequality of \cite[Lemma 7.7]{Z},
+\[
+ \int_0^{7\sigma/4} y\e^{1/2-\sigma y+y^2/2}\dd y<.303 .
+\]
+If the interval ends earlier, use just the prefix. Otherwise \eqref{major} bounds the tail by \((z^2+3z+3)\e^{-z}/D^2\) for \(z=7D\sigma/4\). For \(D\ge.8\), \(z\ge5.6\) and the bound is below \(.30\). For \(.2\le D\le.8\), \(D(1-D^2)\ge.192\), so \(z\ge16.8\) and the bound is below \(.001\). Both alternatives contradict \eqref{master}. Thus
+\begin{equation}\label{drift}
+  1/A<\sigma<4,\qquad .95<D<1.74,\qquad \pp\le(1+.95A)\e^{-.95A}.
+\end{equation}
+
+Let \(I_j=\int_0^A yH_j(y)\dd y\) and let \(\nu_j\) be the probability measure with density \(yH_j/I_j\). We claim
+\[
+ D^2 I_j>.58,\qquad \nu_j\{1/2\le Dy\le5\}>.67 .
+\]
+Set \(u=Dy,\ z=\beta_j/D\). Since \(\beta_i\ge-1/L,\ L\ge1000\), for \(u\le5\) we have
+\(\log H_j\ge-zu-1.03(1-z^2)u^2/2\) by the quadratic lower bound for \(\log(1+v)\) on \(v\ge-5/950\). Completing the square bounds this below by \(-1.03u\) for \(u\le1\) and \(-1.03(1+u^2)/2\) for \(1\le u\le5\). Integration gives
+\[
+ D^2 I_j\ge\frac{1-2.03\e^{-1.03}}{1.03^2}
+ +\frac{\e^{-1.03}-\e^{-13.39}}{1.03}>.58 .
+\]
+For \(u\le1/2\), \(H_j\le1/(1-y/L)<1.001\), so this part has mass below \(.216\). Under the probability measure proportional to \(yH\), the ratio of the \(u\)-density to \(u(1+u)\e^{-u}/3\) is decreasing by the logarithmic derivative comparison. If \(\beta_j\ge0\) the deletion decreases the upper tail. Otherwise \(1\le H_j/H\le1+y/L\) because \(\beta_j\ge-\ell/L,\ y\le aL\). Integrating the increasing tail weight against the dominating law gives at most \((43+273/(DL))\e^{-5}/3<.10\) beyond five, proving the claim.
+
+\heading{Angular deficit}
+Define the total angular deficit and denote the positive parts by \(C_j\).
+\[
+ \Psi=\sum_i p_i^2\int_0^A y(H_i(y)-|F_i(y/L)|)\dd y,\qquad C_j=(p_j^2-\beta_j^2)_+ .
+\]
+As \(\sum\beta_j^2 I_j=1-\pp\), \eqref{master} gives \(\Psi\le\pp+\sum C_j I_j\). By \eqref{phase} and concavity of \(1-\e^{-u}\) with weights \(\gamma_j/\sigma\), assigning zero to the deleted coordinate, we get, since \(\sigma<4\),
+\[
+ \Psi\ge\sum_j\gamma_j\int_0^A y\frac{1-\e^{-4f_j(y)}}4
+       \sum_{i\ne j}p_i^2H_i(y)\dd y .
+\]
+On \(1/2\le Dy\le5\) let \(\lambda=(1+y\beta_j)/(1+yD)\). Then \(.165\le\lambda\le1,\ H_i/H_j\ge\lambda\). Thus the \(j\)-th contribution is at least
+\[
+ .67\,\gamma_j I_j W_j
+ \inf_{1/2\le Dy\le5}\frac{\lambda(1-\e^{-4 f_j(y)})}{4}.
+\]
+Here \(f_j\ge.074/\lambda^2\), since \(u/(1+u)^2\ge5/36\). Using \(1-\e^{-z}\ge z/(1+z)\), the infimum exceeds \(.037\) by minimizing \(.074v/(v^2+.296)\) on \([.165,1]\). The contribution is therefore at least \(.024\gamma_j I_j W_j\).
+
+If \(C_j>0\), then \(C_j\le2\gamma_j/A,\ (1-a)r_j<1\). For \(W_j\ge.9\), use \(2/A\le.02\). For \(.1\le W_j<.9\), \(r_j>\sqrt{.1}\,L\), so \(a>.996,\ A>996\). In either case the net contribution after subtracting \(C_jI_j\) is at least \(.001\gamma_j I_jW_j\), also true if \(C_j=0\).
+If \(C_j>0,\ W_j<.1\), then \eqref{dominant} gives \(W_j>.07\). Here \(p_j>\sqrt{.9},\ D<1/a<1.005\), so \(\lambda>.93,\ f_j>.134\). The infimum exceeds \(.09\), giving the same net bound. Since \(W_j\ge(m-1)/(4L^2)\),
+\[
+ \pp\ge\Psi-\sum C_jI_j\ge.001\sum_j\gamma_j I_jW_j
+ > .00018\,\sigma\frac{m-1}{4L^2}.
+\]
+But \(\sigma>1/A,\ L<10A,\ m\ge10^6\), so the right side exceeds \(.4/A^3\), contradicting \eqref{drift}. This completes the proof of Theorem~\ref{thmrange}.
+
+\sect{Further restrictions on the intermediate degrees}
+\heading{Low entropy}
+With \(E=-\log\pp,\ T=ma^2\), the real estimates in \cite[Lemma 7.4]{Z} give
+\begin{equation}\label{lowE}
+ T\ge120\ \Longrightarrow E>5/2,\qquad
+ T\ge236\ \Longrightarrow E>5 .
+\end{equation}
+Here are the changes required in that proof. Under the two contradiction hypotheses \(m(S-1)\le20,55\), respectively, by (7.16) of \Zp. Thus \(2x\ge T-m(S-1)\) gives \(x\ge50\), and Proposition~\ref{concentrate} gives \(S>(32/25)|\mu|^2\). Use \(g=\EE\eta\).
+If \(\Rea g\le a/4\), then \(\EE|\eta|^2\le\EE r^{-2}-a^2/2\) directly, and \eqref{free} with \(c=m\mu,\ w=a\) gives the costs of (7.22). Otherwise \(Z=\EE z_i\) satisfies
+\[
+ Z=\frac{(m+b)g-a}{m+b-1},\qquad
+ \Rea Z>\frac a4-\frac{3a}{4(m+b-1)} .
+\]
+Thus \(|P(a/2)|\le\exp[3a^2m/(8(m+b-1))]\). Relative to the original bound the extra factor is at most \(\exp[3s/(8(m-1))]\). In \eqref{free} with \(w=a/2,\ c=m\mu\) the primitive retains a factor at most \((2(1+1/m)\e^{-\gamma}/x)^s\le\e^{-s}\), absorbing the loss. This preserves (7.27). The scalar comparisons (7.23)--(7.28) give \eqref{lowE}. In particular the argument of \cite[Lemma 7.6]{Z} now gives \(E>1+(16/5)\log m\) for \(m\ge500,\ a\ge1/2\) or \(m\ge250,\ a\ge11/12\).
+
+\heading{Small radial variance}
+The centered error in \eqref{cen} equals the integral of \(R(w)\sum_j(q_j-\mu)F_j(w)\). The bound of \cite[(7.11)]{Z} is algebraic and the kernel has modulus at most one. Thus (7.12) there is retained. Together with \eqref{p1}, Proposition~\ref{concentrate} and \(n\le(1+a)^m\), the interval result of \cite[Appendix D]{Z} excludes \(S\le21/20\) for \(21\le n\le80\). This uses the reported interval computation.
+
+\heading{A second-moment test}
+For \(b\ge3/4\) and the contact normalization, the estimate of \cite[(5.15)]{Z} also holds. Put \(\sigma^2=S-1,\ M=\max r_i\). We prove
+\begin{equation}\label{moment}
+ 1-\EE|\eta|^2\ge\frac{h}{m+1}+\frac{\sigma^2}{(m-1)M^4}.
+\end{equation}
+Let \(L=m+b,\ \bar z_0=\EE z_i,\ V_z=\Var z_i,\ V_\eta=\Var\eta,\ \Delta=1-\EE|z_i|^2,\ A_0=|a-\bar z_0|^2,\ W=1-|\bar z_0|^2\).
+Compress \(Z=\operatorname{diag}(a,z_1,\ldots,z_m)\) to the orthogonal complement of \(p=(\sqrt b,1,\ldots,1)^{\mathsf T}/\sqrt L\). By the cofactor identity its characteristic polynomial is
+\[
+ \det(\xi I-Z)\,p^*(\xi I-Z)^{-1}p
+ =\big(bP(\xi)+(\xi-a)P'(\xi)\big)/L .
+\]
+Trace and the Hilbert--Schmidt bound from Schur triangularization give
+\[
+ \EE\eta=\frac{a+(L-1)\bar z_0}{L},\qquad
+ m\EE|\eta|^2\le \operatorname{tr}(Z^*Z)-2\|Zp\|^2+|p^*Zp|^2 .
+\]
+After subtracting the mean and using \(W=V_z+\Delta\), we obtain
+\begin{align}
+ V_\eta&\le\frac{L-2}{L}V_z+\frac{m-1}{L^2}A_0,\label{veta}\\
+ L(1-\EE|\eta|^2)&\ge h+(L-1)\Delta+V_z+bA_0/L
+ \ge h+W+bA_0/L .\label{deficit}
+\end{align}
+If \eqref{moment} fails, set \(Y=\sigma^2/M^4\). By \eqref{deficit} and the contact condition,
+\[
+ Y>\frac{m-1}{L}(W+bA_0/L),\qquad W\ge4(m-1)/m^2 .
+\]
+Also \(V_\eta\ge\Var(1/r)\ge\sigma^2/M^2=M^2Y\) by Cauchy--Schwarz applied to \(\EE[(r-1)/r]=-\EE[(r-1)^2/r]\). Therefore
+\begin{equation}\label{muvar}
+ M^2\le V_\eta/Y <\frac{W+A_0/L}{W+bA_0/L}
+ \le 1+s A_0/(LW).
+\end{equation}
+Since \(A_0\le4(1-1/m)^2\), \(M<1.12\). From \(\EE[(M-r)(r-\ell)]\ge0\),
+\[
+ Y\le\frac{M-1}{2 M^4}<.039,\qquad Y>\frac{4(m-1)^2}{m^2(m+1)} .
+\]
+Hence \(m>80\). The chord of \(1/r\) on \([\ell,M]\) gives
+\[
+ (1-1/L)\sqrt{A_0}=|a-\EE\eta|\le\EE(1/r)
+ \le1+a(1-1/M)\le2-1/M.
+\]
+Consequently \(A_0/(LW)\le m^2 L(2-1/M)^2/[4(m-1)(L-1)^2]<.32\). Equation \eqref{muvar} now gives \(M^2<1.08,\ M<1.04,\ \sigma^2<.02\). Thus \(m>160\) and \(D^2=m\sigma^2>3.9\), returning to the unscaled dispersion. By pairwise differences \(\Var q\le M^4 V_\eta<1.08\sigma^2\).
+
+Use \(H,T\) from Section~\ref{sec:76}. Since \(-H'\ge vHD^2/M\), the two endpoints in \eqref{cen} cost at most \(2\pp\le2\e^{-D^2/(2M)}<.31\), using \(|1-a\mu|\le1\). The integral costs at most
+\(ma^2\Var q\max_{i<j}\int_0^1 v|F_{ij}(av)|\dd v\).
+For \(a\le.45\), \(|F_{ij}(av)|\le(1+a)^2H\), giving cost at most \(1.08a^2(1+a)^2 M<.48\).
+Otherwise \(N=ma^2>32.4\). Since \(c_i<1.08\), \eqref{ang} gives
+\[
+ |F_{ij}(av)|\le4\e^{-v(1-v)(x-2.16)/M^2},\qquad (x-2.16)/M^2>.35N ,
+\]
+where \(2x\ge N-D^2\). Using \(\int_0^1 v\e^{-cv(1-v)}\dd v\le2/c\), the cost is below \(8(1.08)(.02)/.35<.50\). Both cases contradict \eqref{cen}, proving \eqref{moment}.
+
+
+\sect{Other weights and sharp consequences}\label{sec:other}
+We return to arbitrary \(t>0\), without the exact-level normalization.
+
+\subsection{Collinear configurations}
+Rotate the line to be parallel to the real axis. The \(d_i\) are real. With \(D=\operatorname{diag}(d_i)\), \(A=I+t\mathbf1\mathbf1^{\mathsf T}\), the determinant lemma gives
+\(\det(I-wAD)=G(w)(1-tw\sum_i d_i/(1-wd_i))=F(w)\).
+The \(q_j\) are the eigenvalues of \(A^{1/2}DA^{1/2}\). Their absolute sum is its trace norm, a convex permutation-invariant function of the list \(d_i\). If the entries all have one sign, use \eqref{basic} and \(|d_i|\ge1/2\). Otherwise average within the two sign classes. It suffices to treat \(l\) copies of \(x>0\) and \(r=m-l\) copies of \(-y<0\). The two harmonic mean distances satisfy \(1/x+1/y\le2\), since the farthest points on the two sides are at most two apart. Scaling both reciprocal values down to equality can only decrease the trace norm.
+
+After interchanging sides, write \(x=1/(1+d),\ y=1/(1-d),\ 0\le d<1\). Set \(h=1-d^2,\ B=l-r-md\), and let \(T\) be the absolute sum. Within-class differences give \(l-1\) eigenvalues \(x\) and \(r-1\) eigenvalues \(-y\). The remaining pair has trace \((1+tl)x-(1+tr)y\) and product \(-(1+mt)xy\). Hence
+\[
+ hT=mh-2-dB+\sqrt{(tB-2d)^2+4(1+mt)h},\qquad hT\ge(1+t)|B|.
+\]
+For \(|B|\ge mh/2\) the trace bound suffices. Otherwise the radicand equals \(4+t^2B^2+4t(mh-dB)\). For \(B\le0\) its square root exceeds two. For \(B>0\) the radicand exceeds \((2+tB)^2\) by \(4t(mh-2dB)>0\). Thus in this case \(hT>mh+(t-d)B\ge mh\,c(t)\). This proves the collinear assertion, including strictness for \(t>1\).
+
+\subsection{A sharp threshold for the scalar reflection test}
+For \(0<t\le1\) the change of variable \(v=u^t\) in \eqref{basic}, followed by the reflection argument before normalization, gives
+\[
+ 1\le J_m(a,t,M_1(t)),\qquad
+ J_m(a,t,C)=\int_0^1(a+(1-a^2)Cu^t)^m\dd u .
+\]
+This also holds at \(a=0\) by the product identity. Put \(Y=(1+t)U^t\), where \(U\) is uniform on \([0,1]\). Then \(L_j=\EE Y^j=(1+t)^j/(1+jt),\ L_1=1,\ v=\Var Y=t^2/(1+2t)\). For \(j\ge1\),
+\[
+ \frac{L_{j+1}-L_j}{jL_{j-1}}
+ =\frac{t^2(1+t)(1+(j-1)t)}{(1+jt)(1+(j+1)t)}\le v ,
+\]
+since the cross-product difference after cancellation is \(t(j-1)(1+(j-1)t-2t^2)\ge0\).
+Thus \(0\le\EE[(Y-1)f(Y)]\le v\EE f'(Y)\) for polynomials with nonnegative coefficients. With \(d=(1-a^2)/2,\ A=a+d,\ J_j=\EE(a+dY)^j\),
+\(AJ_j\le J_{j+1}\le AJ_j+jvd^2J_{j-1}\).
+Multiplying successive ratio bounds yields
+\[
+ \log J_m\le m\log A+\frac{m(m-1)vd^2}{2A^2}
+ \le\frac{m(1-a)^2}{2}\big((m-1)v-1\big).
+\]
+Here \(A=1-(1-a)^2/2\) and \(d/A\le1-a\). Since \(J_m=J_m(a,t,c(t))\), monotonicity proves the asserted range. At \(a=1-\delta\) the expansion is
+\(J_m=1+\frac m2((m-1)v-1)\delta^2+O(\delta^3)\).
+The threshold is exact for this test alone.
+
+\subsection{Two-sided stability at the ordinary derivative}
+For \(n=2\) use the explicit root. For \(n=3\) the left side follows above. On \(1\le t\le2\) the same calculation gives \(J_2(a,t,(1+t)/2)=A^2+vd^2\le A^2(1+(1-a)^2)\le1\).
+For \(n\ge4\) suppose there is a violating sequence tending to \(t=1\). By compactness pass to convergent original roots. The leading coefficient \(1+mt\) stays nonzero, so the multisets of zeros vary continuously. Bounded reciprocal sums rule out a collision at the limit. The limiting mean is at most one. By \cite[Thm.~1.2]{Z} we may rotate the limiting marked point to one and there are just two possibilities.
+
+If all other roots approach \(-1\), rotate each marked point onto the positive real axis. Eventually \(|d_i|^2\le1/(1+a)\), whence \(2a\Rea d_i\ge1-(1-a^2)|d_i|^2\ge a\). The trace gives the stronger bound \((1+t)/2\).
+
+Otherwise the limiting polynomial is \(z^n-1\). For each nearby configuration put
+\[
+ H_t(z)=t(z-a)P(z)+(1-t)\int_a^z P(w)\dd w .
+\]
+Then \(H_t'=Q_t\), the marked zero stays fixed, and all the zeros of \(H_t\) have smooth local branches near the simple limiting roots. For an unmarked \(n\)-th root of unity \(\omega\), put \(g(\omega)=\sum_{j=1}^n(1-\Rea\omega^j)/j\). At the limiting configuration, implicit differentiation gives
+\[
+ \left.\frac{d}{dt}|z_\omega(t)|\right|_{t=1}
+ =\Rea\left[\frac{\overline\omega}{n\omega^{n-1}}\int_1^\omega
+        \frac{w^n-1}{w-1}\dd w\right]=-\frac{g(\omega)}n .
+\]
+For \(t=1+s\), apply \(z\mapsto a+(1+s/n)(z-a)\) to the zeros. The derivative of each unmarked modulus at \(s=0\) is \((1-\Rea\omega-g(\omega))/n<0\), using the second or third summand in \(g\).
+
+For \(t=1-s\), degrees \(n\le5\) already follow from the scalar test. If \(n\ge7\), apply \(z\mapsto(1-s/2)z\). Indeed
+\[
+ \Rea\sum_{j=1}^n\frac{\omega^j}j
+ =\int_0^1(1-u^n)\Rea\frac{\omega}{1-u\omega}\dd u>-\log 2,
+\]
+by minimizing in \(\Rea\omega\). Thus \(g(\omega)<H_n+\log2<n/2\), starting at seven and continuing by increments. For \(n=6\) use \(z\mapsto(1-s/2)z+s/20\). At real parts \(1/2,-1/2,-1\), \(g(\omega)/6\) equals \(287/720,39/80,23/45\), respectively. The derivative \(g(\omega)/6-1/2+\Rea\omega/20\) is negative in all three cases. The marked modulus decreases on the left as well.
+
+There are only finitely many branches. These strict derivative signs persist jointly in the configuration and \(s\). Integrating from zero at each fixed nearby configuration keeps the transformed zeros in the disk. Apply the ordinary theorem to the transformed primitive. Its critical distances are multiplied by the absolute slope of the affine map, proving the claimed bounds and contradicting the violating sequence. This proves Theorem~\ref{thmother}.
+
+\subsection{Sharp bounds below the first power}
+For \(0<\lambda<1\), put \(c_\lambda=\lambda(1-\lambda)\). When \(t=1\) and \(P(a)\ne0\), we obtain the refinement
+\begin{align*}
+ 2^\lambda\sum_j |q_j|^\lambda-(n^\lambda+n-2)
+ &\ge c_\lambda\sum_i\log\frac2{|a-z_i|}\\
+ &\ge \frac{c_\lambda}{8}\sum_i\big(|a+z_i|^2+2(1-|a|^2)+2(1-|z_i|^2)\big).
+\end{align*}
+Indeed \(x_j=2|q_j|\ge1\) and \(\sum x_j\ge2m\) by \Zp. For increasing concave \(f\) on \([1,\infty)\), combining the excesses \(x_j-1\) gives \(\sum f(x_j)\ge(m-1)f(1)+f(n)\). Apply this to \(f(x)=x^\lambda-c_\lambda\log x\) and use \eqref{basic}. The last comparison follows from \(\log(2/d)\ge(4-d^2)/8\). Thus the sharp lower bound for the unscaled sum is \((n^\lambda+n-2)/2^\lambda\), attained exactly when \(|a|=1\) and all \(z_i=-a\). At any fixed configuration \(M_\lambda(1)\ge1\) for every \(\lambda>0\) if and only if \(|P(a)|\le n\), by the geometric mean limit and \eqref{basic}.
+
+\sect{Limits of the extension}\label{sec:limits}
+\subsection{Changing only one weight}
+With positive weights \(w_i\) define
+\[
+ Q_{\boldsymbol w}=P+(z-a)\sum_i w_i\prod_{j\ne i}(z-z_j).
+\]
+If only one weight is changed from one to a fixed \(u>0\), a lower bound of one valid in all degrees is possible exactly for \(u=1\). Sufficiency is \Zp. For \(u<1\) take \(a=1,\ P=(z+1)^m\). The reciprocal sum is \(m+(u-1)/2\). For \(u>1\), take \(m-1\) unit weights at \(-1\), weight \(u\) at \(+1\), and \(a=(s-1)/(s+1)\) with \(s>1\). Removing \((z+1)^{m-2}\) leaves
+\((z+1)(z-1)+(z-a)((m-1)(z-1)+u(z+1))\).
+The two remaining signed reciprocals have opposite signs. Their sum and product give
+\[
+ M_1=\frac{s+1}{2sm}\left[m-2+\sqrt{(m-(1+u)s)^2+4(m+u)s}\right].
+\]
+For \(s=m(u-1)/(1+u)^2\) the limit is \(1/2+\sqrt u/(1+u)<1\).
+For example \(m=49,\ a=2/3,\ u=8\) gives
+\(Q_{\boldsymbol w}=(z+1)^{47}(9z-7)(19z-11)/3\) and reciprocal sum \(243/5<49\). The strict examples survive small perturbations to distinct interior roots. Letting \(u\) increase after the degree limit shows that the convex-hull lower bound \(1/2\) is sharp even when every weight is at least one.
+
+\subsection{Why some ordinary tests need revision}
+For a simple boundary root \(w=z_k\) write \(P_v(w)=(1-|v|^2)/|w-v|^2\). Logarithmic differentiation gives
+\begin{align*}
+ Q_t'(w)/Q_t(w)&=(1+b)/(w-a)+2\sum_{i\ne k}(w-z_i)^{-1},\\
+ \sum_j P_{\eta_j}(w)&=m-s+(1+b)P_a(w)+2\sum_{i\ne k}P_{z_i}(w).
+\end{align*}
+The deficit relative to \cite[(5.33)]{Z} is \(s(1+P_a(w))\). For \(P=z^m-1,\ a=1/2,\ w=1\), it is \(4s\), with all other boundary terms zero. This example concerns the contact inequality before imposing the exact level. It does not contradict Conjecture~\ref{problem}.
+
+For \(I=P(0)/P(a)\) and \(Z=\EE z_i\), Schwarz--Pick at zero for \(P/P^*\) replaces \cite[(E.69)]{Z} by
+\[
+ |(1+tma\overline Z)I-F(a)|\le
+ \frac{ta\pp}{1+tm}\left(1-\frac{(1+tm)^2|I|^2}{\pp^2}\right).
+\]
+Here \(P^*(0)=1,\ (P^*)'(0)=-m\overline Z\). The endpoint in \eqref{cen} also carries the complex factor \(\RR_{b,m}(a\mu)\). Separate modulus bounds suffice in the cases treated here. Joint elimination with phase information, as in (E.70) and (E.79) of \Zp, needs further analysis. The translated elementary coefficients and the contact test likewise change. Consequently the remaining proof graphs of \cite[Sec.~12]{Z} cannot simply be imported on the strength of \eqref{unc} and \eqref{cen}. Establishing the common-weight conjecture in the remaining ranges is an open problem.
+
+
+\appendix
+\sect{Certificate for the bounded parameter domain}\label{sec:boxes}
+Here we finish the proof in Section~\ref{sec:76}, with its notation. All input intervals are closed. Write \(u_1=\xi\ge u_2\ge\cdots\ge u_m\), and use the box
+\[
+ p\le a\le q,\quad d\le D\le D_+,\quad n_-\le N\le n_+,\quad g\le\xi\le z .
+\]
+Here \(p,q\) are real endpoints. Locally \(M\) denotes a lower bound for \(m\). At a fixed degree set \(M=m,\ j=1/m\) and enclose \(N=ma^2\). For \(m\ge21\) take
+\[
+ M=\max\{21,n_-/q^2,d(1+q)/q\},\qquad j=p^2/n_+ .
+\]
+Then \(M\le m,\ j\le1/m\), since \(D\le ma/(1+a)\). The two implementations may cap \(M\) at \(10^5,5\cdot10^5\), respectively. We always have \(q>0,\ p<1,\ n_+>0\).
+
+\subsection{Isolating the largest entry}
+Summing \((u_i+a/(1+a))(\xi-u_i)\ge0\) gives \(D^2\le ma\xi/(1+a)\), while the remaining squares sum to at least \(\xi^2/(m-1)\). Update
+\[
+ g\gets\max\{g,d^2j(1+q)/q\},\qquad
+ z\gets\min\{z,D_+\sqrt{1-j}\}.
+\]
+If \(g>z\), discard the box. For the remaining entries use the upper bound
+\begin{equation}\label{z2}
+ z_2=\min\left\{z,D_+\sqrt{\tfrac12-j},
+ \left[\sqrt{(1-\beta)[D_+^2-g^2/(1-j)]_+}-g\beta\right]_+\right\},
+ \qquad \beta=\frac{j}{1-j}.
+\end{equation}
+The second candidate follows for \(u_2>0\) from \(D^2\ge2u_2^2+4u_2^2/(m-2)\). The third follows by centering the last \(m-1\) terms at \(-\xi/(m-1)\), with centered sum of squares \(D^2-m\xi^2/(m-1)\), and applying the same single-entry estimate.
+
+Put \(\Lambda=\log(1+tm(1-a)),\ \Lambda_y=\log(1+7M(1-y)/6)\) and
+\[
+ C_b=\frac{2\Lambda_p}{(1-p)(1+q)},\qquad
+ \Phi(s)=1+s+2s^2/3+s^3/3 .
+\]
+Since \(\log(1+cy)/y\) decreases, \(2\Lambda/h\ge C_b\). Apply arithmetic--geometric mean to \(\prod(1+hC_i)\ge\e^{2\Lambda}\) and expand the exponential through degree four to obtain \(C\ge C_b\Phi(j\Lambda_q)\). Put \(h_0=1-q^2,\ R=1+z,\ R_2=1+z_2\). The quadratic \(hr_1^2-2ar_1-1\le C_1\) increases where it is positive. Furthermore,
+\[
+ C\ge 2\Lambda/h + C_1-h^{-1}\log(1+hC_1)
+ \ge 2\Lambda/h + h^{-1}(\sqrt{1+hC_1}-1)^2 ,
+\]
+by \(\log y\le y-1\), and \(\sqrt{1+hC_1}\ge hr_1-a\). Hence \(C\ge C_0\), where
+\[
+ C_0=\max\left\{C_b\Phi(j\Lambda_q),\, h_0(1+g)^2-2q(1+g)-1,\,
+ C_b+h_0[1+g-1/(1-q)]_+^2\right\}.
+\]
+Use zero for the last correction at \(q=1\). The identity for \(C\) gives the updates
+\begin{align*}
+ x_0&=\max\{3/8,\,\Lambda_q/(1+q),\, (n_--(1-p^2)D_+^2+C_0)/2\},\\
+ C_0&\gets\max\{C_0,2x_0-n_++h_0d^2\}.
+\end{align*}
+For \(i\ge2\), the sums of \(c_i,C_i\) are at least \(x_*=[x_0+1-(1+q)R]_+\) and \(C_*\) below. Indeed \(c_1\le(1+q)R-1\) and monotonicity in \(r_1\) gives
+\[
+ C_1\le C_{\max}=R^2-\max(0,pR-1,1-qR)^2 .
+\]
+Writing \(Q=R-1/(1+q)\), use \(a+hr_1\le1+hQ\) and \(2\log(1+y)\le y+y/(1+y)\) to obtain
+\[
+ \frac1h\sum_{i\ge2}\log(1+hC_i)\ge
+ B_*:=\left[C_b-Q-Q/(1+h_0Q)\right]_+ .
+\]
+For \(C_{\rm r}=\sum_{i\ge2} C_i\), the same fourth-order expansion yields
+\begin{equation}\label{crest}
+ C_{\rm r}\ge C_*=\max\{C_0-C_{\max},\, B_*\Phi(h_0 B_*\beta/2)\}.
+\end{equation}
+
+\subsection{Two-sided control of the radial sum}
+If \(-\lambda\le u_i\le z,\ 0<\lambda<1,\ z>0\), put
+\[
+ \sigma=\frac{D^2}{mz},\qquad \tau=\frac{D^2}{m\lambda}.
+\]
+Summing \((z-u_i)(u_i+\lambda)\ge0\) gives \(\sigma\le\lambda,\ \tau\le z\). We have
+\begin{equation}\label{radial}
+ \boxed{\qquad
+ \frac{D^2}{(1+vz)(1-v\sigma)}\le T\le
+ \frac{D^2}{(1-v\lambda)(1+v\tau)} .
+ \qquad}
+\end{equation}
+Indeed direct expansion using \(\sum u_i=0,\ \sum u_i^2=D^2\) gives the exact remainders
+\begin{align*}
+ (1+vz)(1-v\sigma)T-D^2
+ &=\frac{v}{1-v\sigma}\sum_i\frac{(z-u_i)(u_i+\sigma)^2}{L_i},\\
+ D^2-(1-v\lambda)(1+v\tau)T
+ &=\frac{v}{1+v\tau}\sum_i\frac{(u_i+\lambda)(u_i-\tau)^2}{L_i}.
+\end{align*}
+At \(v>0\) equality requires support on \(\{z,-\sigma\}\) and \(\{-\lambda,\tau\}\), respectively, and these conditions suffice. For \(z=0\) the sum vanishes.
+
+On a panel \(l\le v\le r\) let \(\lambda=a/(1+a),\ \lambda_+=q/(1+q)\) and put
+\[
+ I=\frac1{1-r\lambda_+},\qquad
+ \sigma_-=\min\{1/2,d^2j/z\},\qquad
+ \tau_-=\frac{d^2j}{\lambda_+}.
+\]
+Use \(\sigma_-=0\) if \(z=0\). Then \(T_-\le T\le T_+\), with
+\begin{align}
+ T_-&=\frac{d^2}{(1+rz)(1-l\sigma_-)},\label{Tlower}\\
+ T_+&=\min\left\{(D_+^2-g^2)I+\frac{g^2}{1+lg},\
+                    \frac{D_+^2 I}{1+l\tau_-}\right\}.\label{Tupper}
+\end{align}
+The first candidate in the upper bound keeps the first denominator and uses monotonicity of \(y^2(I-1/(1+ly))\) for \(y\ge0\). The other bounds follow from \eqref{radial}.
+
+\subsection{Product loss on one panel}
+Define \(\theta_i=r_i^2/(L_i S_v)\), \(P_*=\sum_i(1-\theta_i)p_i\), with \(p_i\) from \eqref{ang}. Since \(\sum\theta_i=1\),
+\[
+ \left(\sum_i\theta_i A_i\right)^2
+ \le\sum_i\theta_i\prod_{j\ne i}(1-p_j)
+ \le\prod_i(1-p_i+\theta_i p_i)
+ \le(1-P_*/m)^m ,
+\]
+where the middle comparison retains the terms with zero or one occurrence of \(\theta_i p_i\). Thus, setting
+\[
+ \Psi_m(s)=\begin{cases}
+ [1-s/m]_+^{m/2},&7\le m\le20,\\
+ \e^{-s/2},&m\ge21 .
+ \end{cases}
+\]
+we have
+\begin{equation}\label{ee}
+ E=vHa^2S_v\sum_i\theta_i A_i\le vH(N+a^2u^2T)\Psi_m(P_*).
+\end{equation}
+For \(y=z,z_2\), put \(R_y=(1+y)^2/(1+ly),\ e_y=[1-(1+y)/M]_+^2\), and
+\[
+ A(y)=\frac1{(1+ry)^2}
+ \max\left\{1-\frac{R_y}{M+(1-r)^2T_-},\
+ \frac{e_y}{e_y+R_y/M}\right\}.
+\]
+For \(u_i\le y\) we have \((1-\theta_i)/L_i^2\ge A(y)\). In fact \(r_i^2/L_i\le R_y\) by monotonicity, \(S_v\ge M+(1-r)^2T_-\), and the remaining sum is at least \([m-1-y]_+^2/m\) by Cauchy--Schwarz.
+Let \(\lambda_1=A(z),\ \lambda_2=\max(\lambda_1,A(z_2))\) and set
+\[
+ X'=\lambda_1 x_0+(\lambda_2-\lambda_1)x_* ,\qquad C'=\lambda_1 C_0+(\lambda_2-\lambda_1)C_* .
+\]
+The two remainder bounds may be weakened to their minima with \(x_0,C_0\), respectively. Equation \eqref{ang} gives
+\begin{equation}\label{bound1}
+ P_*\ge 2\chi X'+v^2 C' .
+\end{equation}
+For another bound let \(\ell_a=1-va/(1+a),\ I_0=1/(1-lp/(1+p))\). By \eqref{Z},
+\[
+ \sum_i Z_i\ge N-\big[2a^2\chi+(1-a^2u^2)/\ell_a\big]T+E_0 ,
+\]
+where
+\[
+ E_0=(1-q^2(1-l)^2)\frac{g^2}{1+rg}
+       \left(I_0-\frac1{1+lg}\right).
+\]
+Indeed the bound \(T/\ell_a\) for \(\sum u_i^2/L_i^2\) can be reduced by \(\xi^2(1/\ell_a-1/L_1)/L_1\). Also \(y_i=r_i/L_i\le1+z\) gives
+\[
+ \sum_i\theta_i u_i/L_i
+ =\frac1{S_v}\sum_i u_i(y_i^2-1)
+ =\frac u{S_v}\sum_i\frac{u_i^2}{L_i}(y_i+1)
+ \le\frac{u(2+z)}m T .
+\]
+Thus \(\sum\theta_i Z_i\le a^2+2a^2u^2(2+z)T/m\). With
+\[
+ V=2a^2\chi+(1-a^2u^2)/\ell_a+2a^2u^2(2+z)/m .
+\]
+the second expression in \eqref{ang} yields
+\begin{equation}\label{bound2}
+ P_*\ge\chi(N-a^2+E_0-VT)+v C'.
+\end{equation}
+
+\subsection{Terminal values and backward integration}
+Since \(|P'(0)|\le m\) and \(|F(a)|/\pp=\prod(1-C_i/r_i^2)^{1/2}\), with \(C_s=\min(C_*,C_0)\) we have
+\[
+ \rho:=\frac{|F(a)|}{\pp}\le
+ \min\left\{\frac{6+7Mq}{6+7M},
+ \exp\left(-\frac{C_0-C_s}{2R^2}-\frac{C_s}{2R_2^2}\right)\right\} .
+\]
+Call the right side \(\rho_0\). The first term follows from \(Q_t(0)=P(0)-taP'(0)\). Alternatively
+\[
+ |F(a)|\le\big[1+(D^2-C)/m\big]^{m/2}\le\e^{(D^2-C)/2},
+\]
+by arithmetic--geometric mean. Replacing \(D,C\) by \(D_+,C_0\) gives a bound \(A_0\), using the positive part of the base at fixed degree. One may always take \(A_0=1\).
+
+Since \(ma\ge\log(1+mt)\), \((ma)^b/(m+b)\) increases up to \(b=6/7\). Also \(1/\Gamma(b)\le1/\Gamma(6/7)<.905\). For the last inequality integrate the degree-499 Taylor lower polynomial for \(\e^{-y}\) up to 128 against \(y^{-1/7}\), as in \file{outer_7_6.py}. Thus
+\[
+ \delta\le .905\,\frac{(a^6/m)^{1/7}}{1+6/(7m)}
+ \le .905\,\frac{(q^6/M)^{1/7}}{1+6/(7M)}=:\delta_0.
+\]
+The last comparison uses \(M\ge7\). Either initialization
+\[
+ (Y,B)=(\delta_0+K_*(x_0)\rho_0,0)
+ \quad\text{or}\quad (Y,B)=(\delta_0,K_*(x_0)A_0).
+\]
+bounds the two endpoint terms in \eqref{target} by \(H(1)Y+B\).
+
+Suppose the contribution from \(r\) to 1, including endpoints, is at most \(H(r)Y+B\). On \([l,r]\) choose \(W\) with
+\[
+ K_*(xv) E(v)/(vH(v))-YT(v)\le W.
+\]
+Set \(\Delta=(r^2-l^2)/2\). The corresponding bound from \(l\) is \(H(l)Y_{\rm new}+B\) with
+\begin{equation}\label{step}
+ Y_{\rm new}=Y+
+ \begin{cases}
+ W\Delta,&W\ge0,\\
+ W\Delta/(1+T_+\Delta),&W<0 .
+ \end{cases}
+\end{equation}
+Indeed \(H'=-vTH\) gives the upper bound \(H(l)Y+W\int_l^r vH(v)\dd v+B\). Dividing the integral by \(H(l)\) bounds it between \(\int_0^\Delta\e^{-T_+s}\dd s\) and \(\Delta\). The former exceeds or equals both \(\Delta/(1+T_+\Delta)\) and \(\Delta[1-T_+\Delta/2]_+\). The second implementation uses the latter when \(W<0\).
+
+Let \(\chi_\pm\) be the panel extrema of \(v(1-v)\). From the affine dependence on \(a^2\) after bounding the other factors, \(V\le V_+\), where
+\[
+ V_+=\max_{a_2\in\{p^2,q^2\}}\left\{
+ 2a_2\chi_++(1-a_2(1-r)^2)I+2a_2(1-l)^2(2+z)/M\right\}.
+\]
+Put
+\begin{align*}
+ P_0&=2\chi_-X'+l^2C',\\
+ P_1&=\chi_-\big([n_--q^2]_++E_0\big)+lC',\qquad J=\chi_+ V_+ .
+\end{align*}
+Then \(P_*\ge\max(P_0,P_1-JT)\) by \eqref{bound1} and \eqref{bound2}. One permissible choice is
+\begin{equation}\label{maxrule}
+ W=\max_{T_-\le y\le T_+}
+ \left\{ K_*(x_0l)(n_++q^2(1-l)^2 y)
+ \Psi_m\big(\max(P_0,P_1-Jy)\big)-Yy\right\}.
+\end{equation}
+On the portion where \(P_1-Jy\ge P_0\), the power or exponential is nonnegative, increasing and convex. Multiplying by the indicated nonnegative increasing affine function preserves convexity. Elsewhere the expression is affine. Only the endpoints and the in-range breakpoint \((P_1-P_0)/J\) for \(J>0\) need be examined. The positive part in the finite power is essential even at trial values outside the feasible set.
+
+\subsection{Coverage and integer arithmetic}
+For \(7\le m\le20\) start with \(a\in[0,a_*]\) and \(D,\xi\in[0,16]\). For \(m\ge21\) start with \(a\in[0,1]\), the same dispersion limits, and \(N\in[0,2^{18}]\). At fixed degree discard \(d>mq/(1+q)\). In the latter range discard \(n_+<21p^2\) or \(n_+<dp(1+p)\). Discard \(g>z\) after tightening. Otherwise bisect unresolved cells with shared endpoints. Reaching the depth limit without a bound is a failure. At zero, \(H(0)=1\), so \(Y+B<1\) excludes the whole cell.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Implementation & Leaves, \(7\)--\(20\)& Leaves, \(21+\)& Largest upper bound\\
+\midrule
+\file{Compact76.cs} & 17,465 & 32,928 & \(1073741630/1073741824\)\\
+\file{CrossCheck.cs} & 13,723 & 27,665 & \(99999524470/10^{11}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first verifier uses denominator \(2^{30}\), checked integer intermediates, the grid \(3s^2-2s^3\) on a uniform \(s\)-mesh and a depth limit of 38. To majorize \(\e^{-y}\) it inverts a fifth-degree lower polynomial for \(\e^{y/32}\) and squares five times, using \(2^{-30}\) for \(y\ge24\). Logarithms use binary scaling and positive series. The second uses denominator \(10^{11}\), grid \(s^2/(s^2+(1-s)^2)\), depth limit 37, the majorant \((1+y/2^{17})^{-2^{17}}\), and five square roots before a logarithmic series. Root estimates are corrected by integer comparisons. Both verifiers share the preceding mathematical reduction. A further run with acceptance threshold \(0.999\) gave 51,258 leaves in the first implementation. These margins concern the contradiction test only.
+
+
+
+\sect{A qualitative high-degree proof without interval calculations}\label{sec:asy}
+There is an absolute \(m_0\) such that \(M_1(t)>1\) for \(m\ge m_0,\ t\ge1,\ |a|<1\). This alternative argument requires neither the numerical value of \(m_0\) nor the external interval computations. For a boundary point the trace gives \(M_1(t)\ge(1+t)/2\). We give the details because a sequence with \(t\downarrow1\) need not have any prescribed rate.
+
+Assume a normalized sequence with \(m\to\infty\), using the contraction about the marked point. Use the unscaled \(D\), variables of Section~\ref{sec:76}, and \(w_j=a q_j\). The identities through \eqref{cen} extend to \(b=1\) by direct substitution. Dropping the kernels in \eqref{unc} gives
+\begin{equation}\label{aq}
+ 1\le |F(a)|+\delta\pp+\int_0^1 E(v)\dd v,\qquad
+ \delta=\frac{|ma\mu|^b}{(m+b)\Gamma(b)}\le m^{b-1}|a\mu|^b\le1 .
+\end{equation}
+The reflection bound gives \(C\ge 2h^{-1}\log(1+m(1-a))\ge2\log(1+m/2)\), by concavity. Also \(H\le H_D,\ H\ge\e^{-D^2v^2}\) and \(\int_0^1vH\dd v\le3/D^2\) for \(D>0\), by the bounds on \(T\).
+
+\heading{Large drift}
+If \(x\to\infty,\ x\ge8D^2\), retain \(r_i\le2,\ i\ne j\). For \(r_i>2\) we have \(c_i\le3u_i^2,\ C_i\le4u_i^2\). Thus the retained sums are at least \(x/2\) and \([C-4D^2-4]_+\) eventually. By \eqref{ang},
+\[
+ A_j\le\exp[-v(1-v)x/8-v^2[C-4D^2-4]_+/8],\qquad
+ E(v)\le3xvH(v)\max A_j,
+\]
+since \(N\le2x+D^2\). Splitting at \(1/2\) bounds the integral by
+\(768/x+48H_D(1/2)\exp(-[C-4D^2-4]_+/32)\).
+This tends to zero along subsequences where \(D\) is bounded or tends to infinity. In the latter case \(\pp\to0\), a contradiction. In the former, \(|F(a)|\le\pp\exp[-C/(2(1+D)^2)]\to0\), so \(\delta\pp\to1\). Hence \(b\to1,\ |a\mu|\to1,\ D\to0\). This contradicts the concentration estimate since \(S\to1\). A bounded \(D\) necessarily has \(x\to\infty\) by the formula for \(C\).
+
+For clarity, the last concentration step needs no numerical table. In the notation of Proposition~\ref{concentrate}, \(A\to0\). If \(A>0\), the centered coefficient bound gives a total \(o(A)\) by summing the second term \(A/(m-1)\) and the geometric tail \(\sum_{j\ge3}A^{j/2}\). The coefficient bound itself follows by successive ordinary differentiation. The compression of a centered diagonal matrix onto the complement of the constant vector has squared Hilbert--Schmidt norm \((1-2/m)\sum|\xi_i|^2\). Iterating and taking the geometric mean proves the bound. Along the segment \(1\) to \(g\), \(|g-1|\le2A\) implies \(\EE|1-zv|^2=|1-z|^2+A|z|^2\le2A\) eventually. Its contribution is \(O(n A(2A)^{m/2})=o(A)\). The logarithmic lower bound there is at least \(A/3\) eventually, since \(m/(1+\sqrt{mA})^2\to\infty\). The centroid comparison gives a contradiction also for \(b=1\), using the non-strict upper bound for \(|D_b|\). If \(A=0,\ b<1\), that comparison is strict. If \(A=0,\ b=1\), integrating the ordinary derivative gives a regular polygon of radius one after scaling to reciprocal mean one. Its containing unit disk is unique and the marked point lies on its boundary.
+
+\heading{Sublinear dispersion}
+It remains to consider \(D\to\infty,\ x<8D^2\). On \(J=[1/(2D),1/D]\) we have \(L_i\le2,\ H\ge\e^{-1},\ T\ge D^2/2\). Hence
+\[
+ \int_J(-H')\dd v\ge1/(8\e),\qquad
+ \sum p_i\ge x/(8D)+C/(16D^2).
+\]
+If \(x>8D\), then \(c_j\le1+2D\le x/2\) eventually, so \(A_j\le\e^{-x/(32D)}\le\e^{-1/4}\) there. In \(E=vH\sum (u_i^2+B_i)A_i/L_i\) the radial term saves a fixed positive amount relative to \(\int(-H')=1-\pp\). The remaining integral is at most \(10/D+4xH_D(1/2)=o(1)\) by the third and first bounds of Lemma~\ref{Wlemma} on the two half intervals. This contradicts \eqref{aq}.
+
+Suppose \(x\le8D,\ D=o(m)\). With the weights of Appendix~\ref{sec:boxes}, Cauchy--Schwarz gives
+\[
+ 1-\theta_i\ge\frac{(m-1-D)^2}{m(m+2D^2)}=:\epsilon,\qquad D\epsilon\to\infty .
+\]
+The product estimate of that appendix yields \(\sum\theta_i A_i\le\exp(-\epsilon\sum p_i/2)\). On \(J\) this is at most \(1-\omega\), where \(\omega=\epsilon(x/D+1/D^2)/64\), using \(C\ge1\). Since \(a^2S_v\le T+4x\), the integral in \eqref{aq} is at most \(1-\pp-\omega/(8\e)+12x/D^2\). The saving exceeds \(12x/D^2+\pp\) eventually, a contradiction.
+
+\heading{Linear dispersion}
+Pass to a subsequence with \(D/m\to d>0\). Since \(E\le a^2(-H'+mvH)\), \eqref{aq} gives \(h=O(1/m)\). Also
+\begin{equation}\label{loss}
+ \int_0^1 vH\sum_j\frac{u_j^2}{L_j}(1-A_j)\dd v
+ \le\pp+12x/D^2=o(1).
+\end{equation}
+Order the \(r_j\) decreasingly. Extract diagonal limits \(b\to b_*,\ a\mu\to\mu_*,\ w_j/m\to\beta_j\). Since \(\sum_{j>k}r_j^2/m^2\le1/(k+1)\),
+\(\sum|\beta_j|^2=d^2\). With \(W=\mu_*-\sum\beta_j\),
+\[
+ |W|\le1-\sum|\beta_j|,\qquad \Rea W\ge1/2 .
+\]
+For the latter sum \(2\Rea w_j\ge1-hr_j^2\) over \(j>k\), divide by \(m\), then take \(m\to\infty\) before \(k\to\infty\). Expanding the logarithm of the tail with uniform error \(O_R(1/(k+1))\) on \(|z|\le R\) yields locally uniformly
+\[
+ F(az/m)\to f(z)=\e^{-Wz}\prod_{j\ge1}(1-\beta_j z).
+\]
+By \eqref{basic}, \(\int_0^m u^{b-1}F(au/m)\dd u=m^bG(a)/b\to0\), since \(|G(a)|\le b\pp/(m+b)\). The integrand without the power is bounded by \((1+u)\e^{-du/2}\). If \(b_*=0\), the integral is \(1/b+O(1)\) by \(|F(au/m)-1|\le\e^u-1\) on \([0,1]\), impossible. Dominated convergence therefore gives \(\int_0^\infty u^{b_*-1}f(u)\dd u=0\).
+
+For each nonzero \(\beta_j\), \(\sum_{i\ne j} c_i=o(m)\). Otherwise on \([1/(2m),1/m]\) the sum of the corresponding \(p_i\) stays bounded below by a positive constant by \eqref{ang}. Then \(H\ge\e^{-1},\ L_j\le2\) and \(u_j^2/m^2\to|\beta_j|^2\) contradict \eqref{loss}. Two nonzero limits would imply \(x/m\to0\), so all nonzero \(\beta_i\) would be negative reals. The bounds on \(W\) then force \(W=1/2\), making \(f\) positive on the positive ray. Thus there is just one nonzero \(\beta\). The zero integral gives \(W=b_*\beta\), forcing \(W=\beta=1/2,\ b_*=1\). In particular \(q_1/m\to1/2,\ \max_{j>1}r_j=o(m)\). The weighted primitive gives \(G(az/m)\to\e^{-z/2}\) locally uniformly. Its zeros escape every compact disk, so \(\max_i|d_i|=o(m)\).
+
+Put \(S_j=\sum_i d_i^j,\ L=\sum_i|d_i|^2\). The identities
+\[
+ \sum q_j=(1+t)S_1,\qquad \sum q_j^2=t^2 S_1^2+(1+2t)S_2
+\]
+follow from the first two coefficients. The disk gives \(2a\Rea d_i\ge1-h|d_i|^2\) and \(\Rea S_1\le m/2\), hence \(L\ge m/(1+a)\) and \(\sum|\Rea d_i-1/2|\le hL/a\). As \(\max|d_i|=o(m)\), \(\Rea S_2=m/2-L+o(L)\). Also \(\sum(r_j-\Rea q_j)=O(hL)\). Off the largest entry \(\sum_{j>1}(\Ima q_j)^2=o(L)\), whence \(\Rea\sum_{j>1} q_j^2\ge(m-1)/4-o(L)\).
+Finally \(Q_t(\eta_1)=0\) gives
+\[
+ q_1=t\sum_i\frac{d_i}{1-d_i/q_1}=tS_1+tS_2/q_1+o(L/m).
+\]
+The remainder is \(O(\max_i|d_i|\,L/m^2)\). Multiply the difference by \(q_1+tS_1\) and use \(tS_1/q_1\to1\). This gives \(q_1^2-t^2S_1^2=2tS_2+o(L)\), and consequently \(\sum_{j>1}q_j^2=S_2+o(L)\). Comparing real parts gives \(L\le m/4+o(L)\), contradicting \(L\ge m/(1+a)\). This exhausts the subsequences.
+
+\clearpage
+\sect{Verification record and dependencies}\label{sec:record}
+\small
+Paths are relative to \file{certificates/}. The following table records the checks carried out during manuscript assembly and identifies earlier calculations.
+\begin{center}\small
+\begin{tabular}{@{}p{.44\linewidth}p{.49\linewidth}@{}}
+\toprule
+Calculation & Evidence included\\
+\midrule
+All-degree interval tests & Two saved integer runs and a fresh check of the summaries\\
+Scalar bounds and radial remainders & Fresh rational checks, including 2,820 regression cases\\
+Kernel coefficient and degree six & Fresh rational and Bernstein checks\\
+Degrees seven through nine & Logs of the original programs replayed at the cited revision\\
+Degree ten & Published interval result, no local run\\
+Boundary bands & All 409 input records rechecked\\
+Algebraic identities & 45 numerical checks, supplementary only\\
+\bottomrule
+\end{tabular}
+\end{center}
+All decimal endpoints used in the rational tests are terminating rationals. For the gamma comparisons the files use \(H_{1024}-\log1024\) with the trapezoidal correction \(1/2048\) and an error bounded by \(1/(12\cdot1024^2)+1/(6\cdot1024^3)\). Zeta sums are enclosed by integral tails. Logarithms use the positive series for \(2\operatorname{arctanh}((x-1)/(x+1))\) with a geometric remainder after range reduction. The Bernstein coefficients of \(\sum p_jx^j\) on \([0,1]\) at degree \(d\) are \(\sum_{j\le i}p_j\binom ij/\binom dj\).
+
+The accompanying files are organized as follows.
+\begin{itemize}
+\item \file{all_degrees/verify.py} reproduces the outer and compact calculations of Section~\ref{sec:76} and Appendix~\ref{sec:boxes}. Its summary mode parses the deposited logs only. \file{sanity.py} checks scalar bounds and tests the exact remainder identities. \file{stress.py} implements the stricter acceptance test.
+\item \file{kernel/verify.py} checks the sharp-kernel comparisons, the \(9/5\) classification, the second-moment constants and the degree-six calculation. \file{transfer/verify.py} checks the concentration table, the signed integral, boundary inputs and the principal high-degree margins.
+\item The third-party calculations for \(n=7,8,9\) were replayed using the fixed revision of \cite{data}. We rely on the reported interval result for \(n=10\), the estimates of Appendix B.2 and the specified scalar lemmas in \Zp. Appendix D of \Zp\ is used only for the supplemental small-variance restriction. We make no claim to have verified the entire preprint or repository. Complex numerical checks in the supplement test identities and normalization only.
+\end{itemize}
+\heading{Disclosure}
+OpenAI Codex assisted with mathematical exploration, derivations, programming, checks and preparation of this manuscript. This is a research preprint. The proofs and programs have not undergone independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{TZ} Q. Tang and T. Zhang, \emph{Sharp Schoenberg type inequalities and the de Bruin--Sharma problem}, preprint, \href{https://arxiv.org/abs/2508.10341}{arXiv:2508.10341}.
+\bibitem{Z} T. Zhang, \emph{Proof of the Tang--Zhang conjecture}, \href{https://hexagonmath.org/pdf/2612.00883v1}{Hexagon 2612.00883v1}, 9 December 2026.
+\bibitem{data} T. Zhang, \emph{Tang--Zhang first-moment computational certificates}, \href{https://github.com/zhangteng2000/tang-zhang-first-moment-certificates/tree/12e7e3f053fb220df038b3d3817a2ae825370464}{repository, revision \texttt{12e7e3f053fb}}. See the supplement for exact file hashes.
+\end{thebibliography}
+\end{document}
