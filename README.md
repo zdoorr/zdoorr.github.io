@@ -7,6 +7,7 @@ Static HTML and CSS, hosted with GitHub Pages from the `main` branch and root di
 ## Content
 
 - `papers/tang-zhang-common-weights/` contains Justin Du’s preprint on common weights in the linear Tang–Zhang inequality, with an expanded treatment of exponents below one in version 2, a note on the earlier unweighted problem, the conjecture and proved ranges, PDF, TeX, verification material, BibTeX and SHA-256 checksums.
+- `papers/tang-zhang-power-means/` contains Justin Du’s follow-up on sublinear power means, the exact final weight threshold and the accompanying proofs and verification programs.
 - `papers/dyadic-polygonal-sums/` contains Justin Du’s independent proof of Sun’s (1,2,4,8) conjecture, the classification of dyadic sums with at most one exception and the minimum-rank results. Version 1 includes the PDF, TeX source, verification package, BibTeX and SHA-256 checksums.
 - papers/gatzweiler-krattenthaler/: the Gatzweiler-Krattenthaler preprint, full abstract, TeX source, verification package, citation metadata, and SHA-256 checksums.
 

@@ -1,0 +1,810 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=159mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{16324B}
+\definecolor{accent}{HTML}{00675F}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered=true,
+ pdftitle={Critical exponents and the exact weight threshold for Tang--Zhang power means},pdfauthor={Justin Du},
+ pdfsubject={Sublinear power means of reciprocal distances to generalized critical points}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\linespread{1.07}
+\raggedbottom
+\widowpenalty=7000 \clubpenalty=7000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{conj}[theorem]{Conjecture}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\bb}{\mathrm B}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Zp}{\cite{Z}}
+\newcommand{\heading}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\ifdefined\overlayheads\pagestyle{empty}\else\pagestyle{plain}\fi
+\begin{document}
+\pdfbookmark[1]{Critical exponents and the exact weight threshold for Tang--Zhang power means}{title}
+\begin{center}
+{\small\sffamily\color{accent}RESEARCH PREPRINT \quad / \quad VERSION 1 \qquad 13 DECEMBER 2026}\\[15pt]
+{\huge\bfseries\color{ink} Critical exponents and the exact weight\\[4pt] threshold for Tang--Zhang power means}\\[12pt]
+{\Large Justin Du}
+\end{center}
+\begin{abstract}
+Let \(a\) and the \(m\) zeros of \(P\) lie in the closed unit disk. We minimize the power mean of order \(0<\lambda<1\) of the reciprocal distances from \(a\) to the zeros of \(P+t(z-a)P'\). For each \(t>0\), the configuration with all unmarked zeros antipodal to \(a\) is optimal in every degree up to a positive critical exponent \(\Lambda(t)\). We determine the least weight \(T_*\) from which the quadratic case gives \(\Lambda(t)\) for every larger weight. It is the unique crossing of two explicit branches in \((107301,107302)\), with \(T_*=107301.4800467527467874\ldots\). Immediately below it a cubic with a triple generalized critical point controls the exponent. The proof combines analytic rigidity in the cubic case with a computer-assisted exclusion uniform in degree. We also solve the quadratic problem for all positive weights and sublinear exponents, give a uniform small-exponent bound, and obtain two terms in the large-weight expansion of \(\Lambda(t)\).
+\end{abstract}
+\noindent\textit{Keywords.} Generalized derivatives, polynomial zeros, power means, extremal configurations, interval arithmetic.
+
+\sect{The extremal problem}
+Take \(m\ge1,\ t>0\) and \(a,z_1,\ldots,z_m\) in the closed unit disk. Put
+\[
+ P(z)=\prod_{i=1}^m(z-z_i),\qquad Q_t(z)=P(z)+t(z-a)P'(z),\qquad N=1+mt .
+\]
+The marked polynomial \((z-a)P\) has degree \(m+1\). Call the zeros \(\eta_1,\ldots,\eta_m\) of \(Q_t\), with multiplicity, generalized critical points. Throughout \(0<\lambda<1\), and
+\[
+ M_\lambda(t)=\left(\frac1m\sum_{j=1}^m|a-\eta_j|^{-\lambda}\right)^{1/\lambda},
+ \qquad C_{m,t,\lambda}=\min_{a,z_1,\ldots,z_m} M_\lambda(t).
+\]
+A zero distance gives \(+\infty\). The minimum exists by compactness and continuity of unordered roots. Indeed \(\prod_j|a-\eta_j|=|P(a)|/N\), so the geometric mean of the reciprocals diverges at collisions.
+
+The \emph{antipodal configuration} is \(a=1,\ P=(z+1)^m\), up to rotation. It gives
+\begin{equation}\label{anti}
+ Q_t=(z+1)^{m-1}(Nz+2-N),\qquad
+ C_{m,t,\lambda}\le A_{m,t,\lambda}:=\frac12\left(\frac{m-1+N^\lambda}{m}\right)^{1/\lambda}.
+\end{equation}
+We ask when equality holds. For \(m=1\) it always does, since the single distance is \(|a-z_1|/(1+t)\). For \(m=2,\ t=24,\ \lambda=1/2\) the antipodal value is 8, whereas
+\[
+ P=z^2+1,\qquad a=7/24,\qquad Q_{24}=(7z-1)^2
+ \quad\Longrightarrow\quad M_{1/2}(24)=168/25 .
+\]
+This smaller value will turn out to be exact.
+
+\heading{Relation to the first moment}
+At \(t=1\), \(Q_1=((z-a)P)'\). Tang and Zhang \cite[after Conjecture 1.10]{TZ} used \eqref{anti} in this case to show why a lower bound of one fails for \(\lambda<1,\ m\ge2\). Zhang's first-moment theorem \cite[Thm.~1.2]{Z} gives \(M_1(1)\ge1\). By concavity the same example therefore minimizes the sublinear mean at fixed degree \cite[Sec.~10.4]{Du}. Allowing the degree to vary gives the infimum \(1/2\) at every fixed positive weight. Here we ask how far one exponent works for the individual minima in all degrees. Our main theorems do not use the ordinary first-moment theorem or its certificates.
+
+\heading{Results}
+Set
+\[
+ \lambda_*(m,t)=\sup\{\lambda\in(0,1):C_{m,t,\lambda}=A_{m,t,\lambda}\},\qquad
+ \Lambda(t)=\inf_{m\ge1}\lambda_*(m,t).
+\]
+Use \(\lambda_2(t)=\lambda_*(2,t)\), \(u=\log(1+2t)\), \(U=12.275\), and \(\log_+ t=\max(0,\log t)\). All logarithms are natural. Identify configurations up to common rotation and permutation of the unmarked zeros.
+
+\begin{theorem}[Exponent intervals]\label{th:interval}
+For every \(t>0\), equality in \eqref{anti} holds precisely for \(\lambda\le\lambda_*(m,t)\) within \((0,1)\). Below this endpoint only the antipodal configuration minimizes. If the endpoint is less than one, another minimizer coexists there. Moreover
+\[
+ \Lambda(t)\ge\frac{1}{32\max\{1,(\log_+t)^2\}} .
+\]
+Throughout this explicit range the antipodal minimizer is unique in every degree. For every \(t>1\), \(\Lambda(t)<1\).
+\end{theorem}
+
+\begin{theorem}[Two unmarked zeros]\label{th:two}
+For \(m=2\) let \(N=1+2t\) and \(B=\sqrt N(N-1)/(N+1)\). Then
+\[
+ C_{2,t,\lambda}=
+ \begin{cases} A_{2,t,\lambda},&t\le1+\sqrt2,\\
+ \min\{A_{2,t,\lambda},B\},&t>1+\sqrt2 .
+ \end{cases}
+\]
+The only candidates are the antipodal configuration and, in the second range, \(P=z^2+1,\ a=\sqrt N/t\) giving \(B\). Exactly those attaining the minimum give equality, including both at a tie. For \(t>1+\sqrt2\), \(\lambda_2\) is the unique solution in \((0,1)\) of
+\begin{equation}\label{quad}
+ \frac{\log\cosh(\lambda_2 u/2)}{\lambda_2}=\log(2\tanh(u/2)).
+\end{equation}
+\end{theorem}
+
+For the cubic branch take \(m=3,\ u\ge U\). Define
+\begin{align}
+ N&=1+3t,\qquad r=\frac N{1+2t},\qquad s=\frac N{1+t},\qquad K_*=3s-3r^2,\nonumber\\
+ J_*(b)&=3rs-2r^3+bK_*+b^3,\qquad h_*(b)=(N-J_*(b))^{-1/3}.\label{jstar}
+\end{align}
+Choose the unique \(b_*\in(-.012,0)\) satisfying
+\begin{equation}\label{bstar}
+ 3b_*+h_*(b_*)(K_*+3b_*^2)=0.
+\end{equation}
+Write \(h_*,J_*\) for the values at this root. The cubic candidate has
+\begin{equation}\label{cubic}
+ a_*=h_*(r+b_*),\qquad c_*=-3h_*b_*,\qquad P_*(z)=z^3+c_*z^2+c_*z+1 .
+\end{equation}
+It gives \(Q_t(z)=N(z-a_*+h_*)^3\). For \(U\le u\le14\), let \(\lambda_{\rm cub}(t)\) solve \(A_{3,t,\lambda}=h_*^{-1}\) in \((.027,1)\). We justify existence and uniqueness below.
+
+\begin{theorem}[Exact final transition, computer-assisted]\label{th:main}
+The least \(T>1+\sqrt2\) for which \(\Lambda(t)=\lambda_2(t)\) for every real \(t\ge T\) is the unique root \(T_*\) in \(U\le u\le14\) of
+\begin{equation}\label{cross}
+ A_{3,t,\lambda_2(t)}=1/h_* .
+\end{equation}
+More precisely,
+\[
+ 107301.48004675274678740518<T_*<107301.48004675274678740519 .
+\]
+For \(u\ge U\) we have
+\[
+ \Lambda(t)=\begin{cases}
+ \lambda_{\rm cub}(t)<\lambda_2(t),&t<T_*,\\
+ \lambda_{\rm cub}(t)=\lambda_2(t),&t=T_*,\\
+ \lambda_2(t),&t>T_* .
+ \end{cases}
+\]
+At the crossing exponent the only additional minimizers are the double and triple point configurations of Theorem~\ref{th:two} and \eqref{cubic}, in their respective degrees. For \(U\le u<14\) and \(.027\le\lambda\le5.593/u^2\) we have
+\[
+ C_{3,t,\lambda}=\min\{A_{3,t,\lambda},1/h_*\}.
+\]
+Finally, as \(t\to\infty\),
+\[
+ \Lambda(t)=\frac{8\log2}{u^2}+\frac{64(\log2)^3}{3u^4}+O(u^{-6}).
+\]
+\end{theorem}
+The final transition quantifies over \emph{all} larger weights. We need no assumption on the order of earlier transitions. Sections~\ref{basic}--\ref{small} prove the first two theorems. Sections~\ref{outer}--\ref{cover} eliminate competing degrees and localize the cubic problem. Section~\ref{rigid} forces a triple point. Section~\ref{transition} compares the two branches. Section~\ref{computations} specifies the finite checks.
+
+\sect{Which configurations can compete?}\label{basic}
+Use \(p\) for a generic value of \(\lambda\). A \emph{competitor} will mean a non-antipodal configuration with \(M_p(t)\le A_{m,t,p}\), including equality. Assume \(m\ge2\) and \(P(a)\ne0\). Rotate to \(0\le a\le1\), except when otherwise specified. Put
+\[
+ q_j=(a-\eta_j)^{-1},\quad d_i=(a-z_i)^{-1},\quad
+ Y_j=2|q_j|,\quad T=mt,\quad D=\log N,\quad f=\log\frac{2^m}{|P(a)|}.
+\]
+Each \(\eta_j\) is in the convex hull of the original points. Indeed, away from these points, conjugate \(1/(\eta-a)+t\sum_i1/(\eta-z_i)=0\) to obtain a convex combination. In particular \(Y_j\ge2/(1+a)\ge1\). Writing \(G(w)=P(a-w)/P(a)\), we have
+\[
+ G(w)+twG'(w)=Q_t(a-w)/P(a)=\prod_j(1-wq_j).
+\]
+The coefficient of \(w^j\) is multiplied by \(1+jt\). The first, last and penultimate coefficients give
+\begin{equation}\label{ids}
+ \sum_j q_j=(1+t)\sum_i d_i,\qquad \prod_jY_j=Ne^f,\qquad
+ \frac1m\sum_j(a-\eta_j)=\sigma\mu,
+\end{equation}
+where \(\sigma=1-t/N\) and \(\mu=m^{-1}\sum_i(a-z_i)\).
+
+\begin{lemma}\label{trace}
+Every competitor satisfies
+\begin{align}
+ \sum_jY_j&<m+T,\qquad \sum_j(Y_j^p-1)\le N^p-1,\label{budget}\\
+ \tfrac12\log(m+1)&< f\le F_m(p,t):=\frac m p\log\left(1+\frac{N^p-1}m\right)-D .\label{f}
+\end{align}
+\end{lemma}
+\begin{proof}
+For \(u_1,u_2\ge1\), \(u_1^p+u_2^p\ge1+(u_1+u_2-1)^p\), strictly if both exceed one, by decreasing increments. Combining all excesses proves the first inequality of \eqref{budget}, since otherwise the second forces one \(Y_j=N\) and all others 1. Then \(f=0\) by \eqref{ids}, possible only at the antipodal configuration. The second inequality is the definition of competition. The arithmetic--geometric mean inequality on \(Y_j^p\) gives the upper bound in \eqref{f}.
+
+From \eqref{ids}, \(\sum\Re d_i<m/2\). This rules out \(a=1\), when every real part is at least \(1/2\). For \(a=0\) we have \(e^f\ge2^m\). Otherwise \(2a\Re d_i\ge1-(1-a^2)|d_i|^2\) gives \(\sum |d_i|^2>m/(1+a)\). Expand the product of \((1+a)^2|d_i|^2\ge1\), keeping the constant and linear terms in their excesses. Then
+\[
+ e^f>\left(\frac2{1+a}\right)^m\sqrt{1+ma}\ge\sqrt{m+1}.
+\]
+The logarithmic derivative of the middle quantity is negative.
+\end{proof}
+
+For \(t\le1\), \(pD\le3/4\) suffices to exclude competition, since \(e^x-1\le3x/2\) on \([0,3/4]\) and \(D\le\log(m+1)\). More generally \(F_m(p,t)\to0\) as \(p\downarrow0\) for fixed \(m,t\). Any competitor has \(Y_j<N\) for all \(j\), by \eqref{budget} and \eqref{ids}. For \(1<Y<N\),
+\[
+ \frac{Y^p-1}{N^p-1}=
+ \frac{\int_0^{\log Y} e^{pv}\,dv}{\int_0^D e^{pv}\,dv}
+\]
+strictly decreases with \(p\). The logarithmic derivative is the difference of two weighted means of \(v\), the second including the additional interval above \(\log Y\). At least one \(Y_j>1\). Hence a competitor strictly improves on the antipodal value at every larger exponent in \((0,1)\). The optimality set of the antipodal configuration is relatively closed, being an intersection of closed conditions. This proves the interval and uniqueness claims below the endpoint.
+
+If \(\lambda_*<1\), take minimizing configurations at exponents decreasing to it from above. Bounded means exclude collisions in the limit. A convergent subsequence yields a minimizer with \(f\ge\frac12\log(m+1)\), different from the antipodal one. For \(t>1\) take \(a=0,\ P=z^m-1\). Then \(M_1=N^{1/m}\to1<(1+t)/2\). Fixing one sufficiently large \(m\) and using continuity at 1 proves \(\Lambda(t)<1\).
+
+\heading{First-moment consequences}
+For fixed \(m,t\), combining excesses and taking the limit \(p\uparrow1\) in the reverse direction prove
+\[
+ \lambda_*(m,t)=1\quad\Longleftrightarrow\quad \min M_1(t)=(1+t)/2 .
+\]
+Thus \cite[Thm.~1.4]{Du} supplies the full exponent interval for \(0<t\le1,\ (m-1)t^2\le1+2t\), and in a left neighborhood of one for each fixed degree. At \(t=1\) this follows from \cite{Z}. For \(t>1\) this criterion is stronger than \(M_1(t)\ge1\). If only the latter is available for all configurations, it still suffices that
+\[
+ N^p-(m+1)^p\le p(1-p)\log(N/\sqrt{m+1}).
+\]
+Indeed apply the excess argument to the increasing concave function \(x^p-p(1-p)\log x\) on \([1,\infty)\), using \(\sum Y_j\ge2m\). Then use \(\sum\log Y_j>D+\frac12\log(m+1)\) for a putative competitor.
+
+\sect{The complete quadratic problem}\label{two}
+\begin{proof}[Proof of Theorem~\ref{th:two}]
+Let \(z_1=z_0+v,\ z_2=z_0-v\), and rotate so that \(a-z_0=d\ge0\). Set \(V=|v|,\ \kappa=t/\sqrt N\). Since \(|z_0|^2+V^2\le1\),
+\[
+ 0\le d\le2,\qquad V^2\le V_{\max}^2=1-(d-1)_+^2 ,
+\]
+where \(x_+=\max(x,0)\). Every such pair is realized by \(z_0=-(d-1)_+,\ a=z_0+d,\ v=iV\).
+
+\heading{Reduction to the perpendicular direction}
+The two numbers \(w_j=a-\eta_j\) solve
+\[
+ Nw^2-(N+1)dw+d^2-v^2=0.
+\]
+Their product in modulus and the sum of squared moduli are
+\[
+ J=\frac{|d^2-v^2|}N,\qquad
+ L=\frac{(N+1)^2d^2+|(N-1)^2d^2+4Nv^2|}{2N^2}.
+\]
+Writing \(|w_j|=\sqrt J e^{\pm h}\), \(h\ge0\), gives \(\cosh(2h)=L/(2J)\) and \(M_p=J^{-1/2}\cosh(ph)^{1/p}\). The realization \(v=iV\) maximizes \(J\) and minimizes \(L\), with strict improvement if \(dV>0,\ v^2\ne -V^2\).
+
+\heading{Reduction to the boundary}
+For \(V\le\kappa d\) the roots are positive with fixed sum \((N+1)d/N\) and difference \(2\sqrt{\kappa^2d^2-V^2}/\sqrt N\). Increasing \(V\) narrows the gap, so strict convexity of \(x^{-p}\) strictly decreases the objective. For \(V\ge\kappa d\) the moduli agree and \(M_p=\sqrt{N/(d^2+V^2)}\), again strictly decreasing in \(V\). Both expressions agree on the discriminant locus. Thus \(V=V_{\max}\) is necessary.
+
+On the boundary the equal-modulus part ends at
+\[
+ d_0=\begin{cases}2/(1+\kappa^2),&\kappa\le1,\\1/\kappa,&\kappa>1.\end{cases}
+\]
+Its optimum occurs there since \(d^2+V_{\max}^2\) increases strictly. The value is \((N+1)/4\) if \(\kappa\le1\), and \(B\) otherwise.
+
+\heading{The real-root part}
+For \(\max(1,d_0)\le d\le2\) the two reciprocals have constant sum \((N+1)/2\) and product \(N/(2d)\). Their gap therefore increases strictly with \(d\), and strict concavity of \(x^p\) gives the unique minimum at \(d=2\), with value \(A_{2,t,p}\).
+
+It remains to check \(d_0\le d\le1\) when \(\kappa>1\). Here \(V=1\). Set \(L_0=(N+1)/(2\sqrt N)\). The parameter \(h\) increases from zero, since
+\[
+ \cosh h=L_0\,\frac{d}{\sqrt{1+d^2}},\qquad
+ M_p=\sqrt N\left(1-\frac{\cosh^2h}{L_0^2}\right)^{1/2}\cosh(ph)^{1/p}.
+\]
+For \(h>0\),
+\[
+ \frac1h\frac{d}{dh}\log M_p=
+ \frac{\tanh(ph)}h-\frac{\sinh h}{h}\frac{\cosh h}{L_0^2-\cosh^2h}.
+\]
+The first term decreases strictly and the subtracted product increases strictly, since its denominator stays positive. No interior point can minimize. The endpoint \(d=1\) is strictly worse than \(d=2\) by the preceding paragraph. At \(d=d_0\) we have \(V=1\), forcing \(z_0=0\), and the two generalized critical points coincide. At \(d=2\) the disk constraints force the antipodal configuration. This exhausts equality, including \(d=0\) which lies strictly below \(d_0\) in the increasing distance range.
+
+Finally set \(x=u/2\), so \(\kappa=\sinh x\). When \(\kappa>1\),
+\[
+ \frac{A_{2,t,p}}B=\frac{\cosh(px)^{1/p}}{2\tanh x}.
+\]
+As \(p\) increases from 0 to 1, \(A_{2,t,p}\) increases strictly from \(\sqrt N/2\) to \((N+1)/4\), straddling \(B\) since \(\tanh x>1/\sqrt2\) and \(\cosh x-2\tanh x=(\sinh x-1)^2/\cosh x>0\). This proves \eqref{quad}. For fixed \(p\) there is also just one weight crossing. The logarithmic derivative of the ratio in \(x\) is \(\tanh(px)-2/\sinh(2x)\), strictly increasing, and the ratio starts below one at \(\sinh x=1\) and diverges.
+\end{proof}
+
+\sect{A uniform interval in all degrees}\label{small}
+We finish Theorem~\ref{th:interval}. The key is to bound the same polynomial value in terms of the two sets of roots. Assume competition and use the notation of Section~\ref{basic}. Set
+\[
+ d=1/p,\quad R=N^p-1,\quad \alpha_j=(Y_j^p-1)/R,\quad v=1-\alpha_1 ,
+\]
+ordering the \(Y_j\) decreasingly. Thus \(\sum\alpha_j\le1,\ \alpha_j\le1/j\). Using \(\log Y_j\le dR\alpha_j\) and, separately, \(\log Y_1\le D\), we obtain
+\begin{equation}\label{tailbudget}
+ \tfrac12\log(m+1)< f\le d(R-\log(1+R)),\qquad f\le dRv.
+\end{equation}
+These bounds hold without a smallness hypothesis on \(p\).
+
+\subsection{A polynomial identity and two estimates}
+Put \(b=1/t\). Integrate the coefficient identity preceding \eqref{ids} to get
+\[
+ G(w)=b\int_0^1 x^{b-1}\prod_j(1-wxq_j)\,dx .
+\]
+For \(|\xi|=1\) put \(h_j=2\bar\xi q_j-1\) and let \(X=x/(1-x)\), where \(x\) has density proportional to \(x^{b-1}(1-x)^m\) on \((0,1)\). Factoring out \(1-x\) in each factor gives
+\begin{equation}\label{beta}
+ W=\frac{G(2\bar\xi)}{b\,\mathrm B(b,m+1)}=\EE\prod_j(1-h_jX),\qquad
+ a_k:=\EE X^k=\prod_{i=0}^{k-1}\frac{b+i}{m-i}\quad(0\le k\le m).
+\end{equation}
+Here \(\mathrm B\) is the beta integral. Only these finite moments occur.
+
+Write \(D_i=|a-z_i|\). By the parallelogram identity and \(1-a\le2-D_i\),
+\[
+ |a-z_i-2|\le |a+z_i|+2(1-a)\le3\sqrt{4-D_i^2},\qquad
+ 4-D_i^2\le8\log(2/D_i).
+\]
+Apply the arithmetic--geometric mean inequality to the numerator factors of \(G\), followed by Cauchy--Schwarz. Since \((b\,\mathrm B(b,m+1))^{-1}=\prod_{j=1}^m(1+b/j)\),
+\begin{equation}\label{smallW}
+ |W|^{1/m}\le \tfrac12\exp\left(\frac f m+\frac{1+\log m}{T}\right)
+ \left(3\sqrt{8f/m}+2|\xi-1|\right).
+\end{equation}
+On the other side put \(u_j=Y_j-1\). When \(u_j<1\), necessarily \(a>0\). The disk inequality \(|1-aq_j|\le|q_j|\) gives
+\begin{equation}\label{phase}
+ \Re(2q_j)\ge\frac{1-(1-a^2)Y_j^2/4}{a}\ge1-3u_j,\qquad
+ |2q_j-1|^2\le9u_j .
+\end{equation}
+Indeed the fraction is at least one for \(Y_j\le4/3\), since \((1+a)Y_j^2/4\le8/9\), and is positive for \(4/3<Y_j<2\). Expand the square for the last bound. For \(u_j\ge1\) we always have \(|h_j|\le3u_j\).
+
+\subsection{Choice of direction and control of the coefficients}
+Suppose \(d\ge32,\ \log_+t\le d/32,\ R\ge.7\). Set \(L=\exp(d/32-1)\ge1\), so \(t<2.72L\). Let \(I=\{j\ge2:u_j<1\}\). By the chord bound for \((1+Rx)^d-1\) on \([0,1/2]\), and \(u_j\le2\log Y_j\) on \(I\),
+\begin{align}
+ S:=\sum_{j\ge2}u_j&\le2((1+R/2)^d-1)v\le .0013\,Tv/L^2,\nonumber\\
+ S_0:=\sum_{j\in I}u_j&\le 2dRv\le .000002\,Tv/L^2 .\label{tails}
+\end{align}
+For the first numerical bound use \(2L^2(27/34)^d/(1-(10/17)^d)\), decreasing for \(d\ge32\). For the second, \(2L^2dR/((1+R)^d-1)\) decreases with \(R\) by convexity. At \(R=.7\) its logarithmic derivative in \(d\) is bounded above by \(3/32-\log(1.7)<0\). Substitution at 32 gives both estimates, also for real \(d\).
+
+In particular \(dR/m<.000003,\ m>10^5,\ T>23\,000\,000\), and \(|I|\ge m-1-S>m/2\). Also \(v>1/m\) by \eqref{tailbudget}. Choose \(\xi\) in the direction of \(\sum_I 2q_j\), whose real part is at least \(|I|-3S_0>0\). Then
+\[
+ \left|\sum_I h_j\right|\le3S_0,\qquad
+ \sum_I|h_j|^2\le9S_0,\qquad |\xi-1|\le12\sqrt{dR/m}.
+\]
+For the first inequality use \(|\sum_I2q_j|\le|I|+S_0\). The direction chosen minimizes \(\sum_I|2q_j-\xi|^2\), so \eqref{phase} gives the second. For the third, with \(w\) the mean of \(2q_j\) on \(I\), use \(|\xi-1|\le2|w-1|\le6\sqrt{S_0/|I|}\). By \eqref{smallW}, \(\log m<2dR\) and \eqref{tails},
+\[
+ |W|^{1/m}\le17e^{.000006}\sqrt{.000003}<1/2,\qquad |W|<2^{-m}<v/10 .
+\]
+
+To obtain the opposite estimate expand \(H(z)=\prod_{j\ge2}(1-h_jz)=1+\sum_{k=1}^{m-1}c_kz^k\). By \eqref{beta} and arithmetic--geometric mean,
+\[
+ a_k\le [e(1/T+(k-1)/(2m))]^k\qquad(1\le k\le m).
+\]
+Indeed the geometric mean of the first \(k\) denominators after division by \(m\) is at least \((m!/m^m)^{1/m}\ge e^{-1}\), by integration of \(\log x\). For \(1\le k<m\) take \(\rho=32(1/T+k/(2m))<17\). Since \(|h_1|\le T+2\), we have
+\[
+ \frac{a_k+|h_1|a_{k+1}}{\rho^k}
+ \le(e/32)^k[1+(1+2/T)e(1+kt/2)]\le7.5 k L(e/32)^k .
+\]
+On \(|z|=\rho\) use \(|1-w|\le e^{-\Re w+|w|^2/2}\) on \(I\) and \(|1-w|\le e^{|w|}\) elsewhere. Thus \(|H(z)|\le e^E\) with
+\[
+ E=\rho(3S+9\rho S_0/2)\le .13(1+kt/2)v/L^2\le.307kv/L .
+\]
+The nonnegative function \(e^E-\Re H(\rho e^{i\theta})\) has mean \(e^E-1\). The modulus of its \(k\)-th Fourier coefficient cannot exceed its mean, so
+\[
+ |c_k|\rho^k\le2(e^E-1)\le.614k(v/L)e^{.307k}.
+\]
+This retains \(v/L\) even for a very small tail. Since \(e^{1.307}/32<.116\),
+\[
+ |W-(1-h_1/T)|\le\sum_{k=1}^{m-1}|c_k|(a_k+|h_1|a_{k+1})
+ \le4.605v\sum_{k\ge1}k^2(.116)^k<.87v .
+\]
+Only the scalar majorant is extended to infinity. Convexity gives \(\Re h_1\le Y_1-1\le T\alpha_1\), hence \(\Re W>.13v\), a contradiction.
+
+\subsection{The complementary range}
+Under \(d\ge32\max(1,(\log_+t)^2)\) we have \(\log_+t\le\sqrt{d/32}\le d/32\). Only \(R<.7\) remains. Then \(\log(1+R)\ge3R/4\) by concavity. Using \(\log(m+1)\ge D-\log_+t\) and \eqref{tailbudget} gives
+\[
+ dR/4\le d(3\log(1+R)-2R)<\log_+t .
+\]
+Thus \(\log(m+1)<2d(R-\log(1+R))\le dR^2<16(\log_+t)^2/d\le1/2\), impossible. This completes Theorem~\ref{th:interval}.
+
+\sect{Localizing the competitors at large weights}\label{outer}
+Set \(c=5.593\) and \(p_0=c/u^2\). We first show that \(\lambda_2<p_0<.04\) for \(u\ge U\). In \eqref{quad} at \(p_0\) the left side increases with \(u\), since
+\[
+ \frac{\log\cosh x}{x^2}=\int_0^1 v\frac{\tanh(vx)}{vx}\,dv
+\]
+decreases for \(x>0\). At \(u=U\) even replacing \(\cosh(c/(2U))\) by its Taylor polynomial through degree ten gives a left side larger than \(\log2\), as checked in \file{outside.py}. We shall prove the following statement.
+\begin{prop}[Outer exclusion]\label{exclusion}
+Let \(m\ge3,\ u\ge U,\ 0<p\le p_0\). A competitor is possible only if
+\[
+ m=3,\qquad u<14,\qquad f>2.07.
+\]
+\end{prop}
+By the strict comparison in Section~\ref{basic}, we need only consider \(p=p_0\). Retain \(d,R,v,\alpha_j\) and \eqref{tailbudget}. Now \(d\ge26.94,\ t>107000\). The argument of Section~\ref{small} does not require a degree cutoff, but its hypotheses on \(d,t\) need not hold here.
+
+\subsection[The unbounded range, R at least two]{The unbounded range \(R\ge2\)}
+We separate the two largest factors before estimating the remaining coefficients. Write \(U_s=(1+R/s)^d\). As in \eqref{tails},
+\[
+ \sum_{j\ge s}(Y_j-1)\le s(U_s-1)v\qquad(s=2,3).
+\]
+The scales used below satisfy
+\begin{equation}\label{scales}
+ \begin{gathered}
+ m>6\cdot10^7,\quad dR/m<10^{-6},\quad dR/\sqrt m<.0067,\\
+ U_3/m<.015,\qquad U_2/T<.00002,\qquad U_2^2/(mT)<.00004 .
+ \end{gathered}
+\end{equation}
+Indeed \(t<e^{\sqrt{cd}}/2,\ N\ge3^d\), so \(m>2(3^d-1)e^{-\sqrt{cd}}\). Both \(R/((1+R)^d-1)\) and \(R/\sqrt{(1+R)^d-1}\) decrease on this range by differentiation, since \(dR>2(1+R)\). At \(R=2\) the resulting bounds for \(dR/m,\ dR/\sqrt m\) decrease in \(d\), using \(\sqrt{c/d}/2<.23\). The last three quantities are at most
+\[
+ t(5/9)^d N/T,\qquad (2/3)^d N/T,\qquad
+ t(4/9)^d(N/T)^2
+\]
+respectively. Substitute the upper bounds on \(t\) and \(N/T\le3^d/(3^d-1)\). The bounds decrease, so the checks reduce to \(d=26.94\).
+
+Take \(\xi=1\) in \eqref{beta}. By \eqref{smallW}, \eqref{scales}, \(f\le dR\) and \(\log m<2dR\), we obtain
+\[
+ |W|^{1/m}\le \exp(f/m+(1+\log m)/T)\sqrt{18f/m}<1/2.
+\]
+Since \(v>1/(2dR)\), we have \(1/m<.000002v\), hence \(|W|<v/10\). By \eqref{phase}, \(u_j\le2\log Y_j\) for \(u_j<1\), and \(|h_j|\le3u_j\) otherwise. Thus
+\[
+ H:=\frac{\sum_{j\ge3}|h_j|}{m-2}
+ \le\frac{3\sqrt{2m dRv}+9U_3v}{m-2}
+ \le\frac{6dR/\sqrt m+9U_3/m}{1-2/m}v<.18v.
+\]
+The middle estimate uses \(2dRv>1\).
+
+Since \(a_1=1/T,\ a_2=(1+t)/(T^2(1-1/m))<1.001/(mT)\),
+\begin{equation}\label{pair}
+ a_1|h_2|<.0001v,\qquad
+ a_1(|h_1|+|h_2|)<1.001,\qquad a_2|h_1h_2|<.0002v.
+\end{equation}
+For the first two use \(|h_1|\le T+2,\ |h_2|\le2+2vU_2\). For the last, use \(\alpha_1+\alpha_2\le1\) to obtain
+\[
+ Y_1Y_2\le[1+R+R^2\alpha_2(1-\alpha_2)]^d\le N+4vU_2^2 .
+\]
+The last step takes the chord in \(\alpha_2(1-\alpha_2)\in[0,1/4]\) and uses \(\alpha_2\le v\). Thus \(|h_1h_2|\le4N+4vU_2^2\), proving \eqref{pair} by \eqref{scales}.
+
+The coefficient of degree \(k\) in \(\prod_{j\ge3}(1-h_jz)\) has modulus at most \(\binom{m-2}{k}H^k\). Indeed averaging a pair of moduli with fixed sum cannot decrease the elementary symmetric sum. A maximizer of least squared norm therefore has equal entries. Write rising and falling factorials with overlines and underlines. For \(s=0,1,2\) and \(0\le k\le m-2\),
+\[
+ a_{k+s}\binom{m-2}{k}
+ =a_s\frac{(b+s)^{\overline k}}{k!}\frac{(m-2)^{\underline k}}{(m-s)^{\underline k}}
+ \le a_s\binom{k+s}{s}
+\]
+since \(b<1\). Expanding the first two factors separately and summing the scalar majorants gives
+\begin{align*}
+ |W-(1-a_1h_1)|&\le .0001v+\frac H{1-H}
+ +1.001((1-H)^{-2}-1)+.0002v(1-H)^{-3}\\
+ &<.75v.
+\end{align*}
+Here each positive power \(H^k\le(.18)^k v\). But \(\Re(1-a_1h_1)\ge v\) as before. This excludes the entire range \(R\ge2\).
+
+\subsection[A finite bound on the degree for R at most two]{A finite bound on the degree when \(R\le2\)}
+Use new local variables
+\[
+ r=\frac{1-a}{1+a}\in(0,1],\qquad H=m\log(1+r),\qquad
+ g=f-H=\tfrac12\sum_i\log y_i,\quad y_i=\frac{(1+a)^2}{|a-z_i|^2}\ge1.
+\]
+Set \(E=\sum_jY_j/(m+T)<1,\ \ell_j=\log Y_j,\ \ell=\max\ell_j\). For the remaining \(m-1\) terms use the linear lower bound on the exponential in \eqref{budget}. This gives
+\[
+ p(D+f-\ell)\le e^{pD}-e^{p\ell}\le p(1+R)(D-\ell).
+\]
+Thus \(\ell\le L=D-f/R\), and \(L\ge D/2\) by \eqref{tailbudget} and \(\log(1+R)\ge2R/(2+R)\). The ratio \((e^x-1)/(e^{px}-1)\) increases for \(x>0\), by the same integral comparison as before. Consequently
+\begin{equation}\label{E}
+ E\le\frac m{m+T}+\frac{N-1}{m+T}
+ \frac{e^L-1}{e^D-1}\frac{e^{pD}-1}{e^{pL}-1}
+ \le10^{-5}+2e^{-.96 f/R}.
+\end{equation}
+Here \((1-e^{-pD})/(1-e^{-pL})\le D/L\) and \(1-p>.96\).
+
+Now \(|\sum d_i|\le mE/2\). Summing \(2a\Re d_i\ge1-(1-a^2)|d_i|^2\) yields
+\begin{equation}\label{Z}
+ \sum_i(y_i-1)\ge m(1/r-1)(1-E/(1+r))\ge Z:=m(1/r-1)(1-E).
+\end{equation}
+Hence \(e^{2g}\ge1+Z\) and
+\begin{equation}\label{floor}
+ e^f\ge\sqrt{1-E}\,(1+r)^m\sqrt{1-m+m/r}>2m\sqrt{1-E}.
+\end{equation}
+Indeed the logarithmic derivative of the \(r\)-dependent factor has sign \((1-r)(2(m-1)r-1)\), giving the minimum at \(1/(2(m-1))\). Keep the first three binomial terms of \((1+r)^m\) there, square and clear denominators. With \(x=m-3\) the required difference is
+\[
+ (13m-8)^2(2m-1)-256m^2(m-1)=82x^3+409x^2+576x+197>0.
+\]
+
+If \(\log m\ge10\), then \(f>5\), so \eqref{E} gives \(E<.2\) and \eqref{floor} gives \(\log m<f\). Since \(R/\log(1+R)\) increases, \(f\le d(R-\log(1+R))<.83D\). As \(D\le u+\log(m/2)\), we get \(\log m<5u\). With \(z=pD\le\log3\), the exponential series gives
+\[
+ f\le c(D/u)^2\frac{e^z-1-z}{z^2}
+ \le36c\frac{2-\log3}{(\log3)^2}<160 .
+\]
+Thus \(m\le2^{240}\) in all cases.
+
+\sect{A finite cover uniform in the weight}\label{cover}
+\subsection{The centroid and logarithmic variance}
+Continue with \(R\le2\). Put
+\[
+ x_j=\ell_j-\log(1+r)\ge0,\quad S=\sum x_j=D+g,\quad
+ B_0=\sum_j(1-e^{-x_j}),\quad \Delta=\sum_i(1-1/y_i).
+\]
+The disk gives \(|a-z_i|^2\le1-a^2+2a\Re(a-z_i)\), hence
+\(1/y_i\le r+(1-r)\Re(a-z_i)/(1+a)\). Since \(e^{-x_j}=|a-\eta_j|/(1+a)\), summation and the centroid in \eqref{ids} yield for \(r<1\)
+\begin{equation}\label{centroid}
+ B_0\le m(1-\sigma)+\frac{\sigma\Delta}{1-r}
+ <1+\frac{\sigma\Delta}{1-r}.
+\end{equation}
+Indeed the sum of the moduli dominates the real part of the sum. For the original zeros we have
+\begin{equation}\label{delta}
+ \Delta\le\min\left\{m(1-e^{-2g/m}),\
+ 2g-\log\left(1+\frac{(Z-2g)_+}{e}\right)\right\}.
+\end{equation}
+The first bound is arithmetic--geometric mean. For the second use
+\(ye^{-1+1/y}\ge1+(y-1-\log y)/e\) on \(y\ge1\). Both sides agree at one, and the derivative of their difference is \((1-1/y)(e^{-1+1/y}-e^{-1})\ge0\). Multiply and retain the terms linear in the nonnegative excesses, using \eqref{Z}.
+
+For the generalized critical points write \(k=D/u,\ z=pD\) and
+\[
+ J_m(z)=c\frac{m\log(1+(e^z-1)/m)-z}{z^2},
+ \qquad F_m(p,t)=k^2J_m(z).
+\]
+At \(\bar\ell=(D+f)/m\) expand \(e^{p\ell_j}\), using the second derivative lower bound \(p^2\) on the nonnegative axis. As \(m e^{p(D+F_m)/m}=m+R\), \eqref{budget} implies
+\begin{equation}\label{var}
+ V:=\sum_j(x_j-S/m)^2
+ \le\frac{2(m+R)}{p^2}(1-e^{-p(F_m-f)/m})
+ \le\frac{2u^2}{c}(1+R/m)(F_m-f).
+\end{equation}
+Next \(\phi(x)=(1-e^{-x})/x=\int_0^1 e^{-vx}\,dv\) is convex and decreasing, with the continuous value at zero. Jensen's inequality with weights \(x_j/S\) gives
+\begin{equation}\label{B}
+ B_0\ge S\phi\left(\sum_j x_j^2/S\right)
+ =\frac{1-e^{-\theta S}}{\theta},\qquad \theta=\frac1m+\frac V{S^2}.
+\end{equation}
+The last expression increases with \(S\) and decreases with \(\theta\). We can now compare bounds using two real variables and one degree block.
+
+\subsection[Removing the unbounded parameter u]{Removing the unbounded parameter \(u\)}
+For \(m_0\le m\le M\) let \(\beta=\log(M/2)>0\). From
+\(D-u=\log(m/2)+\log(1-(1-2/m)e^{-u})\) we obtain
+\[
+ D\ge D_0=U+\log(m_0/2)-10^{-5},\quad
+ 1\le k\le K=\min\left(1+\frac\beta U,\frac{1+\sqrt{1+4\beta\log3/c}}2\right).
+\]
+Indeed \(k(k-1)\le k\beta/u=\beta z/c\). Put \(z_*=\min(\log3,cK/U)\), \(R_*=e^{z_*}-1\) and \(J=J_M(z_*)\). The second derivative of the numerator of \(J_m/c\) is
+\[
+ \frac{m(m-1)e^z}{(m-1+e^z)^2}.
+\]
+For \(z\ge0\) it increases with \(m\). After enlarging \(m\) to \(M\) it increases with \(z\) up to \(\log(M-1)\), and the verifier checks \(z_*<\log(M-1)\) in each block. Since the numerator and its derivative vanish at zero, the integral remainder divided by \(z^2\) gives \(J_m(z)\le J\). We may increase \(J\) to \(c(e^{z_*}-1-z_*)/z_*^2\). In particular \(f\le JK^2\).
+
+On any rectangle \(l\le f\le h,\ H_0\le H\le H_1\), set
+\[
+ g_-=\max(0,l-H_1),\qquad g_+=h-H_0,\qquad A=g_-/\beta .
+\]
+Then \(S/u=k+g/u\ge k+A(k-1)\), so \eqref{var} implies
+\begin{equation}\label{max}
+ \frac V{S^2}\le\frac{2(1+R_*/m_0)}{c}
+ \max_{1\le y\le K}\frac{Jy^2-l}{(y+A(y-1))^2}.
+\end{equation}
+The derivative has sign \(l(1+A)-AJy\). Clip \(l(1+A)/(AJ)\) to the interval when \(A>0\), and use \(K\) when \(A=0\). A negative maximum is impossible. This removes \(u\) without an upper cutoff.
+
+\subsection{Exclusion tests and coverage}
+Initialize with \(\log(m_0+1)/2\le f\le JK^2,\ 0\le H\le JK^2\). For \(m=3\) restrict both upper bounds to \(2.07\) when testing \(f\le2.07\). Repeating the bound for \(J K^2\) with \(U=14\) gives \(F_3<2.07\) for \(u\ge14\). For each rectangle compute
+\[
+ E_+=\min(1,10^{-5}+2e^{-.96l/R_*}),\qquad r_+=e^{H_1/m_0}-1,\qquad
+ \sigma_+=1-.99999/M .
+\]
+These bound \(E,r,\sigma\) from above by \eqref{E}, the definition of \(H\), and \(mt/N>.99999\).
+
+\begin{enumerate}
+\item Reject if \(4m_0^2(1-E_+)>e^{2h}\), by \eqref{floor}. If \(r_+\ge1\) and the rectangle survives, subdivide before any use of \eqref{centroid}.
+\item For \(0<r_+<1\) put \(Z_-=m_0(1/r_+-1)(1-E_+)\). Reject if \(2g_+<\log(1+Z_-)\), by \eqref{Z}.
+\item In \eqref{delta} use \(g_+,Z_-\) and replace \(e\) by an upper bound such as \(2.72\). The first bound, increasing in \(m\), can be used at \(M\) or dropped. A negative upper bound on \(\Delta\) rejects the rectangle. Otherwise insert the bound into \eqref{centroid} with \(\sigma_+,r_+\). Reject if this upper bound lies strictly below \eqref{B} evaluated at \(S=D_0+g_-\) and the upper bound on \(\theta\) from \(1/m_0\) and \eqref{max}.
+\end{enumerate}
+
+Bisect the longer side of any surviving rectangle and intersect the children with \(H\le f\) by tightening the relevant endpoints. Both children include the dividing line. The first implementation takes single degrees through 10 and then \(M=\min(2^{240},\lfloor1.3m_0\rfloor)\), restarting at \(M+1\). It enlarges \(J\) to its infinite-degree bound for \(M>10^4\).
+
+The second implementation takes single degrees through 16 and then uses \(\lfloor1.2m_0\rfloor\) with the same cutoff, keeping the finite \(J\) through \(10^{24}\). It uses rectangles in \(f,g\), with \(0\le g\le f\), so \(r_+=\exp((h-g_-)/m_0)-1\). In \eqref{max}, \(w=1/(y+A(y-1))\) changes the quotient to
+\[
+ J(1+Aw)^2/(1+A)^2-lw^2 .
+\]
+It compares endpoints and any interior maximum of this quadratic. Each program stops with an error if the subdivision limit is exceeded. The completed covers give the following counts. Each leaf records its first successful test.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Coordinates & Blocks & Product & Trace & Centroid & Leaves\\
+\midrule
+\(f,H\) &633&1717&1108&2109&4934\\
+\(f,g\) &910&1145&1417&2915&5477\\
+\bottomrule
+\end{tabular}
+\end{center}
+The arithmetic is described in Section~\ref{computations}. Either cover, together with Section~\ref{outer}, proves Proposition~\ref{exclusion}.
+
+\sect{Rigidity of the cubic minimizer}\label{rigid}
+We now allow complex \(a\) again. Fix \(m=3,\ t>107000\), and use \(N,r,s,K_*,J_*,h_*\) from \eqref{jstar}. Thus \(N>321000,\ 1.4999<r<1.5,\ 2.999<s<3\). For \(-.012\le b\le0\),
+\[
+ 2<K_*<2.26,\qquad 6<J_*(b)<7,\qquad 0<h_*(b)<.015 .
+\]
+The left side of \eqref{bstar} is negative at \(-.012\) and positive at zero. Its derivative exceeds \(3-6(.015)(.012)>2.99\) since \(h_*'(b)>0\). This establishes the choice of \(b_*\).
+
+\begin{lemma}\label{cubicrigid}
+If \(.027\le p\le.04\), every global minimizer with \(f\ge2.07\) is given by \eqref{cubic}, up to rotation and reordering. Its value is \(1/h_*\).
+\end{lemma}
+
+\subsection{Inverse coordinates and a feasible triple point}
+Set \(w_j=a-\eta_j,\ h=(\prod|w_j|)^{1/3}\), assuming no collision. Rotate so that \(X_j=w_j/h\) have product 1. Set
+\[
+ S=\sum X_j,\quad T_1=\sum X_j^{-1}=\sum_{i<j}X_iX_j,\quad
+ \theta=r/3,\quad M=\theta S,\quad A=a/h,\quad b=A-M .
+\]
+Comparing coefficients of \(Q_t(a+z)=N\prod_j(z+hX_j)\) gives
+\[
+ P(a+z)=z^3+3hMz^2+sh^2T_1z+Nh^3 .
+\]
+Thus \(hM=a-\frac13\sum z_i\). Define
+\[
+ K=sT_1-3M^2,\qquad J_0=sMT_1-2M^3,\qquad J=J_0+bK+b^3 .
+\]
+If \(P(z)=z^3+c_2z^2+c_1z+c_0\), translation back gives
+\begin{equation}\label{inverse}
+ c_2=-3hb,\qquad c_1=h^2(K+3b^2),\qquad c_0=h^3(N-J).
+\end{equation}
+Putting \(X_j=1,\ b=b_*,\ h=h_*\) yields \eqref{cubic} by \eqref{bstar}. The marked point \(a_*\) and \(c_*\) are in \((0,1)\), and \(P_*=(z+1)(z^2+(c_*-1)z+1)\) has all zeros on the unit circle. Reversing the calculation gives the claimed triple point. Hence every global minimizer has \(M_p(t)\le1/h_*\).
+
+\subsection{A variance bound and three boundary contacts}
+Assume the hypotheses of Lemma~\ref{cubicrigid}. Put \(y_j=\log|X_j|\), so \(\sum y_j=0\), and \(V=\sum y_j^2\). The geometric mean bound gives \(h\ge h_*\), so \(Nh^3=|P(a)|\ge Nh_*^3>1\). Since \(f\ge2.07\), \(h<.015\) and
+\begin{equation}\label{loss}
+ .0032>\log2-2.07/3>\log(h/h_*)\ge
+ \frac1p\log\left(\frac13\sum_j e^{-py_j}\right)\ge .15pV .
+\end{equation}
+To see the last bound, let \(v_j=-py_j\). The sum of the nonnegative remainders \(e^{v_j}-1-v_j\) is at most \(3(e^{.04\cdot.0032}-1)<.0004\). Any \(|v_j|\ge.04\) would contribute at least \(.04^2/2-.04^3/6>.0004\). Now \(\sum e^{v_j}/3-1\ge e^{-.04}p^2V/6\) by Taylor's formula. Use \(\log(1+x)\ge x/(1+x)\) and \(1+x\le e^{.04\cdot.0032}\).
+
+Consequently \(V<.8,\ |y_j|\le\sqrt{2V/3}<.74\), by the zero sum. The exponential chord on \([-.74,.74]\) gives \(|S|,|T_1|\le3\cosh(.74)<3.9\), whence \(|M|<1.95\). Also
+\[
+ 1<|P(a)|^{2/3}\le\tfrac13\sum_i|a-z_i|^2
+ \le1-|a|^2+2\Re(\bar a hM).
+\]
+Hence \(|A|\le2|M|<3.9,\ |b|<5.85\). Writing \(J=A^3-3MA^2+sT_1A\) yields \(|J|<200\), so \eqref{inverse} gives
+\[
+ |c_0|\ge1-200/N>.999,\quad |c_2|<.27,\quad |a|<.06,\quad |z_i|\ge|c_0|>.999.
+\]
+
+The unit disk must be a smallest enclosing disk of the four points. Otherwise translating and dilating to fill the disk strictly decreases the objective, since the generalized critical points undergo the same affine map. The convex hull of the boundary contacts must contain the origin. If it did not, strict separation would allow a small shift of the center reducing all contact distances, with the other points still interior. As \(a\) is interior, at most two contacts would require two antipodal unmarked zeros. Then \(|c_2|\) would equal the modulus of the remaining zero, a contradiction. Thus all three unmarked zeros lie on the unit circle.
+
+It follows that \(|c_0|=1,\ c_1=c_0\bar c_2\), and therefore
+\begin{equation}\label{feedback}
+ h=|N-J|^{-1/3},\qquad c_0=\frac{N-J}{|N-J|},\qquad
+ b=-\frac{hc_0}3(\overline K+3\overline b^{\,2}).
+\end{equation}
+From \(|K|<24\) the last equation improves \(|b|<5.85\) first to \(.64\) and then to \(.13\). Now
+\[
+ |J|\le3|M||T_1|+2|M|^3+24|b|+|b|^3<41.
+\]
+Since \(\log(h/h_*)\le41/[3(N-41)]\), \eqref{loss} and the exponential chord give
+\begin{equation}\label{improve}
+ V<.011,\qquad |y_j|<.09,\qquad |S|,|T_1|<3.02 .
+\end{equation}
+
+\subsection{Controlling the arguments}
+Write \(X_j=e^{y_j}\zeta_j\), with \(|\zeta_j|=1,\ \prod\zeta_j=1\). Put \(\tau=\sum\zeta_j,\ E=9-|\tau|^2\). A further common rotation by a cube root of unity puts \(\arg\tau\) in \([-\pi/3,\pi/3]\) if \(\tau\ne0\). The discriminant of \(z^3-\tau z^2+\bar\tau z-1\) satisfies
+\begin{equation}\label{disc}
+ |\tau|^4-8\Re(\tau^3)+18|\tau|^2-27
+ =\prod_{i<j}(\zeta_i-\zeta_j)^2\le0 .
+\end{equation}
+Each squared difference is \(-4\zeta_i\zeta_j\) times a squared real sine. The phases cancel, including the limiting case of repeated roots.
+
+A superscript \(\circ\) denotes substitution of \((\tau,\bar\tau)\) for \((S,T_1)\). Put \(J_{0*}=3rs-2r^3\). From \eqref{disc} we get
+\begin{align}
+ \Re(\tau^3)&\ge27-\tfrac92 E+E^2/8,\nonumber\\
+ \Re(J_0^\circ-J_{0*})&\le-(s\theta-9\theta^3)E-\theta^3E^2/4\le-.37E.\label{angular}
+\end{align}
+We need the estimates
+\[
+ |\tau-3|\le E/2,\qquad |K^\circ|<4.
+\]
+Indeed \eqref{disc} implies \(|\tau^3-27|^2\le E^2(|\tau|^2+45/4)\le(4.5E)^2\). In our sector \(|\tau^2+3\tau+9|\ge9\), by expanding the square and using \(\cos(\arg\tau)\ge1/2,\ \cos(2\arg\tau)\ge-1/2\), with zero immediate. Divide the difference of cubes. Also \eqref{disc} yields
+\[
+ |3\bar\tau-3\tau^2/4|^2\le243/16-9|\tau|^2/8 .
+\]
+The change to \(s\bar\tau-3\theta^2\tau^2\) costs at most \(3(3-s)+27(1/4-\theta^2)\) in modulus.
+
+\subsection{Joint variation of lengths, phases and center}
+The first variation in \(S\) is \(\sum y_j(\zeta_j-\tau/3)\), and \(\sum|\zeta_j-\tau/3|^2=E/3\). By Cauchy--Schwarz and the Taylor remainder \(e^{.09}V/2\), and likewise for \(T_1\),
+\begin{equation}\label{eps}
+ |S-\tau|,\ |T_1-\bar\tau|\le\epsilon:=\sqrt{EV/3}+.55V<.19 .
+\end{equation}
+Set \(D_0=E/2+\epsilon\). The maximum coordinate difference from \((3,3)\) is at most \(D_0\). For comparison with either of the two reference pairs, the Lipschitz bounds for \(K,J_0\) in this norm are \(7.6,16\), respectively. Indeed factor the differences of squares, products and cubes and use
+\[
+ 3+.75(3.02+3)<7.6,\qquad
+ 1.5(3.02+3)+.25(3.02^2+3\cdot3.02+9)<16.
+\]
+Thus \(|K|\le4+7.6\epsilon<5.5\), and \eqref{feedback} gives \(|b|<.03\).
+
+Let \(d_b=|b-b_*|,\ d_J=|J-J_*|\). From \(|b_*|<.012\),
+\begin{align}
+ |bK+b^3-b_*K_*-b_*^3|&\le5.51d_b+.0912D_0,\nonumber\\
+ d_J&\le16.0912D_0+5.51d_b .\label{db}
+\end{align}
+By \eqref{feedback}, \(|c_0-1|\le2d_J/(N-41)\) and \(|h-h_*|\le.015d_J/[3(N-41)]\). Subtracting the equation for \(b_*\) from that for \(b\) gives
+\begin{align*}
+ d_b &\le \frac{.015}{3}(7.6D_0+.18d_b)
+ +\frac{2.26+3(.012)^2}{3}(|h-h_*|+.015|c_0-1|)\\
+ &\le.038D_0+.0009d_b+10^{-6}d_J .
+\end{align*}
+With \eqref{db} this gives \(d_b\le.039D_0\), so the first bound in \eqref{db} is at most \(.31D_0\). Combining \eqref{angular} and \eqref{eps} and completing the square in \(\sqrt E\) gives
+\begin{align*}
+ \Re J-J_*&\le-.37E+16\epsilon+.31D_0\\
+ &=-.215E+16.31\epsilon\le-.05E+150V.
+\end{align*}
+Here \(16.31^2/(12\cdot.165)+16.31\cdot.55<150\). On the other hand \(h\ge h_*\) implies \(N-J_*\ge |N-J|\ge N-\Re J\). By \eqref{loss} and \(\log(1+x)\le x\),
+\[
+ .45p(N-41)V\le3(N-41)\log(h/h_*)\le\Re J-J_*\le-.05E+150V .
+\]
+The coefficient on the left exceeds 3800. Hence \(E=V=0\), forcing all \(X_j=1\) in our sector. We have \(D_0=0\), so \(b=b_*,\ J=J_*,\ h=h_*\). Equation~\eqref{inverse} recovers \eqref{cubic}, completing Lemma~\ref{cubicrigid}.
+
+\sect{The last transition}\label{transition}
+\subsection{From local rigidity to the global exponent}
+We now prove Theorem~\ref{th:main}. Write \(g(u)=\log(2\tanh(u/2))\). For \(U\le u\le14\), \(g(u)>.69\). Since \(\log\cosh x\le x^2/2\), \eqref{quad} gives
+\[
+ .027<8g(u)/u^2\le\lambda_2(t)<p_0<.04 .
+\]
+For \(U\le u<14,\ .027\le p\le p_0\), both \eqref{anti} and \eqref{cubic} are feasible. A non-antipodal global minimizer would be a competitor, so Proposition~\ref{exclusion} gives \(f>2.07\). Lemma~\ref{cubicrigid} forces it to be \eqref{cubic}. This proves the asserted local minimum formula, including the equality classification.
+
+With \(N=1+3t,\ D=\log N\), define
+\[
+ f_*=\log8+\log(1-J_*/N),\qquad
+ F_3(p,t)=\frac3p\log\frac{2+N^p}3-D .
+\]
+Then \(F_3(p,t)-f_*=3\log(A_{3,t,p}h_*)\). The function \(F_3\) increases strictly with \(p\) by the strict power mean inequality and with \(D\) by differentiation. For \(U\le u\le14\), \(12<D<14.41\), giving
+\[
+ F_3(.027,t)<2<f_*(t)<F_3(1,t).
+\]
+For the first comparison set \(D=14.41\), and for the last use \(F_3(1,t)\ge2D-3\log3\). This proves existence and uniqueness of \(\lambda_{\rm cub}\). As \(\lambda_2<p_0\), we obtain
+\[
+ \Lambda(t)=\min(\lambda_2(t),\lambda_{\rm cub}(t))\qquad (U\le u<14).
+\]
+Indeed all \(m\ge4\) admit no competitor up to \(p_0\), and smaller exponents follow by the interval property. Even if \(\lambda_{\rm cub}>p_0\), the comparison need only extend to \(\lambda_2\). For \(u\ge14\), Proposition~\ref{exclusion} gives \(\Lambda=\lambda_2\) directly.
+
+\subsection{Direction and uniqueness of crossing}
+Work on \(U\le u\le14\). Primes in this subsection denote differentiation in \(u\). For \(x=\lambda_2u/2\), \eqref{quad} becomes
+\[
+ \frac{\log\cosh x}{x}=\frac{2g(u)}{u}.
+\]
+The left side is strictly increasing, since \(x\tanh x-\log\cosh x\) vanishes at zero and has derivative \(x/\cosh^2x>0\). As \(g'=1/\sinh u\), \(0<g'/g<.00002<1/u\). Hence \(x\) and \(\lambda_2\) decrease.
+
+Write \(k=D/u=1+\delta/u,\ \delta=\log((3-e^{-u})/2)\). Then \(.4<\delta<.41,\ \delta'=1/(3e^u-1)\), and
+\[
+ \frac{k'}k=\frac{u\delta'-\delta}{u(u+\delta)}<-.0019,\qquad
+ C(u):=\lambda_2u^2=4g(u)\frac{x^2}{\log\cosh x}.
+\]
+Since \(\log\cosh x/x^2\) decreases with \(x\), we have \(C'/C\le g'/g\). Now \(z=\lambda_2D=2xk\) decreases and \(0<z<.04\cdot14.41<\log2\). Thus
+\[
+ F_3(\lambda_2(t),t)=C(u) k^2\,\frac{3\log((2+e^z)/3)-z}{z^2}
+\]
+decreases strictly. The logarithmic derivative of \(Ck^2\) is less than \(.00002-2(.0019)<0\). The quotient is positive and strictly increasing in \(z\), since the numerator and its first derivative vanish at zero and its second derivative \(6e^z/(2+e^z)^2\) increases on this interval.
+
+To control \(f_*\), use \(r=(3-e^{-u})/2,\ s=3-4/(1+e^u)\), so \(|r'|<.000005,\ |s'|<.00004\). At fixed \(b\in[-.012,0]\), differentiation of \eqref{jstar} gives
+\[
+ |K_*'|<.001,\qquad |\partial_u J_*(b)|<.001,\qquad
+ |\partial_u h_*(b)|<.006.
+\]
+For the last bound use \(N'=N+1/2\) and \(6<J_*(b)<7\). The derivative in \(b\) of the left side of \eqref{bstar} exceeds \(2.99\). Hence
+\[
+ |b_*'|\le\frac{.006(2.26+3(.012)^2)+.015\cdot.001}{2.99}<.005 .
+\]
+The total derivative satisfies \(|J_*'|<.02\), giving
+\[
+ f_*'=\frac{J_*N'/N-J_*'}{N-J_*}>0 .
+\]
+Thus the difference \(\mathcal D(t)=F_3(\lambda_2(t),t)-f_*(t)\) is strictly decreasing.
+
+\subsection{Isolation and expansion}
+Let \(t_L,t_R\) be the printed lower and upper endpoints in Theorem~\ref{th:main}. Section~\ref{computations} verifies
+\[
+ \mathcal D(t_L)>1.49\cdot10^{-27},\qquad
+ \mathcal D(t_R)<-3.76\cdot10^{-28},\qquad t_R-t_L=10^{-20}.
+\]
+Both lie in the interior of the weight range just analyzed. By continuity and strict monotonicity there is exactly one root there. To its left down to \(U\), we have \(\lambda_{\rm cub}<\lambda_2\). To its right we have \(\Lambda=\lambda_2\), including every \(u\ge14\). Thus no earlier starting weight can work for all subsequent weights. The strict endpoint comparisons and Lemma~\ref{cubicrigid} also give the asserted list of minimizers at the crossing. In particular \(107302\) is the least integer starting weight, and
+\[
+ .03710883375612783468547696<\Lambda(T_*)<.03710883375612783468547698 .
+\]
+
+For \(u\to\infty\), \(C=\lambda_2 u^2<5.593\) is bounded. Taylor expansion of \eqref{quad} gives
+\[
+ \log2+O(e^{-u})=\frac C8-\frac{C^3}{192u^2}+O(u^{-4}).
+\]
+First \(C=8\log2+O(u^{-2})\), and substituting back yields the two terms in Theorem~\ref{th:main}.
+
+\sect{Fixed exponent and degree}\label{polygon}
+A different limit describes the configurations well beyond the threshold.
+\begin{prop}
+For fixed \(m\ge2,\ 0<p<1\), as \(t\to\infty\),
+\[
+ C_{m,t,p}=N^{1/m}\big(1+O_{m,p}(N^{-1})\big).
+\]
+For any choice of minimizers the marked point tends to zero, and the remaining zeros approach a regular unit \(m\)-gon up to rotation and reordering, with a diametral pair for \(m=2\).
+\end{prop}
+\begin{proof}
+Let \(H=N^{1/m}\). The choice \(a=0,\ P=z^m-1\) gives \(M_p=H\). For any configuration with \(M_p\le H\), we have \(|P(a)|\ge1\) by the geometric mean, \(\max|q_j|\le m^{1/p}H\) and \(\prod|q_j|\ge N/2^m\). Thus every \(|q_j|\) is bounded below by a positive multiple of \(H\). By \eqref{ids}, \(\mu=O(H^{-1})\), as \(\sigma\ge1-1/m\). The inequality
+\[
+ 1\le |P(a)|^{2/m}\le m^{-1}\sum|a-z_i|^2
+ \le1-|a|^2+2\Re(\bar a\mu)
+\]
+gives \(|a|\le2|\mu|\). With \(e_j\) the elementary symmetric functions, coefficient comparison yields
+\[
+ \frac{P(0)}{P(a)}=1+\sum_{j=1}^m\frac{(-a)^je_j(q)}{1+jt}
+ =1+O_{m,p}(N^{-1}).
+\]
+As \(|P(0)|\le1\), this and the geometric mean prove the lower bound. Finally \(|P(a)|\to1,\ a\to0\), and \(e_j(d_1,\ldots,d_m)=e_j(q)/(1+jt)=O(N^{j/m-1})\to0\) for \(1\le j<m\). Hence every subsequential limit of \(P\) has the form \(z^m+c_0,\ |c_0|=1\). Compactness completes the proof.
+\end{proof}
+
+The error constant here may depend on the exponent. This limit by itself gives no uniform control as \(p\downarrow0\). The exact minimum beyond the antipodal interval for general \(m\ge3\) remains open. Another question is whether \(\lambda_*(m,t)=1\) throughout \(0<t<1\), equivalently the corresponding first-moment problem of \cite{Du}.
+
+\sect{Reproducing the finite checks}\label{computations}
+From the supplement root run \file{python -I -B -X utf8 checks/verify.py} with Python 3.11 or later. Only the standard library is needed. The driver copies the programs into a temporary directory, checks return codes and compares the regenerated \file{isolation.csv} with the supplied file. The programs use integers and fractions for the decisions. All terminating decimals in the estimates denote rationals.
+
+\heading{Scalar checks}
+The bounds in Section~\ref{small} are checked in \file{uniform.py} using \((1+x/n)^n\le e^x\le(1-x/n)^{-n}\) with \(n=4096\) for \(0\le x<n\). The routine \file{constants()} in \file{outside.py} checks the large-weight comparisons and \eqref{scales}. The separate \file{constants.py} verifies the estimates in Sections~\ref{rigid} and~\ref{transition} by rational inequalities and exponential series with geometric tails. The tests of \file{quadratic.py} are supplementary. They compare exact squared quantities for \(p=1/2\) on a finite grid. Theorem~\ref{th:two} has an analytic proof for all its parameters.
+
+\heading{First cover}
+In \file{outside.py} use a grid of spacing \(10^{-27}\), with integer division rounded down or up as appropriate. For \(\log x,\ x\ge1\), reduce by powers of two to \(1\le w\le2\), and apply
+\[
+ \log w=2\sum_{j=0}^{n-1}\frac{y^{2j+1}}{2j+1}+\mathcal R_n,\quad
+ y=\frac{w-1}{w+1},\qquad
+ 0\le\mathcal R_n\le\frac{2y^{2n+1}}{(2n+1)(1-y^2)} .
+\]
+Here \(n=32,\ y\le1/3\), so one upper grid unit covers the remainder. Halve positive exponential arguments to \([0,1/4]\), use degree 22 with error at most \(2(1/4)^{23}/23!\), then square back. Negative arguments use reciprocals or the enclosure \([0,10^{-27}]\) below \(-80\). Square roots are bounded above by integer square roots on the scaled grid plus one unit. The comparisons in Section~\ref{cover} use outward bounds, including upper bounds for \(K,z_*,J\) and a lower bound for \(D_0\).
+
+\heading{Second cover}
+In \file{second_cover.py} use base-three reduction and \(n=104\) in the logarithm series, with \(y\le1/2\) on a \(10^{-56}\) grid. For exponentials use \((1+x/K)^K\le e^x\le(1-x/K)^{-K}\) with \(K=2^{90}\) and \(-170<x<2\), by 90 outward-rounded squarings on a \(10^{-55}\) grid. Smaller arguments use \([0,10^{-55}]\). Section~\ref{cover} gives the independent partitions and maximizations. The two implementations share the analytic inequalities.
+
+\heading{Endpoint signs}
+For each endpoint, \file{isolate.py} bisects twice, 118 steps each. With \(n_2=1+2t\), the sign in the quadratic comparison is that of
+\[
+ 2\log((1+n_2^p)/2)-p\log\left(4n_2(n_2-1)^2/(n_2+1)^2\right)
+\]
+on \([.027,.04]\). For \(N=1+3t\) the sign in \eqref{bstar} is that of
+\[
+ 27b^3(N-J_*(b))+(K_*+3b^2)^3
+\]
+on \([-.012,0]\), by strict monotonicity of the real cube. Evaluate
+\[
+ \frac3p\log((2+N^p)/3)-\log(8(N-J_*(b)))
+\]
+at the two lower and the two upper endpoints, using monotonicity in both variables. The base-three logarithm routine above and a degree-47 exponential series on \([0,1]\) with tail at most \(2/48!\) supply outward bounds. The program checks the direction of rounding on the printed endpoints. The two intervals for \(\lambda_2\) enclose the crossing exponent between them because \(\lambda_2\) decreases.
+
+Finally \file{independent_signs.py} checks both printed root brackets and compares the powers \((2+N^p)/3\) and \([8(N-J_*(b))]^{p/3}\) directly. It uses 190 squarings and a \(10^{-124}\) grid. Decimal logarithms only suggest trial brackets, which are verified by exponentiating both endpoints with rational bounds. This second sign test does not require the log-gap column in the first output.
+
+\heading{Disclosure}
+OpenAI Codex assisted with mathematical exploration, derivations, programming, checks and preparation of this manuscript. This AI-assisted preprint has not undergone independent peer review. The programs verify finite inequalities and do not formally verify the analytic reductions.
+
+\begin{thebibliography}{9}
+\bibitem{Du} J. Du, \emph{Common weights in the linear Tang--Zhang inequality}, preprint, \href{https://github.com/zdoorr/zdoorr.github.io/releases/tag/tang-zhang-common-weights-v2}{version 2}, 13 December 2026.
+\bibitem{TZ} Q. Tang and T. Zhang, \emph{Sharp Schoenberg type inequalities and the de Bruin--Sharma problem}, preprint, \href{https://arxiv.org/abs/2508.10341}{arXiv:2508.10341}.
+\bibitem{Z} T. Zhang, \emph{Proof of the Tang--Zhang conjecture}, \href{https://hexagonmath.org/pdf/2612.00883v1}{Hexagon 2612.00883v1}, 9 December 2026.
+\end{thebibliography}
+\end{document}
