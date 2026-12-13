@@ -27,6 +27,8 @@ The site supports search-engine crawling and scholarly metadata; indexing is con
 
 ## Versioned preprint archives
 
+The [tang-zhang-common-weights-v1 immutable release](https://github.com/zdoorr/zdoorr.github.io/releases/tag/tang-zhang-common-weights-v1) archives the first public version of *Common weights in the linear Tang–Zhang inequality* at [commit 6e9ca04](https://github.com/zdoorr/zdoorr.github.io/commit/6e9ca0455d4de201d8f50e951368846e17ea4e39). GitHub published the PDF, TeX source, verification ZIP, BibTeX and SHA-256 checksums on 13 December 2026 at 03:59:07 UTC.
+
 The [dyadic-polygonal-sums-v1 immutable release](https://github.com/zdoorr/zdoorr.github.io/releases/tag/dyadic-polygonal-sums-v1) archives the first public version of the paper on Sun’s conjecture at [commit 021e70b](https://github.com/zdoorr/zdoorr.github.io/commit/021e70b93215b006e320f1178ca7ebe1e1d0a0cb). It includes the PDF, TeX source, verification ZIP, BibTeX and SHA-256 checksums. GitHub published the release on 12 December 2026 at 10:29:09 UTC.
 
 The Gatzweiler-Krattenthaler preprint, version 1, is archived in the immutable GitHub release [gatzweiler-krattenthaler-v1](https://github.com/zdoorr/zdoorr.github.io/releases/tag/gatzweiler-krattenthaler-v1). Its PDF, TeX source, source-and-verification ZIP, and checksum file are attached to the release. GitHub locks the release assets and associated tag; later manuscript revisions should receive new version identifiers.
