@@ -1,0 +1,27 @@
+.article-header h1 { text-wrap: balance; }
+.article-byline { margin-bottom: 21px; }
+.origin-note { margin: 0; padding-left: 16px; border-left: 2px solid var(--line); font-size: 15px; line-height: 1.75; color: var(--muted); }
+.origin-note a, .results a, .paper-note a { color: var(--accent); }
+.results { margin: 32px 0; }
+.results h2 { font: 400 clamp(24px, 3vw, 29px)/1.25 var(--serif); letter-spacing: -.45px; margin: 32px 0 12px; }
+.results p { margin: 0 0 14px; line-height: 1.8; }
+.results .formula { color: var(--accent); margin: 20px auto; text-align: center; font: clamp(16px, 4vw, 21px)/1.75 var(--serif); }
+.results table { width: 100%; margin: 24px 0 18px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.results caption { text-align: left; padding-bottom: 9px; font: 18px/1.4 var(--serif); }
+.results th, .results td { padding: 11px 12px; text-align: right; vertical-align: middle; border-bottom: 1px solid var(--line); }
+.results tr th:first-child { text-align: left; white-space: nowrap; }
+.results thead th { font-size: 13px; font-weight: 600; border-top: 1px solid var(--ink); color: var(--accent); }
+.results tbody th { font-weight: 500; }
+.results tbody tr:first-child { background: #e9eee8; }
+.abstract { padding-top: 26px; border-top: 1px solid var(--line); }
+.paper-note code { color: var(--ink); font-size: .95em; overflow-wrap: anywhere; }
+sup, sub { line-height: 0; }
+@media (max-width: 600px) {
+  .article-header h1 { font-size: clamp(27px, 7.7vw, 33px); }
+  .article-byline { column-gap: 9px; row-gap: 4px; }
+  .origin-note { font-size: 14px; padding-left: 12px; }
+  .results th, .results td { padding: 9px 3px; }
+  .results table, .results thead th { font-size: clamp(10px, 3.25vw, 14px); }
+  .results .formula { font-size: clamp(14px, 4.4vw, 18px); }
+}
+@media print { .results table, .paper-note, .citation-section { break-inside: avoid; } }

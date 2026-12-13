@@ -14,6 +14,7 @@ Static HTML and CSS, hosted with GitHub Pages from the `main` branch and root di
 - `papers/han-xiong/index.html`: the preprint’s abstract page, bibliographic metadata, and downloads.
 - `papers/han-xiong/*.pdf`: the released preprint.
 - `papers/han-xiong/*_source.zip`: TeX source and verification materials.
+- `papers/incomplete-gamma-power-bounds/` contains Justin Du’s standalone paper on sharp power bounds for the upper incomplete gamma function, the PDF and TeX, rational checks, BibTeX and a SHA-256 manifest.
 - `assets/style.css`: shared responsive styles.
 - `robots.txt` and `sitemap.xml`: crawler discovery.
 

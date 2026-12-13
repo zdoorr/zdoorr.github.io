@@ -1,0 +1,585 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=159mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{16324B}
+\definecolor{accent}{HTML}{00675F}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered=true,
+ pdftitle={Sharp power bounds and optimal scales for the upper incomplete gamma function},
+ pdfauthor={Justin Du},pdfsubject={Sharp upper bounds, interior contact and scale mixtures}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\linespread{1.06}
+\raggedbottom
+\widowpenalty=7000 \clubpenalty=7000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\ifdefined\overlayheads\pagestyle{empty}\else\pagestyle{plain}\fi
+\begin{document}
+\pdfbookmark[1]{Sharp power bounds and optimal scales}{title}
+\begin{center}
+{\small\sffamily\color{accent}RESEARCH PREPRINT \qquad 13 DECEMBER 2026 \qquad VERSION 1}\\[14pt]
+{\huge\bfseries\color{ink} Sharp power bounds and optimal scales\\[3pt]
+for the upper incomplete gamma function}\\[12pt]
+{\Large Justin Du}
+\end{center}
+\begin{abstract}
+For \(0<b<1\) and \(p>0\), we determine the largest \(c\ge0\) for which
+\(\e^y\Gamma(b,y)/\Gamma(b)\le(1+cy^p)^{-(1-b)/p}\) holds for all \(y\ge0\).
+The optimum is determined by a unique nondegenerate interior contact exactly
+when \(b<p<1\) or \(1/2<b=p<1\). In the other cases an endpoint determines
+the coefficient. A strict concavity argument rules out all other stationary
+points in the contact regime. As \(p\) tends to one from below, we locate the
+contact and obtain a two-term expansion of the exponentially small deficit
+from the coefficient predicted at infinity, uniformly for \(0<b\le p\).
+For random dilations of the kernel we identify the two optimal comparison
+scales as power means of orders \(b\) and \(b-1\). We characterize when
+combining the optimal upper scale with the optimal power bound still gives
+the best coefficient for the mixture.
+\end{abstract}
+\noindent\small\textit{Keywords.} Incomplete gamma function, sharp inequalities, Mills ratio, power means.\\
+\textit{Mathematics Subject Classification (2020).} 33B20, 26D15, 41A60.
+\normalsize
+
+\sect{The extremal problem}\label{intro}
+Put \(s=1-b\) and define
+\begin{equation}\label{kernel}
+ K_b(y)=\frac{\e^y\Gamma(b,y)}{\Gamma(b)}
+ =\frac{1}{\Gamma(b)}\int_0^\infty \e^{-v}(v+y)^{-s}\dd v ,
+ \qquad 0<b<1,\quad y\ge0.
+\end{equation}
+Here \(\Gamma(b,y)=\int_y^\infty t^{b-1}\e^{-t}\dd t\). The kernel starts at one
+and decays like \(y^{-s}/\Gamma(b)\). For each \(p>0\), consider the functions
+\[
+ g_c(y)=(1+cy^p)^{-s/p},\qquad c\ge0.
+\]
+Every \(c>0\) gives the correct order of decay. Larger \(c\) gives a smaller
+upper bound. How far can one increase \(c\) before the bound fails?
+
+For example, take \(b=p=3/4\). The behavior near zero allows coefficients
+up to about \(3.2642\), and the limit at infinity allows about \(1.8401\).
+Yet \(c=1.8\) fails near \(y=5.13\). The obstruction lies strictly between
+the endpoints. Our aim is to determine exactly when this happens, and how
+far the obstruction can move as the parameters vary.
+
+\head{Related bounds}
+Gautschi's inequality \cite{G}, in the formulation of Pinelis
+\cite[Theorem 1.1 and Section 2]{P}, gives
+\[
+ K_b(y)<(1+y/d_b)^b-(y/d_b)^b,\qquad
+ d_b=\Gamma(1+b)^{1/(b-1)},\quad y>0 .
+\]
+This bound is asymptotically exact at both ends. From and Ratnasingam
+\cite[Theorem 2.4]{FR} give, among other estimates, the rational factor
+\((y+1)/(y+2-b)\) multiplying \(y^{b-1}/\Gamma(b)\).
+We optimize within the specified family \(g_c\). A different family can
+provide a tighter estimate at particular arguments.
+
+Baricz \cite[Section 3]{B} studies reciprocal convexity of the gamma Mills
+ratio \(y^s\Gamma(b)K_b(y)\).
+
+\noindent Another normalization, with \(r=1/b\), gives
+\[
+ \Gamma(b)K_b(x^r)=r\e^{x^r}\int_x^\infty \e^{-t^r}\dd t
+ =V_0^r(x)
+\]
+in the notation of Ruskai and Werner \cite{RW}. On the diagonal
+\(b=p=1/2\), the two optimal constants below already follow from
+Simon's estimates for the Mittag-Leffler function \cite[Theorem 4]{S}.
+
+\head{Relation to the earlier preprint}
+A problem about weighted polynomial derivatives led to the diagonal
+\(b=p=k/(k+1)\). The earlier preprint \cite[Sections 3--5]{Du} establishes
+the optimal coefficient \(\e^\gamma\) common to all real \(k\ge3\) and the
+first term of the diagonal deficit as \(k\to\infty\). It also compares
+a finite-degree integral with two dilations of \(K_b\). Here we allow
+\(p\) to vary independently of \(b\), determine the contact geometry, and
+derive the location and second term uniformly. We also optimize both
+dilations and study the coefficient of a mixture itself. The proofs below
+do not require the polynomial estimates of \cite{Du}.
+
+\sect{Classification and uniqueness of contact}\label{class}
+For \(y>0\) write
+\begin{equation}\label{H}
+ H(y)=\frac{K_b(y)^{-p/s}-1}{y^p},\qquad
+ C_{b,p}=\inf_{y>0}H(y),\qquad
+ U=\Gamma(b)^{p/s},\quad A=\frac{1}{s\Gamma(b)}.
+\end{equation}
+The inequality \(K_b\le g_c\) on \([0,\infty)\) is equivalent to
+\(c\le C_{b,p}\). The reverse inequality \(g_c\le K_b\) holds exactly when
+\(c\ge\sup_{y>0}H(y)\). The value at zero is always one for both functions.
+
+\begin{theorem}\label{classification}
+For \(0<b<1\) and \(p>0\), the best upper coefficient is
+\begin{equation}\label{cases}
+\boxed{\displaystyle
+ C_{b,p}=
+ \begin{cases}
+ 0 & 0<p<b,\\
+ A & p=b\le1/2,\\
+ H(y_*) & b<p<1\ \text{or}\ 1/2<b=p<1,\\
+ U & p\ge1 .
+ \end{cases}}
+\end{equation}
+In the third case, \(H\) decreases strictly up to \(y_*\) and increases
+strictly thereafter. Its unique stationary point has \(H''(y_*)>0\)
+and is the unique positive solution of
+\begin{equation}\label{station}
+ \frac{y^b}{\Gamma(b)K_b(y)}-y=s\big(1-K_b(y)^{p/s}\big).
+\end{equation}
+In the second and fourth cases \(H\) is strictly increasing and strictly
+decreasing, respectively. In all three endpoint cases the optimal upper
+bound is strict for \(y>0\).
+\end{theorem}
+
+\begin{proof}
+Write \(K=K_b\). From \eqref{kernel}, \(0<K(y)<1\) for \(y>0\) and
+\begin{equation}\label{ode}
+ K'(y)=K(y)-y^{-s}/\Gamma(b).
+\end{equation}
+The integral from zero to \(y\) in the lower incomplete gamma function
+is \(y^b/b+O(y^{1+b})\). At the other end, Taylor's formula for
+\((1+v/y)^{-s}\) has a remainder after the linear term bounded by
+\(s(s+1)v^2/(2y^2)\). Thus
+\begin{align*}
+ K(y)&=1-y^b/\Gamma(1+b)+y+O(y^{1+b}) &&(y\downarrow0),\\
+ K(y)&=\frac{y^{-s}}{\Gamma(b)}\big(1-s/y+O(y^{-2})\big)
+ &&(y\to\infty).
+\end{align*}
+It follows that
+\begin{align}
+ H(y)&\sim \frac{p}{s\Gamma(1+b)}y^{b-p} &&(y\downarrow0),\label{left}\\
+ H(y)&=U-y^{-p}+Up/y+O(y^{-2}) &&(y\to\infty).\label{right}
+\end{align}
+For \(p=b>1/2\), the next term at zero matters. One has
+\begin{equation}\label{next}
+ H(y)=A-(b/s)y^s+O(y^b).
+\end{equation}
+Here \(s<b\), so the negative term dominates the remainder.
+
+For \(p<b\), positivity of \(H\) and \eqref{left} prove the result.
+In the third case of \eqref{cases}, \(H\) approaches \(U\) from below at
+infinity. At zero it either diverges to infinity or approaches \(A\)
+from below. Near the endpoint with smaller limit there is therefore a
+value below both limits, even if the limits agree. By continuity the
+global minimum is attained in the interior.
+
+\head{A stationary point forces two zeros}
+Assume \(p\ge b\). At any stationary point \(y_0>0\) fix \(c=H(y_0)>0\)
+and put
+\[
+ D(y)=\e^{-y}(g_c(y)-K(y)),\qquad R(y)=y^s\e^y D'(y).
+\]
+Since \(K(y)=g_{H(y)}(y)\), we have \(D(y_0)=D'(y_0)=0\) and
+\begin{equation}\label{curvature}
+ D''(y_0)=\e^{-y_0}\frac{s}{p}y_0^p
+ (1+cy_0^p)^{-1-s/p} H''(y_0).
+\end{equation}
+Also \(D(0)=0\) and \(D(y)\to0\) at infinity. Rolle's theorem on
+\([0,y_0]\) gives a zero of \(D'\) to the left of \(y_0\). Applying it
+to \(x\mapsto D(1/x)\), extended by zero at \(x=0\), on \([0,1/y_0]\)
+gives one to the right. Hence \(R\) has three distinct zeros with
+\(y_0\) in the middle. Applying Rolle's theorem once more gives a zero
+of \(R'\) on each side of \(y_0\).
+
+\head{A concavity test}
+With \(u=(1+cy^p)^{-1}\), equation \eqref{ode} gives
+\[
+ R=\frac1{\Gamma(b)}-y^s g_c(1+scy^{p-1}u).
+\]
+Use \((y^s g_c)'=s y^{s-1}g_c u\) and
+\((cy^{p-1}u)'=cy^{p-2}u^2(p-1-cy^p)\) to obtain
+\begin{align}
+ R'(y)&=s y^{s+2p-2} g_c(y)u^2 Q(\log y),\label{derivative}\\
+ Q(z)&=c^2-c\e^{(1-p)z}-\e^{(1-2p)z}-c(p-b)\e^{-pz}.\label{concavity}
+\end{align}
+The prefactor in \eqref{derivative} is positive. For \(p=b\le1/2\),
+\(Q\) is strictly decreasing, including at \(p=1/2\). For \(p\ge1\)
+it is strictly increasing, including at \(p=1\). Neither possibility
+permits two zeros. Thus \(H'\) never vanishes in these regimes.
+The direction of monotonicity follows from \eqref{right} in the first
+regime and from the infinite left limit in the second.
+
+In the remaining regime \(b\le p<1\), \(Q''(z)<0\). Between the two
+zeros found above, strict concavity gives \(Q(\log y_0)>0\). Hence
+\(R'(y_0)>0\). Since \(D'(y_0)=0\), we have
+\(R'(y_0)=y_0^s\e^{y_0}D''(y_0)\). By \eqref{curvature},
+\(H''(y_0)>0\). Every stationary point is a strict local minimum.
+Two such points would force a maximum between them, which is impossible.
+The minimum already shown to exist is therefore unique. Finally,
+\begin{equation}\label{Z}
+ H'(y)=\frac{p}{s}y^{-p-1}K(y)^{-p/s}
+ \left[\frac{y^b}{\Gamma(b)K(y)}-y-s(1-K(y)^{p/s})\right].
+\end{equation}
+This proves \eqref{station} and completes the classification.
+\end{proof}
+
+\begin{cor}\label{diag}
+For \(p=b\) the smallest \(c\) giving \(g_c\le K_b\) is
+\(\max(A,U)\). For \(p>b\) no finite such \(c\) exists.
+\end{cor}
+\begin{proof}
+Take the supremum of \(H\) using Theorem~\ref{classification} and
+\eqref{left}--\eqref{right}.
+\end{proof}
+For \(p=b=1/2\) and \(x=\sqrt y\), the two bounds become
+\[
+ \frac{1}{1+\sqrt\pi\,x}\le \e^{x^2}\operatorname{erfc}(x)
+ \le\frac{1}{1+2x/\sqrt\pi}.
+\]
+Indeed \(\e^{x^2}\operatorname{erfc}(x)=E_{1/2}(-x)\), as follows by
+comparing power series with
+\(E_\alpha(z)=\sum_{j\ge0} z^j/\Gamma(1+\alpha j)\).
+This is exactly the case \(\alpha=1/2\) of \cite[Theorem 4]{S}.
+
+\sect{A contact escaping to infinity}\label{asym}
+The limiting coefficient \(U\) in \eqref{right} can be extremely close
+to \(C_{b,p}\). To locate their difference we work in the reciprocal
+variable, in which the contact approaches zero.
+
+\begin{theorem}\label{uniform}
+Let \(p\uparrow1\), with \(0<b\le p\), and put
+\[
+ \delta=1-p,\qquad L=U^{-1/\delta},\qquad B=2+s-p .
+\]
+Then, uniformly over these \(b\),
+\begin{align}
+ y_* L &= 1-\frac{BL}{\delta}
+             +O\big(L^2/\delta^2\big),\label{location}\\
+ 1-\frac{C_{b,p}}{U}
+ &=\delta L+\frac{pB}{2}L^2+O\big(L^3/\delta\big).\label{deficit}
+\end{align}
+\end{theorem}
+\begin{proof}
+For \(p>1/2\) the hypotheses put us in the interior regime.
+By convexity of \(\log\Gamma\) and \(\psi(1)=-\gamma\),
+\(\log\Gamma(1-s)\ge\gamma s\), where \(\gamma\) is Euler's constant.
+Thus \(0<L\le\e^{-\gamma p/\delta}\), which tends to zero faster
+than any positive power of \(\delta\), uniformly in \(b\).
+
+Let \(V\) be a unit exponential random variable. Set \(q=1/y\),
+\(J(q)=\EE(1+qV)^{-s}\), and \(\Phi(q)=J(q)^{-p/s}\). Then
+\begin{equation}\label{recip}
+ \frac{H(1/q)}{U}=\Phi(q)-\frac{q^p}{U}.
+\end{equation}
+We need uniform control even when \(p/s\) diverges. For \(0\le q\le1\),
+Jensen's inequality gives \(J(q)\ge(1+q)^{-s}\ge1/2\), so that
+\(\Phi(q)\le2\). Differentiation under the expectation is justified
+by the finite moments of \(V\). In particular,
+\[
+ |J'|\le s,\qquad |J''|\le4s,\qquad |J'''|\le36s .
+\]
+Writing \(\ell=\log\Phi\) gives \(|\ell'|\le2,\ |\ell''|\le12\)
+and \(|\ell'''|\le136\). Consequently
+\(|\Phi'''|\le 2(136+3\cdot2\cdot12+8)=432\).
+Since \(J'(0)=-s\) and \(J''(0)=2s(1+s)\), we obtain
+\begin{align}
+ \Phi(q)&=1+pq-\tfrac12 pB q^2+O(q^3),\label{phi}\\
+ \Phi'(q)&=p-pB q+O(q^2).\label{phi1}
+\end{align}
+The absolute constants in the two remainders may be taken as 72 and 216.
+
+At \(q=L/2\) and \(2L\) the derivative of \eqref{recip} is
+\(p[1-(q/L)^{-\delta}]+O(L)\). The main terms are respectively
+negative and positive, each of order \(\delta\). For \(p\) sufficiently
+close to one, the unique stationary point \(q_*=1/y_*\) therefore lies
+between these two values. Putting \(v=q_*/L\) in \eqref{phi1} yields
+\[
+ v^{-\delta}=1-BLv+O(L^2),\qquad
+ \delta\log v=BLv+O(L^2).
+\]
+First \(v=1+O(L/\delta)\), and then substitution gives
+\(v=1+BL/\delta+O(L^2/\delta^2)\). Taking the reciprocal proves
+\eqref{location}.
+
+Finally \(T(q)=pq-q^p/U\) satisfies \(T(L)=-\delta L\),
+\(T'(L)=0\), and \(T''(q)=O(\delta/L)\) for \(L/2\le q\le2L\).
+As \(q_*-L=O(L^2/\delta)\), both \(T(q_*)-T(L)\) and
+\(q_*^2-L^2\) are \(O(L^3/\delta)\). Insert these estimates into
+\eqref{recip} and \eqref{phi} to obtain \eqref{deficit}.
+\end{proof}
+
+\head{The diagonal}
+For \(k>1\) put \(p=b=k/(k+1)\), so \(\delta=s=1/(k+1)\),
+\(U=\Gamma(b)^k\), and \(B=1+2s\). In particular, as \(k\to\infty\),
+\begin{equation}\label{diagexp}
+ 1-\frac{C_{b,b}}{U}=sU^{-1/s}
+ +\frac{b(1+2s)}2 U^{-2/s}+O(U^{-3/s}/s).
+\end{equation}
+The first term recovers \cite[Theorem 4.1]{Du}. The expansion
+\(\log U=\gamma+(\pi^2/12-\gamma)s+O(s^2)\)
+also gives \(\log y_*=\gamma k+\pi^2/12+o(1)\).
+This explains the large variation in the location of the minimum
+in Table~\ref{values}. In particular, a fixed search interval in \(y\)
+eventually misses the contact.
+
+\begin{table}[ht]
+\centering\small
+\caption{Interior minima on the diagonal. Entries are rounded. The appendix
+describes the rational enclosures used for the examples.}\label{values}
+\begin{tabular}{@{}r r r r@{}}
+\toprule
+\(k\)&\(y_*\)&\(C_{b,b}\)&\(U\)\\
+\midrule
+\(2\)&\(1.077471\)&\(1.677546559\)&\(1.833635394\)\\
+\(3\)&\(5.131832\)&\(1.787684556\)&\(1.840142206\)\\
+\(6\)&\(58.962090\)&\(1.823955017\)&\(1.828024112\)\\
+\(10\)&\(689.789607\)&\(1.814468661\)&\(1.814705383\)\\
+\(20\)&\(230105.574700\)&\(1.800245944\)&\(1.800246316\)\\
+\(50\)&\(7.720726\cdot10^{12}\)&\(1.789365994\)&\(1.789365994\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\sect{Optimal scales for mixtures}\label{mixture}
+For a positive random variable \(W\) write
+\(M_r(W)=(\EE W^r)^{1/r}\) for each nonzero order used below.
+We first ask how tightly two dilations of \(K_b\) can enclose the
+mixture \(F(z)=\EE K_b(zW)\). This is a comparison of means in the
+sense of generalized convexity \cite{AVV}. We then optimize a power
+bound on \(F\) itself.
+
+\begin{theorem}\label{scales}
+Assume \(W>0\) almost surely and
+\(\EE W^b,\EE W^{-s}<\infty\). Put \(a=M_b(W)\) and \(d=M_{-s}(W)\).
+Then
+\begin{equation}\label{sandwich}
+ \boxed{ K_b(az)\le F(z)\le K_b(dz)\qquad(z\ge0). }
+\end{equation}
+Among positive scales valid for every \(z\), \(a\) is the smallest
+possible on the left and \(d\) the largest possible on the right.
+For \(z>0\), equality on either side holds precisely when \(W\)
+is almost surely constant.
+\end{theorem}
+\begin{proof}
+For \(t=x^{1/b}\), equation \eqref{ode} yields
+\[
+ \frac{\dd}{\dd x}K_b(x^{1/b})=
+ \frac{t^sK_b(t)-1/\Gamma(b)}{b}.
+\]
+The integral for \(\Gamma(b)t^s K_b(t)\) has integrand
+\(\e^{-v}(t/(v+t))^s\), strictly increasing in \(t\) for every \(v>0\).
+Thus the composite function is strictly convex. Apply Jensen's inequality
+to \((zW)^b\) for the left side of \eqref{sandwich}.
+
+For the other direction, observe that for \(v>0\),
+\[
+ (v+x^{-1/s})^{-s}=x(1+vx^{1/s})^{-s},\qquad
+ \frac{\dd}{\dd x}\big[x(1+vx^{1/s})^{-s}\big]=(1+vx^{1/s})^{-s-1}.
+\]
+The derivative is strictly decreasing. Integration preserves strict
+concavity, so \(x\mapsto K_b(x^{-1/s})\) is strictly concave.
+Apply Jensen's inequality to \((zW)^{-s}\) when \(z>0\). Strictness
+in both arguments gives the stated equality conditions. At zero all
+three values are one.
+
+For sharpness use the global bounds
+\[
+ 0\le1-K_b(t)\le t^b/\Gamma(1+b),\qquad
+ 0<K_b(t)\le t^{-s}/\Gamma(b)\qquad(t>0).
+\]
+The first follows from \(K_b(t)\ge\Gamma(b,t)/\Gamma(b)\), the second
+from \eqref{kernel}. By dominated convergence and the endpoint expansions,
+\begin{equation}\label{limitsF}
+ \lim_{z\downarrow0}\frac{1-F(z)}{z^b}=\frac{a^b}{\Gamma(1+b)},\qquad
+ \lim_{z\to\infty}z^s F(z)=\frac{d^{-s}}{\Gamma(b)}.
+\end{equation}
+A feasible left scale \(a'\) must satisfy \((a')^b\ge a^b\).
+A feasible right scale \(d'\) must satisfy \((d')^{-s}\ge d^{-s}\),
+that is, \(d'\le d\).
+\end{proof}
+
+\begin{theorem}[When composition is sharp]\label{composition}
+Under the hypotheses of Theorem~\ref{scales}, let
+\[
+ H_F(z)=\frac{F(z)^{-p/s}-1}{z^p},\qquad
+ C_F=\inf_{z>0}H_F(z),\qquad C=C_{b,p}.
+\]
+Then \(d^p C\le C_F\le a^p C\). If \(W\) is nonconstant, then
+\begin{equation}\label{strict}
+ C_F=d^p C\quad\Longleftrightarrow\quad
+ 0<p<b\ \text{ or }\ p\ge1 .
+\end{equation}
+In the interior contact regime both inequalities are strict.
+\end{theorem}
+\begin{proof}
+Taking the negative power in \eqref{sandwich} and subtracting one gives
+\[
+ d^p H(dz)\le H_F(z)\le a^p H(az).
+\]
+Take infima. For \(p<b\), \(C=0\), so \(C_F=0\). For \(p\ge1\),
+\eqref{limitsF} gives \(H_F(\infty)=d^p U=d^p C\), proving equality.
+
+Assume \(W\) is nonconstant and \(b\le p<1\). Then \(a>d\) by strict
+power mean comparison, and \(H_F(z)>d^p C\) at every positive \(z\).
+To pass to the infimum, both endpoints must also be checked. By
+\eqref{limitsF}, \(H_F(\infty)=d^p U>d^p C\). The limit at zero is
+infinite for \(p>b\), and equals \(a^b A>d^b C\) for \(p=b\).
+The latter inequality uses \(A\ge C>0\). The continuity of \(F\)
+follows by bounded convergence. A compact interval argument now gives
+\(C_F>d^p C\). In the contact regime put \(z=y_*/a\) in the
+strict upper inequality to get \(C_F<a^p C\).
+\end{proof}
+
+\head{A finite-degree kernel}
+For \(m>0\) set
+\begin{equation}\label{finite}
+ \mathcal R_{b,m}(z)=\frac{1}{\mathrm B(b,m+1)}
+ \int_0^1(1-u)^m\big(u+(1-u)z\big)^{-s}\dd u .
+\end{equation}
+Take \(W\) gamma distributed with shape \(m+1\) and rate one.
+In \eqref{kernel} set \(v=Wr\) for each \(W\), and integrate first
+over \(W\) by Tonelli's theorem. Then
+\[
+ \EE K_b(zW)=\frac{\Gamma(m+b+1)}{\Gamma(m+1)\Gamma(b)}
+ \int_0^\infty\frac{(r+z)^{-s}}{(1+r)^{m+b+1}}\dd r
+ =\mathcal R_{b,m}(z),
+\]
+where the last step uses \(r=u/(1-u)\). The exact scales are
+\[
+ a=\left(\frac{\Gamma(m+1+b)}{\Gamma(m+1)}\right)^{1/b},
+ \qquad d=\left(\frac{\Gamma(m+1)}{\Gamma(m+b)}\right)^{1/s}.
+\]
+Since \(m=M_{-1}(W)<d<a<M_1(W)=m+1\), for \(z>0\) this gives
+\[
+ K_b((m+1)z)< K_b(az)<\mathcal R_{b,m}(z)<K_b(dz)<K_b(mz).
+\]
+It sharpens the outer comparison in \cite[Section 3]{Du} for integral
+\(m\). For each \(b\le p<1\), Theorem~\ref{composition} shows that using
+the optimal right scale followed by the best power bound still leaves
+a strict gap. It would be interesting to determine \(C_F\) explicitly
+for \eqref{finite} in this range.
+
+\appendix
+\sect{Rational enclosures for the examples}\label{app}
+The analytical proofs do not depend on computation. The supplied script
+\texttt{checks/verify.py} uses rational arithmetic to verify the examples.
+Approximate contact locations serve only as trial centers.
+The output \texttt{checks/certified.csv} records outward-rounded intervals
+for 17 cases, including six off the diagonal.
+
+\head{Small arguments}
+Split the defining integral for \(\Gamma(b)\) at 144. The Taylor
+polynomials of degrees 571 and 570 for \(\e^{-t}\) bound it below and
+above for \(t\ge0\) by the sign of the remainder. Integrating the
+polynomials against \(t^{b-1}\) on \([0,144]\) gives rational sums
+multiplied by \(144^b\). The omitted tail is less than
+\(\e^{-144}<(3/8)^{144}\). For \(0<y<1\) the same procedure with degrees
+65 and 64 bounds \(\e^{-y}\) and the integral from 0 to \(y\).
+Rational powers of positive rationals are enclosed by integer root
+comparisons. Intermediate enclosures use outward rounding on a grid
+of step \(10^{-84}\).
+
+\head{Larger arguments}
+For \(j\ge0\) let
+\[
+ A_j=\int_0^\infty \e^{-yt}t^j(1+t)^{-s-j}\dd t,\qquad
+ B_j=\int_0^\infty \e^{-yt}t^j(1+t)^{-s-j-1}\dd t.
+\]
+Then \(A_j=B_j+A_{j+1}\) and, by integration by parts,
+\(yA_j+(s+j)B_j=jB_{j-1}\) for \(j\ge1\), with right side 1 for
+\(j=0\). Thus \(D_j=y+(s+j)B_j/A_j\) satisfies
+\[
+ y<D_j<y+s+j,\qquad
+ D_j=y+\frac{(s+j)D_{j+1}}{j+1+D_{j+1}},\qquad
+ D_0=\frac1{A_0}=\frac{y^b}{\Gamma(b)K_b(y)}.
+\]
+Each recurrence step increases with its input. Starting with the two
+bounds at a finite depth encloses \(D_0\) without an assumption about
+convergence rates of continued fractions.
+
+\head{Certifying the minimum}
+For a trial interval \([l,r]\) the program checks opposite strict signs
+of the bracket in \eqref{Z}, negative at \(l\) and positive at \(r\).
+By Theorem~\ref{classification}, \(l<y_*<r\).
+As \(J(1/y)=y/D_0\) increases in \(y\), equation \eqref{recip} gives
+\[
+ U J(1/r)^{-p/s}-l^{-p}\le C_{b,p}
+ \le U J(1/l)^{-p/s}-l^{-p}.
+\]
+For instance, at \(b=p=3/4\) this yields
+\(1.787684555621100\le C_{b,p}\le1.787684555621101\).
+The last column of the output divides \(1-C_{b,p}/U-\delta L\) by
+\(pB L^2/2\), providing a check on the second term of \eqref{deficit}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Off-diagonal examples. In the last four rows the shape \(b\)
+is fixed while \(p\) approaches one. Values are rounded.}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+\(b\)&\(p\)&\(y_*\)&\(C_{b,p}\)\\
+\midrule
+\(1/4\)&\(2/5\)&\(0.185017\)&\(1.406508920\)\\
+\(1/2\)&\(11/20\)&\(0.201770\)&\(1.510387054\)\\
+\(3/4\)&\(4/5\)&\(18.292884\)&\(1.899591168\)\\
+\(3/4\)&\(9/10\)&\(1493.824669\)&\(2.078704394\)\\
+\(3/4\)&\(19/20\)&\(5.123494\cdot10^6\)&\(2.165102286\)\\
+\(3/4\)&\(39/40\)&\(5.919324\cdot10^{13}\)&\(2.209565104\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\head{Reproducibility}
+The \href{https://zdoorr.github.io/papers/incomplete-gamma-power-bounds/}{paper page}
+provides the manuscript, Python source, input data and enclosure table.
+From the extracted source directory run
+\texttt{python -I -B checks/verify.py} with Python 3.9 or later.
+The script uses only the standard library. It checks both signs at the
+ends of every trial interval and recomputes the coefficient bounds.
+It also tests \(k=41/40\), for which \(y_*\) lies between
+\(1.63709\cdot10^{-10}\) and \(1.63710\cdot10^{-10}\).
+
+\head{Disclosure}
+OpenAI Codex assisted with mathematical exploration, derivations,
+literature searches, programming, verification and manuscript preparation.
+This preprint has not undergone independent peer review.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{AVV} G.~D. Anderson, M.~K. Vamanamurthy and M. Vuorinen,
+Generalized convexity and inequalities,
+\emph{J. Math. Anal. Appl.} \textbf{335} (2007), 1294--1308.
+\href{https://doi.org/10.1016/j.jmaa.2007.02.016}{doi:10.1016/j.jmaa.2007.02.016}.
+
+\bibitem{B} \'A. Baricz, Mills' ratio: Reciprocal convexity and functional
+inequalities, \emph{Acta Univ. Sapientiae Math.} \textbf{4} (2012),
+26--35. \arx{1010.3267}.
+
+\bibitem{Du} J. Du, Common weights in the linear Tang--Zhang inequality,
+preprint, version 1, 13 December 2026.
+\href{https://github.com/zdoorr/zdoorr.github.io/releases/tag/tang-zhang-common-weights-v1}{Archived manuscript and verification materials}.
+
+\bibitem{FR} S.~G. From and S. Ratnasingam,
+New upper and lower bounds for the upper incomplete gamma function,
+\emph{Results Appl. Math.} \textbf{25} (2025), 100552.
+\href{https://doi.org/10.1016/j.rinam.2025.100552}{doi:10.1016/j.rinam.2025.100552}.
+
+\bibitem{G} W. Gautschi, Some elementary inequalities relating to the
+gamma and incomplete gamma function, \emph{J. Math. Phys.}
+\textbf{38} (1959), 77--81.
+\href{https://doi.org/10.1002/sapm195938177}{doi:10.1002/sapm195938177}.
+
+\bibitem{P} I. Pinelis, Exact lower and upper bounds on the incomplete
+gamma function, \emph{Math. Inequal. Appl.} \textbf{23} (2020),
+1261--1278. \href{https://doi.org/10.7153/mia-2020-23-95}{doi:10.7153/mia-2020-23-95}.
+
+\bibitem{RW} M.~B. Ruskai and E. Werner, Study of a class of regularizations
+of \(1/|x|\) using Gaussian integrals, \emph{SIAM J. Math. Anal.}
+\textbf{32} (2000), 435--463. \arx{math/9902121}.
+
+\bibitem{S} T. Simon, Comparing Fr\'echet and positive stable laws,
+\emph{Electron. J. Probab.} \textbf{19} (2014), paper no.~16, 1--25.
+\href{https://doi.org/10.1214/EJP.v19-3058}{doi:10.1214/EJP.v19-3058}.
+\end{thebibliography}
+\end{document}
