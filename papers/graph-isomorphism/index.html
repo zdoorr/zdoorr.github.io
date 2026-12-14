@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eliminating Small Color Classes in Graph Isomorphism | Justin Du</title>
+  <meta name="description" content="Justin Du studies which vertices can be removed from an isomorphism search while preserving every valid match, with experiments on 870 graph pairs.">
+  <meta name="author" content="Justin Du">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#f8f7f3">
+  <link rel="canonical" href="https://zdoorr.github.io/papers/graph-isomorphism/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Eliminating Small Color Classes in Graph Isomorphism | Justin Du">
+  <meta property="og:description" content="How much of a graph can we remove and still recover every valid match? I prove sharp bounds for groups of three and four vertices and test the resulting algorithms on circuits, molecules, road networks and sparse matrices.">
+  <meta property="og:url" content="https://zdoorr.github.io/papers/graph-isomorphism/">
+  <meta property="og:site_name" content="Justin Du">
+  <meta name="twitter:card" content="summary">
+  <meta name="citation_title" content="Eliminating Small Color Classes in Graph Isomorphism">
+  <meta name="citation_author" content="Justin Du">
+  <meta name="citation_publication_date" content="2026/12/14">
+  <meta name="citation_online_date" content="2026/12/14">
+  <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://zdoorr.github.io/papers/graph-isomorphism/Justin_Du_Graph_Isomorphism_preprint_v2.pdf">
+  <meta name="citation_abstract_html_url" content="https://zdoorr.github.io/papers/graph-isomorphism/">
+  <meta property="article:published_time" content="2026-12-14">
+  <meta property="article:author" content="https://zdoorr.github.io/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "@id": "https://zdoorr.github.io/papers/graph-isomorphism/#paper",
+    "headline": "Eliminating Small Color Classes in Graph Isomorphism",
+    "name": "Eliminating Small Color Classes in Graph Isomorphism",
+    "url": "https://zdoorr.github.io/papers/graph-isomorphism/",
+    "mainEntityOfPage": "https://zdoorr.github.io/papers/graph-isomorphism/",
+    "author": {
+      "@type": "Person",
+      "@id": "https://zdoorr.github.io/#person",
+      "name": "Justin Du",
+      "url": "https://zdoorr.github.io/"
+    },
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "version": "2",
+    "inLanguage": "en",
+    "creativeWorkStatus": "Preprint",
+    "isAccessibleForFree": true,
+    "sameAs": "https://github.com/zdoorr/zdoorr.github.io/releases/tag/graph-isomorphism-v2",
+    "abstract": "Suppose some vertices in a colored graph will be hidden from an isomorphism solver. Which relations must remain visible so that every accepted map extends to the original graph? We study this question for directed and undirected multigraphs with fixed edge labels. If every hidden class has size at most three, unary and binary relations suffice, and a linear-time construction with auxiliary vertices uses linear space. At width four we obtain two sharp bounds. With q hidden four-vertex classes, every failure of extension has a witness on at most q+2 visible vertices, and this number is necessary. With auxiliary vertices, a boundary of a edges can be encoded with O(a+a²/log(2+a)) extra vertices and binary records. Some families require Ω(a²/log a) records. The construction extracts a binary linear system and compiles its projection into a graph. We show how the girth of a cubic base determines the first informative distance layer in an uncolored parity construction. In a repeat measurement on 870 application pairs, the frozen solver outperformed the faster of sparse nauty and Traces in all nine categories by factors of 1.32–15.77. On six balanced parity families the native small-cell solver achieves speedups of 1.47–10.24 over the faster of sparse nauty and Traces. On 30 controlled matrix pairs with matched local counts, an integrated procedure combining small cells, synchronized matchings and a permutation-sign check reduces full time by 67.7% versus our previous solver. On 34 highly compressible structural matrices from previously unused sources, exact projection with a checked original witness saves 68.0% versus sparse nauty. Here distance preprocessing yields no robust saving.",
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://zdoorr.github.io/papers/graph-isomorphism/Justin_Du_Graph_Isomorphism_preprint_v2.pdf",
+      "encodingFormat": "application/pdf"
+    },
+    "keywords": [
+      "graph isomorphism",
+      "color refinement",
+      "graph reduction",
+      "permutation groups",
+      "sparse graphs"
+    ]
+  }
+  </script>
+</head>
+<body class="paper-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="wordmark" href="/" aria-label="Justin Du home">Justin Du<span class="wordmark-dot" aria-hidden="true">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="/#research">Research</a>
+      <a href="mailto:fbphdu@gmail.com">Email</a>
+      <a href="https://github.com/zdoorr" rel="me">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="shell paper-main">
+    <a class="back-link" href="/#research"><span aria-hidden="true">←</span> All research</a>
+    <article id="paper" aria-labelledby="paper-title">
+      <header class="article-header">
+        <p class="eyebrow">Preprint <span aria-hidden="true">/</span> Version 2</p>
+        <h1 id="paper-title" style="text-wrap: balance">Eliminating Small Color Classes in Graph Isomorphism</h1>
+        <p class="article-byline"><a href="/" rel="author">Justin Du</a><span aria-hidden="true">·</span><time datetime="2026-12-14">14 December 2026</time><span aria-hidden="true">·</span>42 pages</p>
+      </header>
+      <nav class="download-links" aria-label="Paper downloads">
+        <a class="button" href="./Justin_Du_Graph_Isomorphism_preprint_v2.pdf">Read PDF <span aria-hidden="true">↗</span></a>
+        <a class="resource-link" href="https://github.com/zdoorr/zdoorr.github.io/releases/tag/graph-isomorphism-v2">Immutable release</a>
+      </nav>
+      <section class="abstract" aria-labelledby="abstract-heading" style="padding-top: 28px">
+        <h2 id="abstract-heading">Abstract</h2>
+        <p>Suppose some vertices in a colored graph will be hidden from an isomorphism solver. Which relations must remain visible so that every accepted map extends to the original graph? We study this question for directed and undirected multigraphs with fixed edge labels. If every hidden class has size at most three, unary and binary relations suffice, and a linear-time construction with auxiliary vertices uses linear space.</p>
+        <p style="margin-top: 1em">At width four we obtain two sharp bounds. With q hidden four-vertex classes, every failure of extension has a witness on at most q + 2 visible vertices, and this number is necessary. With auxiliary vertices, a boundary of a edges can be encoded with O(a + a²/log(2 + a)) extra vertices and binary records. Some families require Ω(a²/log a) records. The construction extracts a binary linear system and compiles its projection into a graph. We show how the girth of a cubic base determines the first informative distance layer in an uncolored parity construction.</p>
+        <p style="margin-top: 1em">In a repeat measurement on 870 application pairs, the frozen solver outperformed the faster of sparse nauty and Traces in all nine categories by factors of 1.32–15.77. On six balanced parity families the native small-cell solver achieves speedups of 1.47–10.24 over the faster of sparse nauty and Traces. On 30 controlled matrix pairs with matched local counts, an integrated procedure combining small cells, synchronized matchings and a permutation-sign check reduces full time by 67.7% versus our previous solver. On 34 highly compressible structural matrices from previously unused sources, exact projection with a checked original witness saves 68.0% versus sparse nauty. Here distance preprocessing yields no robust saving.</p>
+      </section>
+      <section class="paper-note" aria-labelledby="status-heading">
+        <h2 id="status-heading">Status &amp; AI use</h2>
+        <p>This AI-assisted preprint has not undergone independent peer review. I used OpenAI Codex for algorithm development, experiments, verification and manuscript preparation.</p>
+      </section>
+      <section class="citation-section" aria-labelledby="citation-heading">
+        <h2 id="citation-heading">Citation</h2>
+        <p class="citation-text">Du, Justin. (2026). <cite>Eliminating Small Color Classes in Graph Isomorphism.</cite> Preprint, version 2.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer shell">
+    <p>Justin Du <span aria-hidden="true">·</span> Independent researcher</p>
+    <a href="mailto:fbphdu@gmail.com">fbphdu@gmail.com</a>
+  </footer>
+</body>
+</html>
