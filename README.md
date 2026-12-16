@@ -2,6 +2,8 @@
 
 Personal research website: **https://zdoorr.github.io/**
 
+[My latest research archive](archive/2026-12-16.md) · 16 December 2026
+
 Static HTML and CSS, hosted with GitHub Pages from the `main` branch and root directory. No build step or external dependencies.
 
 ## Content
